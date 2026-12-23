@@ -3287,6 +3287,10 @@
       background: var(--red-soft); color: var(--red); font-size: 16px; font-weight: 600;
     }
 
+    button.riporta-partita-btn {
+      display: block; width: 100%; margin: 16px 0 0; padding: 13px; border: none; border-radius: 12px;
+      background: var(--tasto-tondo); color: var(--blue); font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+    }
     /* ── IMPOSTAZIONI: righe con icona colorata ── */
     .accordion-item { margin-bottom: 8px; }
     .accordion-btn, .accordion-btn.open {
@@ -4893,7 +4897,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 159</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 160</div>
 </footer>
 
 </div>
@@ -9379,7 +9383,7 @@ function renderListaStagioni() {
       </div>
     </details>`;
   cont.innerHTML = '<h3 class="subsection-title at-titolo">Stagione in corso</h3>' + corrente
-    + (arr.length ? '<h3 class="subsection-title at-titolo">Stagioni concluse</h3>' : '') + arr.map(st => {
+    + (arr.length ? '<h3 class="subsection-title at-titolo">Stagioni concluse</h3>' : '') + arr.map((st, iSt) => {
     // la classifica salvata alla chiusura \u00E8 la storia ufficiale della stagione
     const ord = (st.classifica && st.classifica.length)
       ? st.classifica.map(r => [r.giocatore, r])
@@ -9407,6 +9411,8 @@ function renderListaStagioni() {
         <div class="st-sec-title">Storico stagione ${st.numero || ''}</div>
         <div class="st-filtri" id="st-filtri-${k}"></div>
         <div class="st-box"><div class="card" id="st-storico-${k}"></div></div>
+        ${iSt === 0 && nPartite > 1 ? `<button class="riporta-partita-btn" onclick="riportaUltimaPartita('${k}')">Riporta l'ultima partita nella stagione in corso</button>
+        <p class="section-note" style="margin:8px 0 0;text-align:left">Se alla chiusura è finita qui per sbaglio una partita della stagione nuova.</p>` : ''}
       </div>
     </details>`;
   }).join('');
@@ -9466,6 +9472,31 @@ function renderDettaglioStagione(id) {
     dado.innerHTML = '<div class="empty">Nessun dato sul dado per questa stagione.</div>';
 }
 window.renderDettaglioStagione = renderDettaglioStagione;
+
+// rimedio a una chiusura fatta un attimo tardi: l'ultima partita della stagione appena
+// archiviata torna nella stagione in corso (in testa, perche' e' la piu' vecchia della nuova)
+async function riportaUltimaPartita(id) {
+  const st = (_stagioniCache || []).find(x => x.id === id);
+  if (!st || !(st.partite || []).length) return;
+  const p = st.partite[st.partite.length - 1];
+  if (!confirm(`Spostare questa partita da ${st.nome || 'Stagione ' + st.numero} alla stagione in corso?\n\n${formatData(p.data)} · ${p.g1} (${p.m1}) ${p.risultato} ${p.g2} (${p.m2})\n\nLa classifica della stagione archiviata viene ricalcolata senza questa partita.`)) return;
+  const resto = st.partite.slice(0, -1).map(x => { const { _stagione, ...y } = x; return y; });
+  const classifica = ordinaClassifica(statGiocatoriDa(resto, st.giocatori || dati.giocatori)).map(([g, s], i) => ({
+    pos: i + 1, giocatore: g, punti: s.punti, v: s.v, p: s.p, partite: s.partite }));
+  const { _stagione, ...partita } = p;
+  try {
+    await updateDoc(doc(db, 'stagioni', id), { partite: resto, classifica });
+  } catch (e) { alert('Non sono riuscito a modificare la stagione archiviata: non è cambiato nulla. Riprova.'); return; }
+  dati.partite.unshift(partita);
+  const ok = await salvaDatiCloud();
+  if (!ok) { alert('Attenzione: la partita è stata tolta dall\'archivio ma non salvata nella stagione in corso. Non chiudere l\'app e riprova a registrarla a mano.'); }
+  _stagioniCache = null; _stagioniRese.clear();
+  chiudiStagionePopup();
+  popolaTutto();
+  await apriStagioni();
+  if (ok) alert('Fatto: la partita ora fa parte della stagione in corso.');
+}
+window.riportaUltimaPartita = riportaUltimaPartita;
 
 function renderAllTime() {
   const cont = document.getElementById('alltime-content');
