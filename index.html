@@ -4893,7 +4893,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 158</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 159</div>
 </footer>
 
 </div>
@@ -9555,13 +9555,25 @@ async function chiudiStagione() {
 
   const nome = prompt(`Come vuoi chiamare la stagione che stai chiudendo?`, `Stagione ${numero}`);
   if (nome === null) return;
+  // le ultime partite registrate possono appartenere gia' alla stagione nuova: restano fuori dall'archivio
+  const ultima = dati.partite[dati.partite.length - 1];
+  const descr = p => `${formatData(p.data)} · ${p.g1} (${p.m1}) ${p.risultato} ${p.g2} (${p.m2})`;
+  const risp = prompt(
+    `Quante delle ultime partite registrate fanno già parte della NUOVA stagione?\n` +
+    `Scrivi 0 se vanno archiviate tutte.\n\nUltima partita registrata:\n${descr(ultima)}`, '0');
+  if (risp === null) return;
+  const tieni = parseInt(risp, 10);
+  if (isNaN(tieni) || tieni < 0 || tieni >= dati.partite.length) { alert('Numero non valido: non è stato modificato nulla.'); return; }
+  const archiviate = dati.partite.slice(0, dati.partite.length - tieni);
+  const restano = dati.partite.slice(dati.partite.length - tieni);
   const conferma = prompt(
-    `Stai per archiviare ${dati.partite.length} partite e azzerare la classifica.\n` +
+    `Stai per archiviare ${archiviate.length} partite e azzerare la classifica.\n` +
+    (tieni ? `Restano nella nuova stagione ${tieni} partit${tieni === 1 ? 'a' : 'e'}:\n${restano.map(descr).join('\n')}\n` : '') +
     `Giocatori, mazzi e decklist restano invariati.\n` +
     `L'operazione NON si annulla.\n\nScrivi CHIUDI per confermare:`);
   if (conferma !== 'CHIUDI') { alert('Operazione annullata: non è stato modificato nulla.'); return; }
 
-  const stat = statGiocatoriDa(dati.partite, dati.giocatori);
+  const stat = statGiocatoriDa(archiviate, dati.giocatori);
   const classifica = ordinaClassifica(stat).map(([g, s], i) => ({
     pos: i + 1, giocatore: g, punti: s.punti, v: s.v, p: s.p, partite: s.partite
   }));
@@ -9571,7 +9583,7 @@ async function chiudiStagione() {
       numero,
       nome: (nome || '').trim() || `Stagione ${numero}`,
       chiusaIl: new Date().toISOString(),
-      partite: dati.partite,
+      partite: archiviate,
       giocatori: dati.giocatori,
       mazzi: dati.mazzi,
       classifica
@@ -9581,12 +9593,12 @@ async function chiudiStagione() {
     return;
   }
 
-  dati.partite = [];
+  dati.partite = restano;
   await salvaDatiCloud();
   _stagioniCache = null;
   popolaTutto();
   await apriStagioni();
-  alert(`Stagione ${numero} archiviata. La nuova stagione parte da zero.`);
+  alert(`Stagione ${numero} archiviata. ` + (tieni ? `La nuova stagione parte con ${tieni} partit${tieni === 1 ? 'a' : 'e'}.` : 'La nuova stagione parte da zero.'));
 }
 
 window.apriStagioni = apriStagioni;
