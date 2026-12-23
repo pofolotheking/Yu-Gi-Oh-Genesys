@@ -3763,11 +3763,6 @@
   .filtri-grid:has(.past) { grid-template-columns: 1fr !important; }
 
   /* tocco su riga -> finestra: piccola freccia al posto di tendine, matite e cestini */
-  /* game vinti a colpo d'occhio sulla riga del giocatore */
-  .dado-m-game { margin-left: auto; position: relative; z-index: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .dado-m-game b { font-size: 21px; font-weight: 800; }
-  .dado-m-game small { font-size: 14px; font-weight: 600; color: var(--text-dim); }
-  .dado-m-game + .dg-apri { margin-left: 8px; }
   .dg-apri { margin-left: auto; font-size: 26px; font-weight: 300; line-height: 1; opacity: 0.55; padding-left: 6px; }
   .h2h-u-head .dg-apri { position: relative; z-index: 1; }
   .dado-player-card, .h2h-u-item, .match-card { cursor: pointer; }
@@ -4898,7 +4893,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 157</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 158</div>
 </footer>
 
 </div>
@@ -6619,12 +6614,8 @@ function renderStatDado(partite = dati.partite, contId = 'stat-dado-wrap') {
     const img = GIOCATORI_IMG[g];
     const bg = img ? `background-image:url('${img}')` : '';
     const pr = (v, t) => t > 0 ? `${pct(v, t)} <span class="dm-n">su ${t}</span>` : '—';
-    // game singoli (non partite): un 2-1 sono 2 game vinti e 1 perso
-    const gameV = 2 * (s.v20 + s.v21) + s.s21, gameT = 2 * (s.v20 + s.s20) + 3 * (s.v21 + s.s21);
-    const game = gameT ? `${gameV}/${gameT} <span class="dm-n">(${pct(gameV, gameT)})</span>` : '—';
     const telefono = `<div class="dado-m">
-      <div class="dado-m-head">${img ? `<span class="dado-m-foto" style="background-image:url('${img}')"></span>` : ''}<span class="dado-m-nome">${g}</span>${gameT ? `<span class="dado-m-game"><b>${gameV}</b><small>/${gameT} game · ${pct(gameV, gameT)}</small></span>` : ''}<span class="dg-apri">\u203A</span></div>
-      <div class="dado-m-riga"><span>Game vinti</span><b>${game}</b></div>
+      <div class="dado-m-head">${img ? `<span class="dado-m-foto" style="background-image:url('${img}')"></span>` : ''}<span class="dado-m-nome">${g}</span><span class="dg-apri">\u203A</span></div>
       <div class="dado-m-riga"><span>Dado vinto</span><b>${s.dadoT > 0 ? `${s.dadoV}/${s.dadoT} <span class="dm-n">(${pct(s.dadoV, s.dadoT)})</span>` : '—'}</b></div>
       <div class="dado-m-riga"><span>Win rate col dado</span><b>${wrDado}</b></div>
       <div class="dado-m-riga"><span>Win rate da primo</span><b>${pr(s.primoV, s.primoT)}</b></div>
@@ -6637,7 +6628,6 @@ function renderStatDado(partite = dati.partite, contId = 'stat-dado-wrap') {
       ${telefono}
       <span class="dado-player-name">${g}</span>
       <div class="dado-player-stats">
-        <div class="dps-item"><span class="dps-lbl">Game vinti</span><span class="dps-val">${gameV}/${gameT}${gameT ? ' (' + pct(gameV, gameT) + ')' : ''}</span></div>
         <div class="dps-item"><span class="dps-lbl">Dado vinto</span><span class="dps-val">${s.dadoV}/${s.dadoT}${s.dadoT>0?' ('+pct(s.dadoV,s.dadoT)+')':''}</span></div>
         <div class="dps-item"><span class="dps-lbl">WR col dado</span><span class="dps-val">${wrDado}</span></div>
         <div class="dps-item"><span class="dps-lbl">Volte 1°</span><span class="dps-val">${s.primoT}</span></div>
@@ -7330,6 +7320,10 @@ function renderGiocatoreScope(nome, scope) {
   const volte = n => `${n} volt${n === 1 ? 'a' : 'e'}`;
   const primo = es.filter(e => e.par.primo === nome), secondo = es.filter(e => e.par.primo && e.par.primo !== nome);
   const dado = es.filter(e => e.par.dado === nome);
+  // game singoli (non partite): un 2-1 sono 2 game vinti su 3
+  let gameV = 0, gameT = 0;
+  es.forEach(e => { const r = PUNTI[e.par.risultato]; if (!r) return; const [a, b] = e.par.risultato.split('-').map(Number);
+    const mio = e.par.g1 === nome ? a : b; gameV += mio; gameT += a + b; });
   const tile = (et, val, sub = '', largo = false) => `<div class="dg-tile${largo ? ' ' + largo : ''}"><b>${val}</b><span>${et}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
   const profilo = (dati.profili || {})[nome] || {};
   const pref = profilo.mazzoPref || (mazziDiGiocatore(nome, partiteAllTime())[0] || {}).nome || '\u2014';
@@ -7352,6 +7346,7 @@ function renderGiocatoreScope(nome, scope) {
         primo: [primo.filter(e => e.vinta).length, primo.length], secondo: [secondo.filter(e => e.vinta).length, secondo.length],
         dado: [dado.filter(e => e.vinta).length, dado.length],
         tiles: [[s.punti, 'Punti'], [dado.length ? `${dado.length}/${es.filter(e => e.par.dado).length}` : '\u2014', 'Dadi vinti'],
+          [gameT ? `${gameV}/${gameT}` : '\u2014', `Game vinti${gameT ? ' \u00B7 ' + pct(gameV, gameT) : ''}`, ' class="largo"'],
           [escapeHtml(pref), 'Mazzo preferito', ` class="largo"${pref !== '\u2014' ? ` data-mazzo="${escapeHtml(pref)}"` : ''}`]] }),
       matchup: `<div class="ce-titolo">Contro i giocatori</div><div class="deck-mu-vs-list">${gruppi(e => e.avv, k => 'vs ' + escapeHtml(k), false)}</div>
         <div class="ce-titolo" style="margin-top:14px">Con i suoi mazzi</div><div class="deck-mu-vs-list">${gruppi(e => e.mazzo, k => escapeHtml(k), true)}</div>`,
