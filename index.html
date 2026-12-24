@@ -366,35 +366,6 @@
   }
 
   /* ── TABELLA DADO/PRIMO ── */
-  .dado-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .dado-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-  }
-  .dado-table th {
-    font-size: 0.62rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    padding: 10px 12px 8px;
-    border-bottom: 1px solid var(--border);
-    font-weight: 600;
-    text-align: center;
-    white-space: nowrap;
-  }
-  .dado-table th:first-child { text-align: left; }
-  .dado-table td {
-    padding: 12px 10px;
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-    font-size: 0.88rem;
-  }
-  .dado-table tr:last-child td { border-bottom: none; }
-  .dado-table td:first-child { text-align: left; font-weight: 600; font-size: 0.92rem; }
-  .dado-pct { color: var(--text-dim); font-size: 0.75rem; }
-
   @media (max-width: 600px) {
     .gear-btn { top: 12px; left: 12px; width: 38px; height: 38px; }
     .profile-always-top { grid-template-columns: 90px 1fr; }
@@ -958,59 +929,8 @@
     font-weight: 600;
     margin-bottom: 10px;
   }
-  .h2h-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .h2h-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 14px;
-    background: var(--bg-soft);
-    border-radius: 10px;
-  }
-  .h2h-row .pair {
-    font-size: 0.95rem;
-    font-weight: 500;
-  }
-  .h2h-row .pair .vs-small {
-    color: var(--text-faint);
-    font-weight: 400;
-    margin: 0 6px;
-  }
-  .h2h-row .count {
-    font-size: 0.9rem;
-    color: var(--text-dim);
-    font-variant-numeric: tabular-nums;
-  }
-  .h2h-row .count strong {
-    color: var(--text);
-    font-weight: 600;
-    margin-right: 4px;
-  }
-  .h2h-row.few { background: #fff7ed; }
-  .h2h-row.few .count strong { color: var(--orange); }
 
   /* H2H espandibile */
-  .h2h-item { background: var(--bg-soft); border-radius: 10px; overflow: hidden; }
-  .h2h-btn {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    width: 100%; padding: 12px 14px 8px;
-    background: none; border: none; cursor: pointer; font-family: inherit;
-    color: var(--text);
-  }
-  .h2h-score-line {
-    display: flex; align-items: center; justify-content: center;
-    gap: 20px; width: 100%;
-  }
-  .h2h-pname { font-size: 0.98rem; font-weight: 500; min-width: 60px; text-align: center; }
-  .h2h-score { font-size: 1rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-  .h2h-score strong { color: var(--text); font-weight: 700; font-size: 1.1rem; }
-  .h2h-arrow { font-size: 0.62rem; }
-  .h2h-btn.open .h2h-arrow { transform: rotate(180deg); }
-
   /* Configurazione */
 
   .config-row {
@@ -1902,14 +1822,6 @@
     .match-card .mc-side { text-align: left; width: auto; flex: none; padding-right: 0; padding-top: 0; }
     .match-card .match-extra { justify-content: flex-start; }
     .match-card .player { font-size: 1rem; }
-
-    .h2h-u-item { flex-direction: column; align-items: stretch; gap: 8px; }
-    .h2h-u-head { justify-content: center; width: 100%; }
-    .h2h-u-stats {
-      flex: none; width: 100%;
-      display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 8px 14px;
-    }
-    .h2h-u-stat { flex-direction: column; align-items: flex-start; gap: 2px; }
   }
 
 
@@ -1931,7 +1843,6 @@
   [data-theme="dark"] .match-badge.primo {
     background: var(--green-soft); color: var(--green); border-color: var(--green-border);
   }
-  [data-theme="dark"] .h2h-row.few { background: var(--orange-soft); }
   [data-theme="dark"] .header-btn-search:hover { background: var(--border); }
 
   /* ── NOTIFICHE ── */
@@ -2634,70 +2545,8 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .dado-player-card {
-    position: relative;
-    flex: 1 1 280px;
-    min-height: 400px;
-    border-radius: 20px;
-    overflow: hidden;
-    color: #fff;
-    text-align: left;
-    padding: 18px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 3px 14px rgba(0,0,0,0.12);
-    background-size: cover;
-    background-position: center top;
-  }
   /* foto giocatore al 70% di intensità → velo scuro del 30% (più marcato in basso per leggibilità) */
-  .dado-player-card::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(0,0,0,0.30) 0%, rgba(0,0,0,0.30) 25%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.88) 100%);
-    pointer-events: none;
-  }
-  .dado-player-name {
-    position: relative; z-index: 1;
-    font-weight: 800; font-size: 1.7rem; letter-spacing: -0.01em;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
-  }
-  .dado-player-stats {
-    position: relative; z-index: 1;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
-  }
-  .dps-item { display: flex; flex-direction: column; }
-  .dps-lbl { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85; font-weight: 600; }
-  .dps-val { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
-
-  /* ── SCONTRI DIRETTI: riquadro unico colorato ── */
-  #riepilogo-card.h2h-united-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 4px 18px;
-  }
-  .h2h-united { display: flex; flex-direction: column; }
-  /* ogni scontro: nomi + risultato a sx, statistiche in elenco a fianco */
-  .h2h-u-item {
-    display: flex; align-items: center; flex-wrap: wrap;
-    gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border);
-  }
-  .h2h-u-item:last-child { border-bottom: none; }
-  .h2h-u-head {
-    display: flex; align-items: center;
-    gap: 14px; flex-shrink: 0; user-select: none;
-  }
-  .h2h-u-name { font-size: 1.02rem; font-weight: 600; min-width: 64px; text-align: center; }
-  .h2h-u-score { font-size: 1.05rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
-  .h2h-u-score strong { color: var(--text); font-weight: 800; font-size: 1.25rem; margin: 0 2px; }
-  .h2h-u-stats {
-    display: flex; flex-direction: column; gap: 4px;
-    text-align: left; padding: 0; flex: 1; min-width: 0;
-  }
-  .h2h-u-stat { display: flex; flex-direction: row; align-items: baseline; gap: 6px; }
-  .h2h-u-stat .lbl { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); font-weight: 600; margin-bottom: 0; }
-  .h2h-u-stat .val { font-size: 0.9rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-
+  /* ── SCONTRI DIRETTI: riquadro unico colorato ── */  /* ogni scontro: nomi + risultato a sx, statistiche in elenco a fianco */
   /* ── MODALE DETTAGLIO (deck / giocatore) ── */
   .detail-overlay {
     display: none; position: fixed; inset: 0;
@@ -3061,118 +2910,19 @@
     .chart-legend { gap: 6px 12px; }
     .chart-legend-item { font-size: 13px; gap: 5px; }
     .chart-legend-n { margin-left: 1px; }
-    #riepilogo-card.h2h-united-card, .card.h2h-united-card {
-      background: var(--bg-card); padding: 0 16px; border: none; border-radius: 14px; margin-bottom: 18px;
-    }
-    .h2h-united .h2h-u-item {
-      flex-direction: column; align-items: stretch; gap: 6px;
-      background: none; border-radius: 0; padding: 14px 0; margin: 0;
-      border-bottom: 0.5px solid var(--border);
-    }
-    .h2h-united .h2h-u-item:last-child { border-bottom: none; }
-    .h2h-united .h2h-u-head { justify-content: space-between; gap: 10px; width: 100%; }
-    /* foto dei due giocatori sfumate ai lati della riga, dietro i testi */
-    .card.h2h-united-card { overflow: hidden; }
-    .h2h-united .h2h-u-item { margin: 0 -16px; padding: 0 16px 14px; }
-    .h2h-united .h2h-u-head { position: relative; isolation: isolate; min-height: 62px; }
-    /* le foto stanno solo nella fascia dei nomi e sfumano verso il centro e verso il basso */
-    .h2h-bg {
-      display: block; position: absolute; top: 0; bottom: -8px; width: 38%; z-index: -1;
-      background-size: cover; background-position: center 25%;
-      -webkit-mask-composite: source-in; mask-composite: intersect;
-    }
-    .h2h-bg.sx { left: -16px;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 100%);
-      mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 100%); }
-    .h2h-bg.dx { right: -16px;
-      -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 30%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 100%);
-      mask-image: linear-gradient(270deg, #000 0%, #000 30%, transparent 100%), linear-gradient(180deg, #000 55%, transparent 100%); }
-    /* nomi vicino al punteggio, dove la foto e' gia' sfumata */
-    .h2h-united .h2h-u-name { text-align: right !important; }
-    .h2h-united .h2h-u-score + .h2h-u-name { text-align: left !important; }
-    .h2h-u-head .cl-avatar { display: none; }
-    .h2h-united .h2h-u-name, .h2h-united .h2h-u-stat {
-      text-shadow: 0 0 2px var(--bg-card), 0 0 6px var(--bg-card), 0 0 12px var(--bg-card), 0 0 16px var(--bg-card);
-    }
-    [data-theme="dark"] .h2h-united .h2h-u-name, [data-theme="dark"] .h2h-united .h2h-u-stat {
-      text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.7);
-    }
-    .h2h-united .h2h-u-name { font-size: 19px; font-weight: 700; padding: 0 4px; }
-    .h2h-united .h2h-u-score { background: var(--bg-card); }
-    .h2h-united .h2h-u-name { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; text-align: left; }
-    .h2h-united .h2h-u-score + .h2h-u-name { text-align: right; }
-    .h2h-united .h2h-u-score {
-      padding: 3px 11px; border-radius: 10px; color: var(--text-dim);
-      border: 1px solid var(--border-strong); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
-    }
-    .h2h-united .h2h-u-score strong { font-size: 19px; }
-    /* quattro dati in fila sotto i nomi: etichetta piccola sopra, valore grande sotto */
-    .h2h-united .h2h-u-stats {
-      display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 10px;
-    }
-    .h2h-united .h2h-u-stat {
-      flex-direction: column; align-items: center; gap: 3px; padding: 2px 4px;
-      background: none; border-radius: 0; text-align: center;
-    }
-    .h2h-united .h2h-u-stat + .h2h-u-stat { border-left: 0.5px solid var(--border); }
-    .h2h-united .h2h-u-stat .lbl { font-size: 10.5px; letter-spacing: 0.04em; color: var(--text-dim); white-space: nowrap; }
-    .h2h-united .h2h-u-stat .val { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    #stat-dado-wrap { display: flex; flex-direction: column; gap: 12px; }
-    .dado-player-card {
-      min-height: 0; padding: 0; border-radius: 14px; box-shadow: none;
-      background: var(--bg-card) !important; color: var(--text); flex: none;
-    }
-    .dado-player-card::after, .dado-player-card > .dado-player-name, .dado-player-card > .dado-player-stats { display: none; }
-    .dado-m { display: block; padding: 0 16px 4px; }
-    .dado-m-head {
-      position: relative; isolation: isolate; display: flex; align-items: center;
-      margin: 0 -16px; padding: 0 16px; min-height: 58px; overflow: hidden; border-radius: 14px 14px 0 0;
-    }
-    .dado-m-foto {
-      position: absolute; top: 0; bottom: 0; left: 0; width: 45%; z-index: -1;
-      background-size: cover; background-position: center 25%;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 100%);
-      mask-image: linear-gradient(90deg, #000 0%, #000 30%, transparent 100%);
-    }
-    .dado-m-nome {
-      margin-left: 31%; font-size: 21px; font-weight: 800; letter-spacing: -0.02em;
-      text-shadow: 0 0 2px var(--bg-card), 0 0 8px var(--bg-card), 0 0 14px var(--bg-card);
-    }
-    [data-theme="dark"] .dado-m-nome { text-shadow: 0 1px 3px #000, 0 0 10px rgba(0,0,0,0.9); }
-    .dado-m-riga {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-      padding: 11px 0; border-top: 0.5px solid var(--border); font-size: 15px;
-    }
-    .dado-m-riga b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .dm-n { font-weight: 400; font-size: 13px; color: var(--text-dim); }
-    /* tendine: chiuse si vedono solo nomi e punteggio, il tocco apre i dettagli */
-    .h2h-united .h2h-u-item, .dado-player-card { cursor: pointer; }
-    .h2h-united .h2h-u-item { padding-bottom: 0; }
-    .h2h-united .h2h-u-item.aperto { padding-bottom: 14px; }
-    .h2h-united .h2h-u-item:not(.aperto) .h2h-u-stats { display: none !important; }
-    .dado-player-card:not(.aperto) .dado-m-riga { display: none; }
-    .dado-player-card:not(.aperto) .dado-m-head { border-radius: 14px; }
-    .dado-player-card:not(.aperto) .dado-m { padding-bottom: 0; }
-    .m-freccia {
+    /* foto dei due giocatori sfumate ai lati della riga, dietro i testi */    /* le foto stanno solo nella fascia dei nomi e sfumano verso il centro e verso il basso */    /* nomi vicino al punteggio, dove la foto e' gia' sfumata */    /* quattro dati in fila sotto i nomi: etichetta piccola sopra, valore grande sotto */    #stat-dado-wrap { display: flex; flex-direction: column; gap: 12px; }
+    /* tendine: chiuse si vedono solo nomi e punteggio, il tocco apre i dettagli */    .m-freccia {
       display: block; flex: none; width: 9px; height: 9px; margin: 0 4px 4px 8px;
       border-right: 2.5px solid var(--text-faint); border-bottom: 2.5px solid var(--text-faint);
       transform: rotate(45deg); transition: transform 0.2s;
     }
     .aperto .m-freccia { transform: rotate(-135deg); margin-bottom: -4px; }
-    .dado-m-head .m-freccia { margin-left: auto; }
     /* negli scontri la freccia sta sopra la foto: bianca con ombra */
-    .h2h-u-head .m-freccia {
-      position: absolute; right: 2px; top: 50%; margin: -8px 0 0;
-      border-color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8));
-    }
-    .aperto .h2h-u-head .m-freccia { margin-top: -2px; }
-
     /* ── STAGIONI ── */
     details.stagione-item.card { background: none; overflow: visible; border-radius: 0; margin-bottom: 10px; }
     .stagione-head { background: var(--bg-card); border-radius: 14px; padding: 14px 16px; gap: 2px 10px; }
     .stagione-nome { font-size: 17px; }
     .stagione-meta { font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
-    .ico-trofeo { color: #d4a530; vertical-align: 0; }
     .stagione-body { border-top: none; padding-top: 10px; }
     .st-sec-title {
       display: block; border-top: none; padding: 14px 16px 7px;
@@ -3480,32 +3230,16 @@
   .albo-st span { display: block; font-size: 12px; font-weight: 400; color: var(--text-dim); }
   .albo-vinc { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600; }
   .albo-vinc .cl-avatar { display: flex; width: 32px; height: 32px; font-size: 13px; }
-  .albo-vinc::after { content: '\1F3C6'; font-size: 16px; }
 
   /* ── STATISTICHE ALL-TIME ── */
   #stat-extra { margin-bottom: 18px; }
   .cur-riga { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid var(--border); }
   .cur-riga:first-child { padding-top: 2px; }
   .cur-riga:last-child { border-bottom: none; padding-bottom: 2px; }
-  .cur-ico {
-    flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--bg-soft);
-    display: flex; align-items: center; justify-content: center; font-size: 20px;
-  }
   .cur-testo { flex: 1; min-width: 0; }
   .cur-tit { font-size: 15px; font-weight: 600; }
   .cur-sotto { font-size: 13px; color: var(--text-dim); }
   .cur-val { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .tor-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .tor-svg { width: min(260px, 78%); height: auto; overflow: visible; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.18)); }
-  .tor-bordi path { stroke: var(--bg-card); stroke-width: 3; }
-  .tor-anello { fill: none; stroke: var(--bg-card); stroke-width: 3; }
-  .tor-legenda { width: 100%; display: grid; grid-template-columns: 1fr; }
-  .tor-voce { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 15px; }
-  .tor-voce:last-child { border-bottom: none; }
-  .tor-mini { flex: none; width: 28px; height: 28px; border-radius: 7px; background-size: cover; background-position: center 30%; }
-  .tor-nome { flex: 1; min-width: 0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tor-n { color: var(--text-dim); font-size: 13px; font-variant-numeric: tabular-nums; }
-  .tor-pct { width: 44px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
   .ist-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
   .ist-mese { text-align: center; font-size: 17px; font-weight: 700; }
   .ist-mese span { display: block; font-size: 13px; font-weight: 500; color: var(--text-dim); }
@@ -3554,8 +3288,6 @@
   .ddm-nv .nv-sotto { font-size: 15px; }
   .ddm-nv .nv-img { opacity: 0.75; inset: -4px 0 -4px 52%; border-radius: 16px; z-index: 0;
     -webkit-mask-image: linear-gradient(270deg, #000 25%, transparent 100%); mask-image: linear-gradient(270deg, #000 25%, transparent 100%); }
-  .dado-m-nv .nv { padding: 4px 0 12px; border-top: 0.5px solid var(--border); padding-top: 12px; }
-  .dado-player-card:not(.aperto) .dado-m-nv { display: none; }
 
   /* ── FILTRI STORICO STAGIONI ARCHIVIATE: scritte blu come "Mostra dettagli" ── */
   .st-filtri { padding: 0 4px 6px; }
@@ -3631,7 +3363,6 @@
 
   /* tocco su riga -> finestra: piccola freccia al posto di tendine, matite e cestini */
   .dg-apri { margin-left: auto; font-size: 26px; font-weight: 300; line-height: 1; opacity: 0.55; padding-left: 6px; }
-  .h2h-u-head .dg-apri { position: relative; z-index: 1; }
   .dado-player-card, .h2h-u-item, .match-card { cursor: pointer; }
   .match-card { position: relative; }
   .mc-apri { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 2; font-size: 24px; font-weight: 300; color: var(--text-faint); pointer-events: none; }
@@ -3707,6 +3438,8 @@
     font-family: var(--font-t); font-size: 26px; font-weight: 800; font-stretch: 90%; white-space: nowrap; pointer-events: none; }
   .vs-et, .subsection-title, .st-sec-title, .ce-titolo, .dz-sc-et { font-family: var(--font-t) !important; font-size: 17px !important; font-weight: 800 !important; font-stretch: 90%; text-transform: none !important; letter-spacing: 0 !important; color: var(--text) !important; }
   .dz-sc-et { color: #eefafc !important; }
+  .subsection-title, .st-sec-title, .ce-titolo { padding-left: 0 !important; margin-left: 0 !important; }
+  .cc-overlay.fermo .cc-foglio { animation: none !important; }
   .vs-et { margin: 18px 0 8px; }
   .vs-quattro, .vs-due { display: grid; gap: 8px; }
   .vs-quattro { grid-template-columns: repeat(4, 1fr); } .vs-due { grid-template-columns: 1fr 1fr; }
@@ -3779,6 +3512,50 @@
   /* colore del giocatore: --ga pieno, --gt la scritta che ci sta sopra */
   [style*="--gc"] { --ga: var(--gc); --gt: #fff; }
   [data-theme="dark"] [style*="--gc"] { --ga: var(--gs); --gt: #14100a; }
+
+  /* ── STATISTICHE ── */
+  .sd { padding: 0 !important; background: none !important; border: none; box-shadow: none !important; }
+  .sd > div:last-child { display: grid; gap: 9px; }
+  .sd-riga { display: block; width: 100%; margin: 0; padding: 10px 12px 11px; border: 2px solid var(--riga); border-radius: 12px; background: none; color: var(--text); font-family: inherit; text-align: center; cursor: pointer; }
+  .sd-testa { display: grid; grid-template-columns: 44px 1fr auto 1fr 44px; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; }
+  .sd-testa i { height: 44px; border-radius: 8px; background: var(--seg-fondo) center 20% / cover; } .sd-testa b { font-family: var(--font-t); font-size: 27px; font-weight: 800; font-stretch: 90%; }
+  .sd-barra { display: flex; gap: 3px; height: 10px; margin: 10px 0 8px; border-radius: 5px; overflow: hidden; background: var(--seg-fondo); } .sd-barra i { min-width: 0; background: var(--ga); }
+  .sd-riga small, .sg small { font-size: 13px; color: var(--text-dim); }
+  #stat-dado-wrap, [id^="st-dado-"] { display: grid; gap: 12px; }
+  @media (min-width: 900px) { #stat-dado-wrap, [id^="st-dado-"] { grid-template-columns: repeat(3, 1fr); } }
+  .sg { padding: 12px; border-radius: 12px; background: var(--bg-card); cursor: pointer; }
+  .sg-testa { display: grid; grid-template-columns: 48px 1fr; column-gap: 11px; align-items: center; } .sg-testa i { grid-row: 1 / 3; height: 48px; border-radius: 8px; background: var(--seg-fondo) center 20% / cover; }
+  .sg-testa b { font-family: var(--font-t); font-size: 22px; font-weight: 800; font-stretch: 90%; line-height: 1.1; }
+  .sg-voci { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0 10px; }
+  .sg-voce > span:first-child { display: block; font-size: 13.5px; font-weight: 600; } .sg-voce b { display: block; font-family: var(--font-t); font-size: 25px; font-weight: 800; font-stretch: 90%; line-height: 1.25; }
+  .sg-barra, .us-barra { display: block; height: 8px; margin: 2px 0 5px; border-radius: 4px; background: var(--seg-fondo); overflow: hidden; } .sg-barra i { display: block; height: 100%; background: var(--ga); }
+  .sg p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; } .sg .nv { padding: 0; }
+  .us-riga { display: grid; grid-template-columns: 40px 1fr auto 40px; align-items: center; column-gap: 10px; width: 100%; margin: 0; padding: 7px 0; border: none; background: none; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+  .us-riga > i { grid-row: 1 / 3; height: 40px; border-radius: 6px; background: var(--seg-fondo) center 25% / cover; } .us-riga small { text-align: right; font-size: 14px; color: var(--text-dim); }
+  .us-barra { grid-column: 2 / -1; margin: 5px 0 0; } .us-barra i { display: block; height: 100%; border-radius: 4px; background: var(--text); }
+  .us:not(.tutti) .us-riga:nth-child(n+9), .us.tutti .mostra-tutti { display: none; }
+  .cur-riga { display: grid; grid-template-columns: 58px 1fr; } .cur-val { order: -1; font-family: var(--font-t); font-size: 28px; font-stretch: 90%; }
+  .nv-tit { text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .chart-legend-n { font-size: 12.5px; }
+
+  /* ── ARCHIVIO ── */
+  .stagione-head { display: flex !important; align-items: center; gap: 12px !important; padding: 10px 14px 10px 10px !important; border-radius: 12px !important; list-style: none; cursor: pointer; }
+  .stagione-foto { flex: none; width: 58px; height: 66px; border-radius: 8px; background: var(--seg-fondo) center 20% / cover; }
+  .stagione-item:not(.stagione-corrente) .stagione-foto { box-shadow: 0 0 0 3px var(--oro); }
+  .stagione-testo { flex: 1; min-width: 0; } .stagione-nome { display: block; font-size: 20px !important; } .stagione-meta { display: block !important; margin-top: 2px; font-size: 14px !important; line-height: 1.35; }
+  #stagione-corrente-riepilogo .deck-mu-stat-list { display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 8px; }
+  #stagione-corrente-riepilogo .deck-mu-stat-lbl { text-transform: none; letter-spacing: 0; font-size: 13px; }
+  .st-filtri-riga { flex-wrap: nowrap !important; align-items: center !important; gap: 7px !important; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 4px 16px !important; } .st-filtri-riga::-webkit-scrollbar { display: none; }
+  .st-filtri-riga > span { display: none; } .st-filtro { flex: none; min-height: 44px; padding: 0 14px; border-radius: 10px; background: var(--bg-card); color: var(--text); font-weight: 600; } .st-filtro.on { background: var(--blue); color: var(--su-blue); text-decoration: none; }
+  .cs-overlay { z-index: 480; } .cs-foglio { height: auto !important; max-height: 90vh; overflow-y: auto; }
+  .cs-foglio input { width: 100%; height: 50px; padding: 0 14px; border: none; border-radius: 12px; background: var(--bg-card); color: var(--text); font-family: inherit; font-size: 17px; font-weight: 600; box-sizing: border-box; }
+  .cs-foglio label.vs-et { display: block; margin-top: 6px; } .cs-foglio p { font-size: 16px; line-height: 1.45; margin: 0 0 10px; }
+  .cs-lista { display: grid; gap: 6px; max-height: 34vh; overflow-y: auto; border-radius: 12px; }
+  .cs-riga { display: block; width: 100%; min-height: 52px; margin: 0; padding: 8px 14px; border: none; border-radius: 10px; background: var(--bg-card); color: var(--text); font-family: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; } .cs-riga small { display: block; font-size: 13px; font-weight: 500; opacity: 0.85; }
+  .cs-riga.on { background: var(--blue); color: var(--su-blue); } .cs-riga.dopo { box-shadow: inset 5px 0 0 var(--blue); }
+  .cs-vai { width: 100%; min-height: 54px; margin: 14px 0 0; border: none; border-radius: 12px; background: var(--blue); color: var(--su-blue); font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+  .cs-vai.cs-rosso { background: var(--rosso-pieno); color: #fff; } .cs-vai.cs-indietro { margin-top: 8px; background: none; color: var(--text); box-shadow: inset 0 0 0 2px var(--riga); }
+  .cs-campione { display: grid; justify-items: center; width: 190px; margin: 6px auto 18px; padding: 6px 6px 12px; border-radius: 12px; background: var(--oro); color: var(--su-oro); text-align: center; font-size: 15px; font-weight: 600; } .cs-campione i { width: 100%; height: 170px; border-radius: 8px; background: center 20% / cover; } .cs-campione b { font-family: var(--font-t); font-size: 30px; font-stretch: 90%; line-height: 1.2; margin-top: 5px; }
 
   /* ── PODIO: la carta d'oro e' di chi e' in testa ── */
   .podio { width: 100%; box-sizing: border-box; max-width: 520px; margin-left: auto; margin-right: auto; display: grid; grid-template-columns: 1fr 1.22fr 1fr; align-items: end; gap: 10px; }
@@ -4683,8 +4460,8 @@
   <section id="stagioni">
     <h2 class="section-title-centered">Archivio</h2>
     <div class="inner-tab-bar">
-      <button class="inner-tab active" id="stab-archivio" onclick="switchStagioniTab('archivio')"><span class="ico-emoji">📚 </span>Stagioni</button>
-      <button class="inner-tab" id="stab-alltime" onclick="switchStagioniTab('alltime')"><span class="ico-emoji">🏆 </span>Di sempre</button>
+      <button class="inner-tab active" id="stab-archivio" onclick="switchStagioniTab('archivio')">Stagioni</button>
+      <button class="inner-tab" id="stab-alltime" onclick="switchStagioniTab('alltime')">Di sempre</button>
     </div>
 
     <div id="stagioni-archivio">
@@ -4757,7 +4534,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 162</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 163</div>
 </footer>
 
 </div>
@@ -5423,36 +5200,15 @@ function renderRiepilogo(partite = dati.partite, contId = 'riepilogo-h2h', cardI
   // ordinati per numero di scontri (match totali) decrescente
   const arr = Object.values(h2h).sort((x, y) => (y.va + y.vb) - (x.va + x.vb));
   const card = document.getElementById(cardId);
-  if (card) card.classList.add('h2h-united-card');
-  const html = `
-    <div class="h2h-united">
-      ${arr.map(r => {
-        const tot = r.va + r.vb;
-        const ultimoStr = r.ultimo ? `${r.ultimo.vincitore}` : '—';
-        const fotoA = ((dati.profili || {})[r.a] || {}).foto, fotoB = ((dati.profili || {})[r.b] || {}).foto;
-        return `<div class="h2h-u-item" onclick="apriH2H('${escapeHtml(r.a).replace(/'/g, "\\'")}', '${escapeHtml(r.b).replace(/'/g, "\\'")}', '${contId}')">
-          <div class="h2h-u-head">
-            ${fotoA ? `<span class="h2h-bg sx" style="background-image:url('${escapeHtml(fotoA)}')"></span>` : ''}
-            ${fotoB ? `<span class="h2h-bg dx" style="background-image:url('${escapeHtml(fotoB)}')"></span>` : ''}
-            ${avatarGiocatore(r.a)}
-            <span class="h2h-u-name">${r.a}</span>
-            <span class="h2h-u-score"><strong>${r.va}</strong>-<strong>${r.vb}</strong></span>
-            <span class="h2h-u-name">${r.b}</span>
-            <span class="dg-apri">\u203A</span>
-            ${avatarGiocatore(r.b)}
-          </div>
-          <div class="h2h-u-stats">
-            <div class="h2h-u-stat"><span class="lbl">Match</span><span class="val">${tot}</span></div>
-            <div class="h2h-u-stat"><span class="lbl">Game<span class="m-nascondi"> vinti</span></span><span class="val">${r.gamesA} - ${r.gamesB}</span></div>
-            <div class="h2h-u-stat"><span class="lbl">Dadi<span class="m-nascondi"> vinti</span></span><span class="val">${r.dadoA} - ${r.dadoB}</span></div>
-            <div class="h2h-u-stat"><span class="lbl">Ultima<span class="m-nascondi"> vittoria</span></span><span class="val">${ultimoStr}</span></div>
-          </div>
-          <div class="h2h-m">${tot} match · game ${r.gamesA}-${r.gamesB} · dadi ${r.dadoA}-${r.dadoB}${r.ultimo ? ` · ultima a ${escapeHtml(r.ultimo.vincitore)}` : ''}</div>
-        </div>`;
-      }).join('')}
-    </div>
-  `;
-  h2hDiv.innerHTML = html;
+  if (card) card.classList.add('sd');
+  const q = n => escapeHtml(n).replace(/'/g, "\\'");
+  h2hDiv.innerHTML = arr.map(r => {
+    const tot = r.va + r.vb;
+    return `<button class="sd-riga" onclick="apriH2H('${q(r.a)}', '${q(r.b)}', '${contId}')">
+      <span class="sd-testa"><i style="${sfondoUrl(fotoGioc(r.a))}"></i><span>${escapeHtml(r.a)}</span><b>${r.va}-${r.vb}</b><span>${escapeHtml(r.b)}</span><i style="${sfondoUrl(fotoGioc(r.b))}"></i></span>
+      <span class="sd-barra">${tot ? `<i style="${stileGioc(r.a)};flex:${r.va}"></i><i style="${stileGioc(r.b)};flex:${r.vb}"></i>` : ''}</span>
+      <small>${tot ? `${tot} partit${tot === 1 ? 'a' : 'e'}, game ${r.gamesA}-${r.gamesB}, dadi ${r.dadoA}-${r.dadoB}${r.ultimo ? `, ultima a ${escapeHtml(r.ultimo.vincitore)}` : ''}` : 'Non si sono ancora affrontati'}</small></button>`;
+  }).join('');
 }
 
 // foto tonda del giocatore (si vede solo su telefono), con l'iniziale se manca
@@ -5609,7 +5365,7 @@ function renderStatExtra(partite) {
     <h3 class="subsection-title">Curiosità</h3>
     <div class="card padded" id="sx-curiosita">${htmlCuriosita(_partiteExtra)}</div>
     <h3 class="subsection-title">Mazzi più usati</h3>
-    <div class="card padded" id="sx-torta">${htmlTortaMazzi(_partiteExtra)}</div>
+    <div class="card padded" id="sx-torta">${htmlUsoMazzi(_partiteExtra)}</div>
     <h3 class="subsection-title">Partite per giorno</h3>
     <div class="card padded" id="sx-istogramma"></div>`;
   const mesi = mesiConPartite();
@@ -5662,72 +5418,34 @@ function htmlCuriosita(partite) {
   const periodo = x => x.da === x.a ? fmtGiorno(x.da) : `${fmtGiorno(x.da)} – ${fmtGiorno(x.a)}`;
   const riga = (icona, titolo, valore, sotto) => `
     <div class="cur-riga">
-      <span class="cur-ico">${icona}</span>
       <div class="cur-testo"><div class="cur-tit">${titolo}</div><div class="cur-sotto">${sotto}</div></div>
       <div class="cur-val">${valore}</div>
     </div>`;
   return [
     equil ? riga('⚖️', 'Scontro più equilibrato', `${equil.va}-${equil.vb}`,
-      `${escapeHtml(equil.a)} vs ${escapeHtml(equil.b)} · ${equil.va + equil.vb} match`) : '',
+      `${escapeHtml(equil.a)} vs ${escapeHtml(equil.b)}, ${equil.va + equil.vb} match`) : '',
     sbil && sbil !== equil ? (() => { const d = domina(sbil); return riga('💥', 'Scontro meno equilibrato', `${d.va}-${d.vb}`,
-      `${escapeHtml(d.a)} vs ${escapeHtml(d.b)} · ${d.va + d.vb} match`); })() : '',
+      `${escapeHtml(d.a)} vs ${escapeHtml(d.b)}, ${d.va + d.vb} match`); })() : '',
     frequente ? (() => { const d = domina(frequente); return riga('⚔️', 'Match più giocato', `${d.va + d.vb}`,
-      `${escapeHtml(d.a)} vs ${escapeHtml(d.b)} · bilancio ${d.va}-${d.vb}`); })() : '',
-    migliore ? riga('🔥', 'Migliore streak di vittorie', `${migliore.n}`,
-      `${escapeHtml(migliore.g)} · ${periodo(migliore)}`) : '',
-    peggiore ? riga('🧊', 'Peggiore streak di sconfitte', `${peggiore.n}`,
-      `${escapeHtml(peggiore.g)} · ${periodo(peggiore)}`) : '',
+      `${escapeHtml(d.a)} vs ${escapeHtml(d.b)}, bilancio ${d.va}-${d.vb}`); })() : '',
+    migliore ? riga('🔥', 'Migliore serie di vittorie', `${migliore.n}`,
+      `${escapeHtml(migliore.g)}, ${periodo(migliore)}`) : '',
+    peggiore ? riga('🧊', 'Peggiore serie di sconfitte', `${peggiore.n}`,
+      `${escapeHtml(peggiore.g)}, ${periodo(peggiore)}`) : '',
   ].join('') || '<div class="empty">Servono più partite.</div>';
 }
 
-// torta dei mazzi: ogni spicchio mostra l'immagine del mazzo invece di un colore
-function htmlTortaMazzi(partite) {
+// quanto e' stato giocato ogni mazzo, dal piu' usato
+function htmlUsoMazzi(partite) {
   const uso = {};
   partite.forEach(p => { uso[p.m1] = (uso[p.m1] || 0) + 1; uso[p.m2] = (uso[p.m2] || 0) + 1; });
-  let voci = Object.entries(uso).sort((a, b) => b[1] - a[1]);
+  const voci = Object.entries(uso).sort((a, b) => b[1] - a[1]);
   const tot = voci.reduce((s, v) => s + v[1], 0);
   if (!tot) return '<div class="empty">Nessun mazzo usato.</div>';
-  if (voci.length > 8) {   // oltre 7 spicchi diventano illeggibili: il resto va in "Altri"
-    const altri = voci.slice(7).reduce((s, v) => s + v[1], 0);
-    voci = voci.slice(0, 7).concat([['Altri', altri]]);
-  }
-  const R = 120, C = 130;
-  const colori = ['#8e8e93', '#ff9f0a', '#30d158', '#64d2ff', '#bf5af2', '#ff375f', '#ffd60a', '#5e5ce6'];
-  let ang = -Math.PI / 2, defs = '', spicchi = '', bordi = '';
-  voci.forEach(([nome, n], i) => {
-    const da = ang, a = ang + 2 * Math.PI * n / tot; ang = a;
-    const id = 'tor' + i;
-    const intero = n === tot;
-    const forma = intero
-      ? `<circle cx="${C}" cy="${C}" r="${R}"/>`
-      : `<path d="M${C} ${C} L${C + R * Math.cos(da)} ${C + R * Math.sin(da)} A${R} ${R} 0 ${a - da > Math.PI ? 1 : 0} 1 ${C + R * Math.cos(a)} ${C + R * Math.sin(a)}Z"/>`;
-    defs += `<clipPath id="${id}">${forma}</clipPath>`;
-    const img = nome === 'Altri' ? null : imgMazzo(nome);
-    // l'immagine si centra sullo spicchio, cosi' se ne vede la parte giusta
-    const mid = (da + a) / 2, cx = C + R * 0.55 * Math.cos(mid), cy = C + R * 0.55 * Math.sin(mid);
-    const L = 2 * R;
-    spicchi += img
-      ? `<image href="${img}" x="${cx - L / 2}" y="${cy - L / 2}" width="${L}" height="${L}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`
-      : `<g clip-path="url(#${id})"><rect x="0" y="0" width="${2 * C}" height="${2 * C}" fill="${colori[i % colori.length]}"/></g>`;
-    if (!intero) bordi += `<path d="M${C} ${C} L${C + R * Math.cos(da)} ${C + R * Math.sin(da)}"/>`;
-  });
-  const legenda = voci.map(([nome, n], i) => {
-    const img = nome === 'Altri' ? null : imgMazzo(nome);
-    return `<div class="tor-voce"${nome === 'Altri' ? '' : ` data-mazzo="${escapeHtml(nome)}"`}>
-      <span class="tor-mini"${img ? ` style="background-image:url('${img}')"` : ` style="background:${colori[i % colori.length]}"`}></span>
-      <span class="tor-nome">${escapeHtml(nome)}</span>
-      <span class="tor-n">${n}</span>
-      <span class="tor-pct">${Math.round(100 * n / tot)}%</span>
-    </div>`;
-  }).join('');
-  return `<div class="tor-wrap">
-      <svg class="tor-svg" viewBox="0 0 ${2 * C} ${2 * C}" role="img" aria-label="Mazzi più usati">
-        <defs>${defs}</defs>${spicchi}
-        <g class="tor-bordi">${bordi}</g>
-        <circle class="tor-anello" cx="${C}" cy="${C}" r="${R}"/>
-      </svg>
-      <div class="tor-legenda">${legenda}</div>
-    </div>`;
+  return `<div class="us">${voci.map(([nome, n]) => `<button class="us-riga" data-mazzo="${escapeHtml(nome)}">
+      <i style="${sfondoUrl(imgMazzo(nome))}"></i><span class="us-nome">${escapeHtml(nome)}</span><b>${n}</b><small>${Math.round(100 * n / tot)}%</small>
+      <span class="us-barra"><i style="width:${100 * n / voci[0][1]}%"></i></span></button>`).join('')}
+    ${voci.length > 8 ? `<button class="mostra-tutti" onclick="this.parentElement.classList.add('tutti')">Mostra tutti i ${voci.length} mazzi</button>` : ''}</div>`;
 }
 
 function mesiConPartite() {
@@ -5832,8 +5550,8 @@ function htmlNemesiVittima(nome, partite, perMazzo = false) {
       <span class="nv-testo"><span class="nv-tit">${tit}</span><b>${x ? escapeHtml(x.mazzo) : '—'}</b><span class="nv-sotto">${x ? sotto(x) : 'Nessun dato'}</span></span>
     </div>`;
   return `<div class="nv">
-    ${voce('Nemesi', nemesi, x => `${x.p} sconfitt${x.p === 1 ? 'a' : 'e'} · ${x.v}-${x.p}`)}
-    ${voce('Vittima preferita', vittima, x => `${x.v} vittori${x.v === 1 ? 'a' : 'e'} · ${x.v}-${x.p}`)}
+    ${voce('Nemesi', nemesi, x => `${x.p} sconfitt${x.p === 1 ? 'a' : 'e'}, ${x.v}-${x.p}`)}
+    ${voce('Vittima preferita', vittima, x => `${x.v} vittori${x.v === 1 ? 'a' : 'e'}, ${x.v}-${x.p}`)}
   </div>`;
 }
 
@@ -5869,16 +5587,16 @@ function htmlRecord(partite) {
   const mazzo = Object.entries(usoMazzi).sort((x, y) => y[1] - x[1])[0];
   const rival = Object.values(coppie).sort((x, y) => (y.va + y.vb) - (x.va + x.vb))[0];
   const periodo = x => x.da === x.a ? fmtGiorno(x.da) : `dal ${fmtGiorno(x.da)} al ${fmtGiorno(x.a)}`;
-  const riga = (ico, tit, val, sotto) => `<div class="cur-riga"><span class="cur-ico">${ico}</span>
+  const riga = (ico, tit, val, sotto) => `<div class="cur-riga">
     <div class="cur-testo"><div class="cur-tit">${tit}</div><div class="cur-sotto">${sotto}</div></div><div class="cur-val">${val}</div></div>`;
   const giornoLungo = d => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
   return [
-    vitt ? riga('🔥', 'Più vittorie di fila', vitt.n, `${escapeHtml(vitt.chi)} · ${periodo(vitt)}`) : '',
-    sconf ? riga('🧊', 'Più sconfitte di fila', sconf.n, `${escapeHtml(sconf.chi)} · ${periodo(sconf)}`) : '',
-    imbatt ? riga('🛡️', 'Mazzo imbattuto più a lungo', imbatt.n, `${escapeHtml(imbatt.chi)} · ${imbatt.n} vittorie di fila · ${periodo(imbatt)}`) : '',
+    vitt ? riga('🔥', 'Più vittorie di fila', vitt.n, `${escapeHtml(vitt.chi)}, ${periodo(vitt)}`) : '',
+    sconf ? riga('🧊', 'Più sconfitte di fila', sconf.n, `${escapeHtml(sconf.chi)}, ${periodo(sconf)}`) : '',
+    imbatt ? riga('🛡️', 'Mazzo imbattuto più a lungo', imbatt.n, `${escapeHtml(imbatt.chi)}, ${imbatt.n} vittorie di fila, ${periodo(imbatt)}`) : '',
     mazzo ? riga('🃏', 'Mazzo più giocato', mazzo[1], escapeHtml(mazzo[0])) : '',
     giorno ? riga('📅', 'Giorno con più partite', giorno[1], giornoLungo(giorno[0])) : '',
-    rival ? riga('⚔️', 'Sfida più giocata', rival.va + rival.vb, `${escapeHtml(rival.a)} vs ${escapeHtml(rival.b)} · ${rival.va}-${rival.vb}`) : '',
+    rival ? riga('⚔️', 'Sfida più giocata', rival.va + rival.vb, `${escapeHtml(rival.a)} vs ${escapeHtml(rival.b)}, ${rival.va}-${rival.vb}`) : '',
   ].join('');
 }
 
@@ -6450,40 +6168,14 @@ function renderStatDado(partite = dati.partite, contId = 'stat-dado-wrap') {
     classificaOrd[b].punti - classificaOrd[a].punti || classificaOrd[b].v - classificaOrd[a].v
   );
 
-  const rows = ordine.map(g => {
-    const s = stat[g] || { primoV:0, primoT:0, secondoV:0, secondoT:0, dadoV:0, dadoT:0, dadoWinV:0,
-                           v20:0, v21:0, s21:0, s20:0 };
-    const wrDado    = s.dadoV > 0 ? pct(s.dadoWinV, s.dadoV) : '—';
-    const wrPrimo   = s.primoT > 0   ? pct(s.primoV, s.primoT)     : '—';
-    const wrSecondo = s.secondoT > 0 ? pct(s.secondoV, s.secondoT) : '—';
-    const img = GIOCATORI_IMG[g];
-    const bg = img ? `background-image:url('${img}')` : '';
-    const pr = (v, t) => t > 0 ? `${pct(v, t)} <span class="dm-n">su ${t}</span>` : '—';
-    const telefono = `<div class="dado-m">
-      <div class="dado-m-head">${img ? `<span class="dado-m-foto" style="background-image:url('${img}')"></span>` : ''}<span class="dado-m-nome">${g}</span><span class="dg-apri">\u203A</span></div>
-      <div class="dado-m-riga"><span>Dado vinto</span><b>${s.dadoT > 0 ? `${s.dadoV}/${s.dadoT} <span class="dm-n">(${pct(s.dadoV, s.dadoT)})</span>` : '—'}</b></div>
-      <div class="dado-m-riga"><span>Win rate col dado</span><b>${wrDado}</b></div>
-      <div class="dado-m-riga"><span>Win rate da primo</span><b>${pr(s.primoV, s.primoT)}</b></div>
-      <div class="dado-m-riga"><span>Win rate da secondo</span><b>${pr(s.secondoV, s.secondoT)}</b></div>
-      <div class="dado-m-riga"><span>Vittorie 2-0 · 2-1</span><b>${s.v20} · ${s.v21}</b></div>
-      <div class="dado-m-riga"><span>Sconfitte 2-1 · 2-0</span><b>${s.s21} · ${s.s20}</b></div>
-      <div class="dado-m-nv">${htmlNemesiVittima(g, partite)}</div>
-    </div>`;
-    return `<div class="dado-player-card" style="${bg}" data-giocatore="${escapeHtml(g)}">
-      ${telefono}
-      <span class="dado-player-name">${g}</span>
-      <div class="dado-player-stats">
-        <div class="dps-item"><span class="dps-lbl">Dado vinto</span><span class="dps-val">${s.dadoV}/${s.dadoT}${s.dadoT>0?' ('+pct(s.dadoV,s.dadoT)+')':''}</span></div>
-        <div class="dps-item"><span class="dps-lbl">WR col dado</span><span class="dps-val">${wrDado}</span></div>
-        <div class="dps-item"><span class="dps-lbl">Volte 1°</span><span class="dps-val">${s.primoT}</span></div>
-        <div class="dps-item"><span class="dps-lbl">Volte 2°</span><span class="dps-val">${s.secondoT}</span></div>
-        <div class="dps-item"><span class="dps-lbl">WR da 1°</span><span class="dps-val">${wrPrimo}</span></div>
-        <div class="dps-item"><span class="dps-lbl">WR da 2°</span><span class="dps-val">${wrSecondo}</span></div>
-        <div class="dps-item"><span class="dps-lbl">Vittorie 2-0</span><span class="dps-val">${s.v20}</span></div>
-        <div class="dps-item"><span class="dps-lbl">Vittorie 2-1</span><span class="dps-val">${s.v21}</span></div>
-        <div class="dps-item"><span class="dps-lbl">Sconfitte 2-1</span><span class="dps-val">${s.s21}</span></div>
-        <div class="dps-item"><span class="dps-lbl">Sconfitte 2-0</span><span class="dps-val">${s.s20}</span></div>
-      </div>
+  const barra = (et, v, t) => `<span class="sg-voce"><span>${et}</span><b>${pct(v, t)}</b><span class="sg-barra"><i style="width:${t ? 100 * v / t : 0}%"></i></span><small>${t ? `${v} su ${t}` : 'nessuna'}</small></span>`;
+  const rows = ordine.filter(g => stat[g]).map(g => {
+    const s = stat[g];
+    return `<div class="sg" data-giocatore="${escapeHtml(g)}" style="${stileGioc(g)}">
+      <div class="sg-testa"><i style="${sfondoUrl(fotoGioc(g) || GIOCATORI_IMG[g])}"></i><b>${escapeHtml(g)}</b><small>Vittorie quando</small></div>
+      <div class="sg-voci">${barra('vince il dado', s.dadoWinV, s.dadoV)}${barra('va primo', s.primoV, s.primoT)}${barra('va secondo', s.secondoV, s.secondoT)}</div>
+      <p>Dado vinto ${s.dadoV} volte su ${s.dadoT}${s.dadoT ? ` (${pct(s.dadoV, s.dadoT)})` : ''}.<br>Vinte: ${s.v20} per 2-0, ${s.v21} per 2-1. Perse: ${s.s21} per 2-1, ${s.s20} per 2-0.</p>
+      ${htmlNemesiVittima(g, partite)}
     </div>`;
   }).join('');
 
@@ -7789,8 +7481,10 @@ function vsApriScelta(pref, n) {
   let ov = document.getElementById('vs-overlay');
   if (!ov) { ov = document.createElement('div'); ov.id = 'vs-overlay'; ov.className = 'cc-overlay vs-overlay';
     ov.addEventListener('click', e => { if (e.target === ov) vsChiudiScelta(); }); document.body.appendChild(ov); }
+  ov.classList.remove('fermo');
   vsDisegnaScelta();
   ov.classList.add('open');
+  setTimeout(() => ov.classList.add('fermo'), 350);   // toccando un giocatore il foglio non riparte da sotto
 }
 function vsChiudiScelta() { document.getElementById('vs-overlay')?.classList.remove('open'); }
 function vsDisegnaScelta() {
@@ -9068,7 +8762,7 @@ function ordinaClassifica(stat) {
   const wr = s => s.partite ? s.v / s.partite : -1;
   return Object.entries(stat).sort((a, b) => wr(b[1]) - wr(a[1]) || (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite);
 }
-// le stagioni chiuse prima della versione 162 erano ordinate per punti: il loro campione non cambia
+// le stagioni chiuse prima della versione 163 erano ordinate per punti: il loro campione non cambia
 function ordinaPerPunti(stat) {
   return Object.entries(stat).sort((a, b) => b[1].punti - a[1].punti || b[1].v - a[1].v);
 }
@@ -9135,7 +8829,7 @@ function tabellaClassifica(ord) {
   return htmlPodio(ord, (_, s) => s.punti + (s.punti === 1 ? ' punto' : ' punti'));
 }
 
-const SVG_TROFEO = '<svg class="ico-svg ico-trofeo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
+
 
 function renderListaStagioni() {
   const cont = document.getElementById('lista-stagioni');
@@ -9148,8 +8842,8 @@ function renderListaStagioni() {
   const inTesta = dati.partite.length && ordCorr.length ? ordCorr[0][0] : '\u2014';
   const corrente = `<details class="card stagione-item stagione-corrente" data-k="corrente">
       <summary class="stagione-head">
-        <span class="stagione-nome">Stagione ${numCorrente}</span>
-        <span class="stagione-meta"><span class="ico-emoji">\uD83C\uDFC6 </span>${SVG_TROFEO}${escapeHtml(inTesta)} \u00B7 ${dati.partite.length} partite \u00B7 in corso</span>
+        <i class="stagione-foto" style="${sfondoUrl(fotoGioc(inTesta))}"></i><span class="stagione-testo"><span class="stagione-nome">Stagione ${numCorrente}</span>
+        <span class="stagione-meta">${dati.partite.length ? `In testa ${escapeHtml(inTesta)}, ${dati.partite.length} partite` : 'Ancora nessuna partita'}</span></span>
         <span class="stagione-arrow">\u25B6</span>
       </summary>
       <div class="stagione-body stagione-corrente-body">
@@ -9158,7 +8852,7 @@ function renderListaStagioni() {
         ${tabellaClassifica(ordCorr)}
         <div class="st-sec-title">Classifica mazzi</div>
         <div id="st-mazzi-corrente"></div>
-        <button class="danger chiudi-stagione-btn" style="width:100%;margin-top:14px" onclick="chiudiStagione()"><span class="ico-emoji">\uD83D\uDD12 </span>Chiudi stagione e archivia</button>
+        <button class="danger chiudi-stagione-btn" style="width:100%;margin-top:14px" onclick="chiudiStagione()">Chiudi la stagione</button>
         <p class="section-note m-nascondi" style="margin:10px 0 0;text-align:left">
           Archivia tutte le partite giocate finora in una nuova stagione e azzera la classifica.
           I giocatori, i mazzi e le decklist restano. L'operazione non si annulla.
@@ -9179,8 +8873,8 @@ function renderListaStagioni() {
     const k = st.id;
     return `<details class="card stagione-item" data-k="${k}" ontoggle="renderDettaglioStagione('${k}')">
       <summary class="stagione-head">
-        <span class="stagione-nome">${escapeHtml(st.nome || ('Stagione ' + st.numero))}</span>
-        <span class="stagione-meta"><span class="ico-emoji">\uD83C\uDFC6 </span>${SVG_TROFEO}${escapeHtml(vincitore)} \u00B7 ${nPartite} partite \u00B7 ${data}</span>
+        <i class="stagione-foto" style="${sfondoUrl(fotoGioc(vincitore))}"></i><span class="stagione-testo"><span class="stagione-nome">${escapeHtml(st.nome || ('Stagione ' + st.numero))}</span>
+        <span class="stagione-meta">Campione ${escapeHtml(vincitore)}, ${nPartite} partite, chiusa il ${data}</span></span>
         <span class="stagione-arrow">\u25B6</span>
       </summary>
       <div class="stagione-body">
@@ -9332,7 +9026,7 @@ function renderAllTime() {
 
     ${vincitori.length ? `<h3 class="subsection-title at-titolo">Albo d'oro</h3>
     <div class="card padded albo" style="margin-bottom:16px">
-      ${albo.length ? `<div class="albo-titoli">${albo.map(([g, n]) => `<span class="albo-chip">${avatarGiocatore(g)}<b>${escapeHtml(g)}</b> ${'\uD83C\uDFC6'.repeat(Math.min(n, 5))}<span>${n} titol${n === 1 ? 'o' : 'i'}</span></span>`).join('')}</div>` : ''}
+      ${albo.length ? `<div class="albo-titoli">${albo.map(([g, n]) => `<span class="albo-chip">${avatarGiocatore(g)}<b>${escapeHtml(g)}</b> <span>${n} titol${n === 1 ? 'o' : 'i'}</span></span>`).join('')}</div>` : ''}
       ${vincitori.map(v => `<div class="albo-riga"><span class="albo-st">${escapeHtml(v.nome)}<span>${v.n} partite</span></span>
         <span class="albo-vinc">${v.g ? avatarGiocatore(v.g) + escapeHtml(v.g) : '\u2014'}</span></div>`).join('')}
     </div>` : ''}
@@ -9345,39 +9039,63 @@ function renderAllTime() {
       : `<div class="mz">${mazziOrd.map(([nome, s], i) => htmlCartaMazzo(nome, s, i)).join('')}</div>`}`;
 }
 
-// Archivia la stagione in corso e riparte da zero.
+// Archivia la stagione in corso e riparte da zero, in due passaggi: prima si sceglie nome e
+// ultima partita, poi si conferma il riepilogo.
 // Scrive PRIMA l'archivio e svuota solo dopo che la scrittura è andata a buon fine.
+let _chiusura = null;
 async function chiudiStagione() {
-  if (!dati.partite.length) { alert('Non ci sono partite da archiviare.'); return; }
+  if (!dati.partite.length) { mostraAvviso('Non ci sono partite da archiviare.'); return; }
   const stagioni = await caricaStagioni(true);
   const numero = stagioni.reduce((m, s) => Math.max(m, s.numero || 0), 0) + 1;
-
-  const nome = prompt(`Come vuoi chiamare la stagione che stai chiudendo?`, `Stagione ${numero}`);
-  if (nome === null) return;
-  // le ultime partite registrate possono appartenere gia' alla stagione nuova: restano fuori dall'archivio
-  const ultima = dati.partite[dati.partite.length - 1];
-  const descr = p => `${formatData(p.data)} · ${p.g1} (${p.m1}) ${p.risultato} ${p.g2} (${p.m2})`;
-  const risp = prompt(
-    `Quante delle ultime partite registrate fanno già parte della NUOVA stagione?\n` +
-    `Scrivi 0 se vanno archiviate tutte.\n\nUltima partita registrata:\n${descr(ultima)}`, '0');
-  if (risp === null) return;
-  const tieni = parseInt(risp, 10);
-  if (isNaN(tieni) || tieni < 0 || tieni >= dati.partite.length) { alert('Numero non valido: non è stato modificato nulla.'); return; }
+  _chiusura = { nome: `Stagione ${numero}`, tieni: 0, passo: 1 };
+  document.getElementById('cs-overlay')?.remove();
+  const ov = document.createElement('div');
+  ov.className = 'cc-overlay open cs-overlay'; ov.id = 'cs-overlay';
+  ov.addEventListener('click', e => { if (e.target === ov && !_chiusura.salva) csChiudi(); });
+  document.body.appendChild(ov);
+  csDisegna();
+}
+function csChiudi() { document.getElementById('cs-overlay')?.remove(); }
+function csDisegna() {
+  const c = _chiusura, pt = dati.partite, n = pt.length - c.tieni;
+  const ov = document.getElementById('cs-overlay');
+  const campione = ordinaClassifica(statGiocatoriDa(pt.slice(0, n), dati.giocatori))[0][0];
+  const partite = k => `${k} partit${k === 1 ? 'a' : 'e'}`;
+  const pos = ov.querySelector('.cs-lista')?.scrollTop || 0;
+  ov.innerHTML = `<div class="cc-foglio cs-foglio"><div class="cc-foglio-testa"><span>${c.passo === 1 ? 'Chiudi la stagione' : 'Tutto giusto?'}</span><button class="cc-chiudi" onclick="csChiudi()" aria-label="Chiudi">✕</button></div>
+    ${c.passo === 1 ? `
+      <label class="vs-et" for="cs-nome">Nome della stagione</label>
+      <input type="text" id="cs-nome" value="${escapeHtml(c.nome)}" oninput="csNome(this.value)">
+      <div class="vs-et">Ci sono partite della stagione nuova?</div>
+      <p class="sez-nota">Tocca la prima che ne fa già parte: resterà fuori dall'archivio, insieme alle successive.</p>
+      <div class="cs-lista"><button class="cs-riga${c.tieni ? '' : ' on'}" onclick="csTieni(0)">No, archivia tutte</button>
+        ${pt.slice(1).map((p, i) => { const t = pt.length - 1 - i; return `<button class="cs-riga${t === c.tieni ? ' on' : t < c.tieni ? ' dopo' : ''}" onclick="csTieni(${t})"><b>${p.g1} ${p.risultato} ${p.g2}</b><small>${formatData(p.data)}, ${escapeHtml(p.m1)} contro ${escapeHtml(p.m2)}</small></button>`; }).reverse().join('')}</div>
+      <button class="cs-vai" onclick="csPasso(2)">Continua</button>`
+    : `<div class="cs-campione"><i style="${sfondoUrl(fotoGioc(campione))}"></i><b>${escapeHtml(campione)}</b><span>campione di ${escapeHtml(c.nome.trim() || 'questa stagione')}</span></div>
+      <p>${n === 1 ? 'Va' : 'Vanno'} in archivio ${partite(n)}. ${c.tieni ? `La stagione nuova parte con ${partite(c.tieni)}.` : 'La stagione nuova parte da zero.'} Giocatori, mazzi e decklist restano.</p>
+      <p><b>Non si può annullare.</b></p>
+      <button class="cs-vai cs-rosso" id="cs-ok" onclick="csConferma()">Archivia ${partite(n)}</button><button class="cs-vai cs-indietro" onclick="csPasso(1)">Indietro</button>`}</div>`;
+  const l = ov.querySelector('.cs-lista'); if (l) l.scrollTop = pos;
+  setTimeout(() => ov.classList.add('fermo'), 350);
+}
+function csNome(v) { _chiusura.nome = v; }
+function csTieni(t) { _chiusura.tieni = t; csDisegna(); }
+function csPasso(k) { _chiusura.passo = k; csDisegna(); }
+async function csConferma() {
+  if (_chiusura.salva) return;
+  _chiusura.salva = true;
+  const b = document.getElementById('cs-ok'); b.disabled = true; b.textContent = 'Archiviazione…';
+  const { nome, tieni } = _chiusura;
   const archiviate = dati.partite.slice(0, dati.partite.length - tieni);
   const restano = dati.partite.slice(dati.partite.length - tieni);
-  const conferma = prompt(
-    `Stai per archiviare ${archiviate.length} partite e azzerare la classifica.\n` +
-    (tieni ? `Restano nella nuova stagione ${tieni} partit${tieni === 1 ? 'a' : 'e'}:\n${restano.map(descr).join('\n')}\n` : '') +
-    `Giocatori, mazzi e decklist restano invariati.\n` +
-    `L'operazione NON si annulla.\n\nScrivi CHIUDI per confermare:`);
-  if (conferma !== 'CHIUDI') { alert('Operazione annullata: non è stato modificato nulla.'); return; }
-
-  const stat = statGiocatoriDa(archiviate, dati.giocatori);
-  const classifica = ordinaClassifica(stat).map(([g, s], i) => ({
+  const classifica = ordinaClassifica(statGiocatoriDa(archiviate, dati.giocatori)).map(([g, s], i) => ({
     pos: i + 1, giocatore: g, punti: s.punti, v: s.v, p: s.p, partite: s.partite
   }));
-
+  let numero;
   try {
+    // il numero si rilegge adesso: se la lettura non riesce ci si ferma, per non scrivere sopra una stagione gia' archiviata
+    numero = 1; (await getDocs(collection(db, 'stagioni'))).forEach(d => { numero = Math.max(numero, (d.data().numero || 0) + 1); });
+    if ((await getDoc(doc(db, 'stagioni', 'stagione_' + numero))).exists()) throw new Error('stagione gia presente');
     await setDoc(doc(db, 'stagioni', 'stagione_' + numero), {
       numero,
       nome: (nome || '').trim() || `Stagione ${numero}`,
@@ -9388,18 +9106,19 @@ async function chiudiStagione() {
       classifica
     });
   } catch (e) {
-    alert('Errore durante l\'archiviazione: non è stato cancellato nulla. Riprova.');
+    _chiusura.salva = false; csDisegna();
+    alert('Non sono riuscito ad archiviare: non è stato cancellato nulla. Controlla la connessione e riprova.');
     return;
   }
-
   dati.partite = restano;
   await salvaDatiCloud();
   _stagioniCache = null;
+  csChiudi(); chiudiStagionePopup();
   popolaTutto();
   await apriStagioni();
-  alert(`Stagione ${numero} archiviata. ` + (tieni ? `La nuova stagione parte con ${tieni} partit${tieni === 1 ? 'a' : 'e'}.` : 'La nuova stagione parte da zero.'));
+  mostraAvviso(`${escapeHtml((nome || '').trim() || 'Stagione ' + numero)} è in archivio.`);
 }
-
+Object.assign(window, { csChiudi, csNome, csTieni, csPasso, csConferma });
 window.apriStagioni = apriStagioni;
 window.switchStagioniTab = switchStagioniTab;
 window.chiudiStagione = chiudiStagione;
