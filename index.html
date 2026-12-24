@@ -3581,37 +3581,35 @@
   .vitt-overlay {
     position: fixed; inset: 0; z-index: 5000; overflow: hidden; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(circle at 50% 45%, rgba(40, 30, 90, 0.92), rgba(5, 5, 15, 0.96));
+    background: radial-gradient(circle at 50% 45%, rgba(20, 74, 90, 0.95), rgba(6, 22, 28, 0.98));
     animation: vittEntra 0.35s ease;
   }
   .vitt-overlay.via { animation: vittEsce 0.4s ease forwards; }
   @keyframes vittEntra { from { opacity: 0; } } @keyframes vittEsce { to { opacity: 0; } }
   .vitt-raggi {
     position: absolute; left: 50%; top: 45%; width: 160vmax; height: 160vmax; margin: -80vmax 0 0 -80vmax;
-    background: repeating-conic-gradient(rgba(255, 214, 10, 0.16) 0 8deg, transparent 8deg 20deg);
+    background: repeating-conic-gradient(rgba(255, 203, 61, 0.16) 0 8deg, transparent 8deg 20deg);
     -webkit-mask-image: radial-gradient(circle, #000 0, transparent 45%); mask-image: radial-gradient(circle, #000 0, transparent 45%);
     animation: vittGira 8s linear infinite;
   }
   @keyframes vittGira { to { transform: rotate(360deg); } }
   .vitt-centro { position: relative; text-align: center; color: #fff; }
   .vitt-titolo {
-    font-size: 44px; font-weight: 900; letter-spacing: 0.06em;
-    background: linear-gradient(180deg, #fff6c8, #ffc83d 55%, #e08a00); -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 4px 14px rgba(255, 190, 40, 0.55));
+    font-family: var(--font-t); font-size: 52px; font-weight: 800; font-stretch: 90%; color: var(--oro);
     animation: vittTitolo 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) both;
   }
   @keyframes vittTitolo { from { transform: scale(0.3); opacity: 0; } }
   .vitt-carta {
-    width: min(210px, 52vw); aspect-ratio: 1; margin: 18px auto 16px; border-radius: 22px;
+    width: min(210px, 52vw); aspect-ratio: 1; margin: 18px auto 16px; border-radius: 14px;
     background: #2c2c3a center / cover; display: flex; align-items: center; justify-content: center; font-size: 80px; font-weight: 900;
-    box-shadow: 0 0 0 3px #ffd60a, 0 0 40px rgba(255, 214, 10, 0.65), 0 20px 50px rgba(0,0,0,0.6);
+    box-shadow: 0 0 0 3px #ffcb3d, 0 0 40px rgba(255, 203, 61, 0.65), 0 20px 50px rgba(0,0,0,0.6);
     animation: vittCarta 0.9s cubic-bezier(0.2, 1.3, 0.4, 1) 0.1s both, vittPulsa 1.6s ease-in-out 1s infinite;
   }
   @keyframes vittCarta { from { transform: rotateY(180deg) scale(0.4); opacity: 0; } }
-  @keyframes vittPulsa { 50% { box-shadow: 0 0 0 3px #ffd60a, 0 0 70px rgba(255, 214, 10, 0.9), 0 20px 50px rgba(0,0,0,0.6); } }
+  @keyframes vittPulsa { 50% { box-shadow: 0 0 0 3px #ffcb3d, 0 0 70px rgba(255, 203, 61, 0.9), 0 20px 50px rgba(0,0,0,0.6); } }
   .vitt-mazzo { font-size: 28px; font-weight: 800; animation: vittSu 0.5s ease 0.45s both; }
   .vitt-chi { font-size: 17px; color: rgba(255,255,255,0.8); margin-top: 4px; animation: vittSu 0.5s ease 0.6s both; }
-  .vitt-chi b { color: #ffd60a; }
+  .vitt-chi b { color: #ffcb3d; }
   @keyframes vittSu { from { transform: translateY(14px); opacity: 0; } }
   .vitt-coriandoli i {
     position: absolute; top: -20px; width: 9px; height: 15px; border-radius: 2px;
@@ -3695,22 +3693,28 @@
   /* ── SCHEDA VS: Registra e Modifica partita ── */
   .vs-nasc { display: none !important; }
   .vs-host { display: block !important; padding: 0 !important; border: none !important; background: none !important; }
-  .vs-scheda { position: relative; display: flex; height: 216px; border-radius: 22px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+  .vs-scheda { position: relative; display: flex; height: 196px; border-radius: 12px; overflow: hidden; }
   .vs-lato { flex: 1 1 0; min-width: 0; position: relative; border: none; padding: 0 8px 14px; margin: 0; border-radius: 0; cursor: pointer; font-family: inherit; color: #fff; isolation: isolate;
     display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; background: #2c2c30 center 22% / cover no-repeat; }
   .vs-lato::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.85)); }
-  .vs-lato + .vs-lato { border-left: 2px solid rgba(255,255,255,0.85); }
+  .vs-lato + .vs-lato { border-left: 2px solid var(--bg); }
+  .vs-lato.vince { box-shadow: inset 0 0 0 5px var(--oro); } .vs-lato.vince:last-of-type { border-left-color: var(--oro); } .vs-lato.perde { filter: grayscale(0.75) brightness(0.72); }
   .vs-foto { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: #48484a center 20% / cover; box-shadow: 0 2px 8px rgba(0,0,0,0.5); margin-bottom: 4px; }
   .vs-lato b { font-size: 19px; font-weight: 800; text-shadow: 0 1px 4px #000; }
   .vs-lato small { font-size: 13px; font-weight: 600; opacity: 0.92; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
   .vs-lato small i { font-style: normal; opacity: 0.7; }
-  .vs-punti { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); padding: 6px 14px; border-radius: 15px; background: #000; color: #fff; border: 2px solid #fff;
-    font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
-  .vs-et { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-dim); margin: 16px 4px 7px; }
+  .vs-punti { position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); padding: 6px 14px; border-radius: 10px; background: #08262f; color: #fff; border: 2px solid #fff;
+    font-family: var(--font-t); font-size: 26px; font-weight: 800; font-stretch: 90%; white-space: nowrap; pointer-events: none; }
+  .vs-et, .subsection-title, .st-sec-title, .ce-titolo, .dz-sc-et { font-family: var(--font-t) !important; font-size: 17px !important; font-weight: 800 !important; font-stretch: 90%; text-transform: none !important; letter-spacing: 0 !important; color: var(--text) !important; }
+  .dz-sc-et { color: #eefafc !important; }
+  .vs-et { margin: 18px 0 8px; }
   .vs-quattro, .vs-due { display: grid; gap: 8px; }
   .vs-quattro { grid-template-columns: repeat(4, 1fr); } .vs-due { grid-template-columns: 1fr 1fr; }
-  .vs-quattro button, .vs-due button { height: 48px; margin: 0; padding: 0 8px; border: none; border-radius: 14px; background: var(--bg-card); color: var(--text); font-family: inherit;
+  .vs-quattro button, .vs-due button { height: 48px; margin: 0; padding: 0 8px; border: none; border-radius: 12px; background: var(--bg-card); color: var(--text); font-family: inherit;
     font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); width: auto; }
+  .vs-quattro button { flex-direction: column; gap: 0; height: 60px; font-family: var(--font-t); font-size: 21px; font-stretch: 90%; } .vs-quattro small { font-family: var(--font); font-size: 13px; font-weight: 600; }
+  .vs-quattro.manca { animation: vsManca 0.4s ease; } @keyframes vsManca { 25% { transform: translateX(-7px); } 60% { transform: translateX(6px); } }
+  #btn-registra { height: 56px; border-radius: 12px; font-size: 18px; font-weight: 700; } #btn-registra.attesa { background: var(--seg-fondo); color: var(--text-dim); }
   .vs-due button { font-size: 15px; font-weight: 700; } .vs-due em { font-style: normal; font-weight: 800; opacity: 0.75; }
   .vs-quattro button.on, .vs-due button.on { background: var(--blue); color: var(--su-blue); box-shadow: none; }
   .vs-data { position: relative; display: flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 14px; background: var(--bg-card); font-size: 16px; font-weight: 600; margin: 0 !important; color: var(--text) !important; text-transform: none !important; letter-spacing: 0 !important; }
@@ -3764,6 +3768,8 @@
   .inner-tab, .detail-modal .ddm-tabs .inner-tab { height: 44px; padding: 0 6px; border-radius: 8px; font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
   .seg-pill, .detail-modal .ddm-tabs .seg-pill { border-radius: 8px; }
   .inner-tab-bar.seg-ready > button.active, .detail-modal .ddm-tabs.seg-ready > button.active { color: var(--su-blue); }
+  .detail-close, .cc-chiudi, .ci-chiudi { border-radius: 12px !important; }
+  @media (max-width: 350px) { main > section#nuova > h2 { font-size: 30px; line-height: 44px; } }
   .in-chiudi { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: var(--lato-dx); }
   h3.sez { font-size: 24px; line-height: 1.15; margin: 28px 0 4px; }
   .sez-nota { font-size: 14px; color: var(--text-dim); margin: 0 0 10px; }
@@ -3885,89 +3891,94 @@
   }
 
   /* ── DUELLO A SPECCHIO ── */
-  .dz { display: none; position: fixed; inset: 0; z-index: 500; background: #000; color: #fff; flex-direction: column;
+  .dz { display: none; position: fixed; inset: 0; z-index: 500; background: #08262f; color: #fff; flex-direction: column;
     padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); touch-action: manipulation; -webkit-user-select: none; user-select: none; }
   .dz.open { display: flex; }
   .dz button { font-family: inherit; color: inherit; border: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .dz-meta { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; isolation: isolate; background: linear-gradient(160deg, #1b1f2e, #0b0c12); }
-  .dz-meta.su { transform: rotate(180deg); background: linear-gradient(160deg, #2a1a1f, #0e0a0c); }
+  .dz-meta { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; isolation: isolate; background: #153a46; }
+  .dz-meta.su { transform: rotate(180deg); background: #0d2b35; }
   .dz-bg { position: absolute; inset: 0; z-index: -1; background-size: cover; background-position: center 25%; opacity: 0.42; }
   .dz-meta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at center, rgba(0,0,0,0.15), rgba(0,0,0,0.6)); }
-  .dz-chi { display: inline-flex; align-items: center; gap: 6px; max-width: 86%; padding: 6px 13px; border-radius: 999px; background: rgba(0,0,0,0.42); font-size: 14px; font-weight: 700;
+  .dz-chi { display: inline-flex; align-items: center; gap: 6px; max-width: 86%; min-height: 44px; padding: 6px 13px; border-radius: 12px; background: rgba(8,38,47,0.78); font-size: 14px; font-weight: 700;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   .dz-chi svg { width: 16px; height: 16px; opacity: 0.75; }
-  .dz-lp { background: none; padding: 0 10px; font-size: clamp(58px, 21vw, 104px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 4px 18px rgba(0,0,0,0.85); }
+  .dz-lp { background: none; padding: 0 10px; font-size: clamp(58px, 21vw, 104px); font-family: var(--font-t) !important; font-weight: 800; font-stretch: 90%; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 4px 18px rgba(0,0,0,0.85); }
   .dz-lp.colpo { animation: dzColpo 0.3s ease; }
   @keyframes dzColpo { 30% { transform: scale(1.08); } }
-  .dz-meta.ko .dz-lp { color: #ff453a; }
+  .dz-meta.ko .dz-lp { color: #ff8f86; }
   .dz-barra { width: min(62%, 300px); height: 7px; border-radius: 4px; background: rgba(255,255,255,0.2); overflow: hidden; }
   .dz-barra i { display: block; height: 100%; border-radius: 4px; transition: width 0.35s ease, background 0.35s; }
   .dz-rapidi { display: flex; gap: 16px; margin-top: 12px; }
-  .dz-rapidi button { min-width: 92px; height: 58px; padding: 0 14px; border-radius: 14px; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
-  .dz-rapidi .meno { background: #ff453a; }
-  .dz-rapidi .altro { min-width: 64px; background: #0a84ff; font-size: 22px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .dz-rapidi button { min-width: 92px; height: 58px; padding: 0 14px; border-radius: 12px; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
+  .dz-rapidi .meno { background: #eefafc; color: #08262f; }
+  .dz-rapidi .fine { background: #ffcb3d; color: #231900; min-width: 200px; }
+  .dz-chi em { font-style: normal; padding: 2px 8px; border-radius: 6px; background: #ffcb3d; color: #231900; }
+  .dz-conto { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; } .dz-conto span { font-size: 15px; font-weight: 600; } .dz-conto b { display: block; font-family: var(--font-t); font-size: 54px; line-height: 1.1; }
+  .dz-azioni.colonna { flex-direction: column; } .dz-azioni.colonna button { flex: none; }
+  .dz-rapidi .altro { min-width: 64px; background: #08262f; color: #eefafc; box-shadow: inset 0 0 0 2px #eefafc; font-size: 22px; }
   .dz-rapidi button:active, .dz-ic:active { transform: scale(0.93); }
   .dz-delta { position: absolute; top: 14%; font-size: 26px; font-weight: 800; opacity: 0; pointer-events: none; text-shadow: 0 2px 8px #000; }
   .dz-delta.mostra { animation: dzDelta 1.3s ease forwards; }
   .dz-delta.meno { color: #ff6961; } .dz-delta.piu { color: #4cd964; }
   @keyframes dzDelta { 0% { opacity: 0; transform: translateY(10px); } 15% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-12px); } }
   /* solo i tasti essenziali, tondi e sospesi sulla linea tra i due giocatori, senza fascia */
-  .dz-centro { position: absolute; z-index: 5; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; justify-content: center; gap: 22px; pointer-events: none; }
-  .dz-ic { pointer-events: auto; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0;
+  .dz-centro { position: absolute; z-index: 5; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; justify-content: center; gap: 10px; pointer-events: none; }
+  .dz-ic { pointer-events: auto; width: 54px; height: 54px; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 0;
     background: rgba(28,28,30,0.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     box-shadow: 0 6px 18px rgba(0,0,0,0.55), 0 0 0 0.5px rgba(255,255,255,0.16); }
   .dz-ic svg { width: 25px; height: 25px; }
   .dz-ic span { display: none; }
-  .dz-ic[disabled] { opacity: 0.35; }
-  .dz-ic[data-on] { background: #0a84ff; } .dz-ic[data-on] svg { display: none; }
-  .dz-ic[data-on] span { display: block; color: #fff; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .dz-ic[disabled] { opacity: 1; } .dz-ic[disabled] svg { opacity: 0.35; }
+  .dz-ic[data-on] { background: #ffcb3d; } .dz-ic[data-on] svg { display: none; }
+  .dz-ic[data-on] span { display: block; color: #231900; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .dz-velo { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.6); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
   .dz-velo.girato { transform: rotate(180deg); }
-  .dz-foglio { position: relative; width: min(100%, 360px); max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: 20px 16px 16px; border-radius: 24px; background: #1c1c1e; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 20px 60px rgba(0,0,0,0.6); animation: popIn 0.22s ease; }
+  .dz-foglio { position: relative; width: min(100%, 360px); max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: 20px 16px 16px; border-radius: 16px; background: #0d2b35; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 20px 60px rgba(0,0,0,0.6); animation: popIn 0.22s ease; }
   .dz-foglio::-webkit-scrollbar { display: none; }
   .dz-foglio.stretto { width: min(100%, 280px); text-align: center; }
   .dz-foglio.alto { max-height: min(100%, 640px); }
-  .dz-tit { font-size: 19px; font-weight: 800; margin: 0 40px 10px 2px; }
+  .dz-tit { font-family: var(--font-t); font-stretch: 90%; font-size: 21px; font-weight: 800; margin: 0 48px 10px 2px; }
   .dz-foglio.stretto .dz-tit { margin: 0 0 10px; }
-  .dz-nota { font-size: 13.5px; color: #a1a1a8; margin: 0 2px 12px; line-height: 1.4; }
-  .dz-x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: #ff3b30; font-size: 14px; font-weight: 700; }
+  .dz-nota { font-size: 13.5px; color: #a5c6ce; margin: 0 2px 12px; line-height: 1.4; }
+  .dz-x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 12px; background: #1f4b59; font-size: 14px; font-weight: 700; }
   .dz-azioni { display: flex; gap: 8px; margin-top: 14px; }
-  .dz-azioni button { flex: 1; height: 48px; border-radius: 14px; background: #2c2c2e; font-size: 16px; font-weight: 700; }
-  .dz-azioni .rosso { background: #ff453a; } .dz-azioni .verde { background: #30d158; } .dz-azioni .blu { background: #0a84ff; }
-  .dz-display { text-align: right; font-size: 40px; font-weight: 800; padding: 6px 10px; margin-bottom: 10px; border-radius: 14px; background: #000; font-variant-numeric: tabular-nums; }
+  .dz-azioni button { flex: 1; height: 48px; border-radius: 12px; background: #1f4b59; font-size: 16px; font-weight: 700; }
+  .dz-azioni .rosso { background: #ffa39c; color: #231900; } .dz-azioni .verde { background: #74dc98; color: #08262f; } .dz-azioni .blu { background: #ffcb3d; color: #231900; }
+  .dz-display { text-align: right; font-size: 40px; font-weight: 800; padding: 6px 10px; margin-bottom: 10px; border-radius: 12px; background: #08262f; font-variant-numeric: tabular-nums; }
   .dz-tasti { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .dz-tasti button { height: 52px; border-radius: 14px; background: #2c2c2e; font-size: 22px; font-weight: 700; }
-  .dz-tasti button:active { background: #48484a; }
+  .dz-tasti button { height: 52px; border-radius: 12px; background: #1f4b59; font-size: 22px; font-weight: 700; }
+  .dz-tasti button:active { background: #2d5866; }
   .dz-esito { font-size: 44px; font-weight: 800; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
   .dz-dado { width: 104px; height: 104px; margin: 6px auto 0; padding: 14px; border-radius: 22px; background: #fff; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; place-items: center; }
   .dz-dado i { width: 17px; height: 17px; border-radius: 50%; } .dz-dado i.p { background: #111; }
-  .dz-dado.num { width: 124px; height: 124px; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; background: #0a84ff; color: #fff; }
+  .dz-dado.num { width: 124px; height: 124px; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; background: #ffcb3d; color: #231900; }
   .dz-dado.num b { font-size: 44px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .dz-dado.d20 { border-radius: 0; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
   .dz-facce { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; }
-  .dz-facce button { min-width: 64px; height: 40px; border-radius: 12px; background: #2c2c2e; font-size: 16px; font-weight: 700; }
-  .dz-facce button.on { background: #0a84ff; }
+  .dz-facce button { flex: 1; min-width: 0; padding: 0 4px; height: 44px; border-radius: 12px; background: #1f4b59; font-size: 16px; font-weight: 700; }
+  .dz-facce button:last-child { flex: 1.6; }
+  .dz-facce button.on { background: #ffcb3d; color: #231900; }
   .dz-dado.rotola { animation: dzRotola 0.5s ease; }
   @keyframes dzRotola { from { transform: rotate(-200deg) scale(0.4); opacity: 0; } }
   .dz-moneta { width: 104px; height: 104px; margin: 6px auto 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 800; color: #6b4a00;
     background: radial-gradient(circle at 35% 30%, #ffe9a0, #e0a72c 70%); border: 4px solid #b8820f; }
   .dz-moneta.gira { animation: dzGira 0.6s ease; }
   @keyframes dzGira { from { transform: rotateY(900deg) scale(0.5); opacity: 0.3; } }
-  .dz-log div { display: flex; align-items: baseline; gap: 8px; padding: 10px 2px; font-size: 15px; border-top: 0.5px solid #38383a; }
-  .dz-log small { color: #8e8e93; font-size: 12px; width: 38px; flex: none; } .dz-log span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .dz-log b { font-variant-numeric: tabular-nums; } .dz-log b.meno { color: #ff6961; } .dz-log b.piu { color: #4cd964; } .dz-log em { font-style: normal; color: #8e8e93; min-width: 66px; text-align: right; font-variant-numeric: tabular-nums; }
+  .dz-log div { display: flex; align-items: baseline; gap: 8px; padding: 10px 2px; font-size: 15px; border-top: 0.5px solid #2d5866; }
+  .dz-log small { color: #a5c6ce; font-size: 12px; width: 38px; flex: none; } .dz-log span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dz-log b { font-variant-numeric: tabular-nums; } .dz-log b.meno { color: #ff6961; } .dz-log b.piu { color: #4cd964; } .dz-log em { font-style: normal; color: #a5c6ce; min-width: 66px; text-align: right; font-variant-numeric: tabular-nums; }
   .dz-min { display: flex; align-items: baseline; justify-content: center; gap: 8px; }
-  .dz-min input { width: 120px; padding: 8px; border: none; border-radius: 14px; background: #000; color: #fff; font-family: inherit; font-size: 40px; font-weight: 800; text-align: center; -webkit-user-select: text; user-select: text; }
-  .dz-min span { color: #a1a1a8; font-size: 15px; font-weight: 600; }
-  .dz-sc-et { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: #a1a1a8; margin: 12px 2px 6px; }
+  .dz-min input { width: 120px; padding: 8px; border: none; border-radius: 12px; background: #08262f; color: #fff; font-family: inherit; font-size: 40px; font-weight: 800; text-align: center; -webkit-user-select: text; user-select: text; }
+  .dz-min span { color: #a5c6ce; font-size: 15px; font-weight: 600; }
+  .dz-sc-et { font-size: 12px; font-weight: 600; margin: 12px 2px 6px; }
   .dz-sc-gioc { display: flex; gap: 8px; }
-  .dz-sc-gioc button, .dz-sc-mazzi button { position: relative; overflow: hidden; background: #2c2c2e center 20% / cover; border: 2.5px solid transparent; border-radius: 13px; }
+  .dz-sc-gioc button, .dz-sc-mazzi button { position: relative; overflow: hidden; background: #1f4b59 center 20% / cover; border: 2.5px solid transparent; border-radius: 13px; }
   .dz-sc-gioc button { flex: 1; height: 62px; }
   .dz-sc-mazzi { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; margin-top: 8px; padding-bottom: 2px; }
   .dz-sc-mazzi::-webkit-scrollbar { display: none; }
   .dz-sc-mazzi button { flex: none; width: 92px; height: 54px; }
   .dz-sc-gioc span, .dz-sc-mazzi span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 4px 3px; font-size: 11.5px; font-weight: 700; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,0.85)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .dz-sc-gioc button.on, .dz-sc-mazzi button.on { border-color: #0a84ff; box-shadow: 0 0 0 2px rgba(10,132,255,0.35); }
+  .dz-sc-gioc button.on, .dz-sc-mazzi button.on { border-color: #ffcb3d; }
   /* telefono in orizzontale: i due giocatori affiancati, icone in colonna al centro */
   @media (orientation: landscape) and (max-height: 520px) {
     .dz { flex-direction: row-reverse; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -4374,7 +4385,7 @@
         </div>
         <div>
           <label>Risultato</label>
-          <select id="risultato" required></select>
+          <select id="risultato"></select>
         </div>
         <div class="row">
           <div>
@@ -4390,12 +4401,8 @@
           <label>Note (facoltative)</label>
           <textarea id="note" rows="2" placeholder="Es. Richi ha brickato al turno 1, combo viste, ruling…" style="width:100%;resize:vertical;font-family:inherit;font-size:0.95rem;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-card);color:var(--text)"></textarea>
         </div>
-        <button type="submit" class="primary">Registra Partita</button>
+        <button type="submit" class="primary" id="btn-registra">Scegli il risultato</button>
       </form>
-      <div class="output-box" id="output">
-        <div class="title"><span class="check">✓</span>Partita registrata con successo!</div>
-        <p>I dati sono stati sincronizzati nel Cloud per tutti i giocatori.</p>
-      </div>
     </div>
   </section>
 
@@ -4750,7 +4757,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 161</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 162</div>
 </footer>
 
 </div>
@@ -5152,7 +5159,7 @@ function renderHome() {
   }
   const n = dati.partite.length;
   const dz = (() => { try { return JSON.parse(localStorage.getItem('genesys-duello')); } catch (e) { return null; } })();
-  const inDuello = dz && Array.isArray(dz.lp) && (dz.lp[0] !== 8000 || dz.lp[1] !== 8000);
+  const inDuello = dz && Array.isArray(dz.lp) && (dz.lp[0] !== 8000 || dz.lp[1] !== 8000 || (dz.vinte || []).some(Boolean));
   _storicoArr.home = { partite: dati.partite, modificabile: true };
   const carta = (nome, img, az, x, y, g, t, segno) => `<button onclick="${az}" style="--x:${x}%;--y:${y}px;--g:${g}deg;--t:${t}s"><b>${nome}</b><i style="${sfondoUrl(img)}"></i>${segno ? `<em>${segno}</em>` : ''}</button>`;
   box.innerHTML = `
@@ -5925,7 +5932,7 @@ function mostraVittoria(p) {
   const ov = document.createElement('div');
   ov.className = 'vitt-overlay';
   const coriandoli = Array.from({ length: 46 }, (_, i) => {
-    const col = ['#ffd60a', '#ff9f0a', '#30d158', '#0a84ff', '#ff375f', '#bf5af2', '#ffffff'][i % 7];
+    const col = ['#ffcb3d', '#ffffff', '#86b9c1', '#ffcb3d', '#ff8cc0', '#7cc4ff', '#ffe49a'][i % 7];
     const x = Math.random() * 100, d = 1.6 + Math.random() * 1.6, rit = Math.random() * 0.6, rot = Math.random() * 720 - 360;
     return `<i style="left:${x}%;background:${col};animation-duration:${d}s;animation-delay:${rit}s;--rot:${rot}deg"></i>`;
   }).join('');
@@ -5933,7 +5940,7 @@ function mostraVittoria(p) {
     <div class="vitt-raggi"></div>
     <div class="vitt-coriandoli">${coriandoli}</div>
     <div class="vitt-centro">
-      <div class="vitt-titolo">VITTORIA!</div>
+      <div class="vitt-titolo">Vittoria!</div>
       <div class="vitt-carta"${img ? ` style="background-image:url('${img}')"` : ''}>${img ? '' : escapeHtml(mazzo.charAt(0))}</div>
       <div class="vitt-mazzo">${escapeHtml(mazzo)}</div>
       <div class="vitt-chi">${escapeHtml(vinc)} vince <b>${punteggio}</b></div>
@@ -7309,6 +7316,7 @@ function aggiornaOpzioniRisultato() {
   const sel = document.getElementById('risultato');
   const prev = sel.value;
   sel.innerHTML = `
+    <option value="">Scegli il risultato</option>
     <option value="2-0">2 - 0  (${g1} stravince)</option>
     <option value="2-1">2 - 1  (${g1} vince)</option>
     <option value="1-2">1 - 2  (${g2} vince)</option>
@@ -7677,6 +7685,8 @@ document.getElementById('form-partita').addEventListener('submit', async e => {
   const g2 = document.getElementById('g2').value;
   const ris = document.getElementById('risultato').value;
   const data = document.getElementById('data').value;
+  // niente punteggio gia' scelto: evita di registrare un 2-0 per sbaglio
+  if (!ris) { const q = document.querySelector('#vs-nuova .vs-quattro'); q.classList.remove('manca'); void q.offsetWidth; q.classList.add('manca'); q.scrollIntoView({ block: 'center' }); return; }
   let m1 = document.getElementById('m1').value;
   if (m1 === '__nuovo__') {
     m1 = document.getElementById('m1-custom').value.trim();
@@ -7713,17 +7723,18 @@ document.getElementById('form-partita').addEventListener('submit', async e => {
   // senza await: l'invio non deve rallentare ne' bloccare la registrazione
   if (salvata) notificaLega([...mazziNuovi, ...notifichePartita(nuova, achPrima)].slice(0, 5));
   mostraVittoria(nuova);
-  const out = document.getElementById('output');
-  out.classList.add('show');
-  setTimeout(() => out.classList.remove('show'), 4000);
-  out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   document.getElementById('m1-custom').value = '';
   document.getElementById('m2-custom').value = '';
   document.getElementById('m1-nuovo').style.display = 'none';
   document.getElementById('m2-nuovo').style.display = 'none';
   const noteEl = document.getElementById('note'); if (noteEl) noteEl.value = '';
-  ['dado', 'primo'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+  ['dado', 'primo', 'risultato'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
   vsDisegna('');
+  // il duello da cui arrivava la partita e' finito
+  if (salvata && _dz.registra) { _dz = dzNuovo(); dzSalva(); renderHome(); }
+  // sotto l'animazione si apre gia' la Stagione aggiornata
+  if (_scopeClassifica !== 'cur') document.getElementById('ctab-cur')?.click();
+  switchTab('giocatori');
 });
 
 // ============ SCHEDA VS (Registra e Modifica partita) ============
@@ -7756,18 +7767,21 @@ function vsPrepara(pref) {
 function vsDisegna(pref) {
   const host = vsPrepara(pref); if (!host || !vsEl(pref, 'g1')) return;
   const g = [vsEl(pref, 'g1').value, vsEl(pref, 'g2').value], m = [vsMazzo(pref, 1), vsMazzo(pref, 2)];
-  const ris = vsEl(pref, 'risultato').value || '2-0', dado = vsEl(pref, 'dado').value, primo = vsEl(pref, 'primo').value;
+  const ris = vsEl(pref, 'risultato').value, dado = vsEl(pref, 'dado').value, primo = vsEl(pref, 'primo').value;
+  const vince = ris ? (+ris[0] > +ris[2] ? 0 : 1) : -1;
   const lato = k => { const img = m[k] && imgMazzo(m[k]), foto = ((dati.profili || {})[g[k]] || {}).foto;
-    return `<button type="button" class="vs-lato" onclick="vsApriScelta('${pref}',${k + 1})"${img ? ` style="background-image:url('${escapeHtml(img)}')"` : ''}>
+    return `<button type="button" class="vs-lato${vince === k ? ' vince' : vince >= 0 ? ' perde' : ''}" onclick="vsApriScelta('${pref}',${k + 1})"${img ? ` style="background-image:url('${escapeHtml(img)}')"` : ''}>
       <span class="vs-foto"${foto ? ` style="background-image:url('${escapeHtml(foto)}')"` : ''}></span><b>${escapeHtml(g[k] || '—')}</b><small>${escapeHtml(m[k] || 'Scegli il mazzo')} <i>⌄</i></small></button>`; };
   const due = (campo, val, ico) => g.map(n => `<button type="button" class="${val === n ? 'on' : ''}" onclick="vsImposta('${pref}','${campo}','${val === n ? '' : escapeHtml(n).replace(/'/g, "\\'")}'); vsDisegna('${pref}')">${ico}${escapeHtml(n)}</button>`).join('');
   host.querySelector('.vs-corpo').innerHTML = `
-    <div class="vs-scheda">${lato(0)}${lato(1)}<span class="vs-punti">${ris.replace('-', ' – ')}</span></div>
+    <div class="vs-scheda">${lato(0)}${lato(1)}<span class="vs-punti">${ris || 'vs'}</span></div>
     <div class="vs-et">Risultato</div>
-    <div class="vs-quattro">${['2-0', '2-1', '1-2', '0-2'].map(r => `<button type="button" class="${ris === r ? 'on' : ''}" onclick="vsImposta('${pref}','risultato','${r}'); vsDisegna('${pref}')">${r}</button>`).join('')}</div>
+    <div class="vs-quattro">${['2-0', '2-1', '1-2', '0-2'].map(r => `<button type="button" class="${ris === r ? 'on' : ''}" onclick="vsImposta('${pref}','risultato','${r}'); vsDisegna('${pref}')">${r}<small>${escapeHtml(g[+r[0] > +r[2] ? 0 : 1])}</small></button>`).join('')}</div>
     <div class="vs-et">Chi ha vinto il dado</div><div class="vs-due">${due('dado', dado, VS_ICO_DADO)}</div>
     <div class="vs-et">Chi è andato primo</div><div class="vs-due">${due('primo', primo, '<em>1°</em>')}</div>`;
   host.querySelector('.vs-data span').textContent = vsDataIt(vsEl(pref, 'data').value);
+  if (!pref) { const b = document.getElementById('btn-registra');
+    b.textContent = ris ? `Registra ${vince ? ris.split('-').reverse().join('-') : ris} per ${g[vince]}` : 'Scegli il risultato'; b.classList.toggle('attesa', !ris); }
 }
 let _vsSc = null;
 function vsApriScelta(pref, n) {
@@ -9054,7 +9068,7 @@ function ordinaClassifica(stat) {
   const wr = s => s.partite ? s.v / s.partite : -1;
   return Object.entries(stat).sort((a, b) => wr(b[1]) - wr(a[1]) || (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite);
 }
-// le stagioni chiuse prima della versione 161 erano ordinate per punti: il loro campione non cambia
+// le stagioni chiuse prima della versione 162 erano ordinate per punti: il loro campione non cambia
 function ordinaPerPunti(stat) {
   return Object.entries(stat).sort((a, b) => b[1].punti - a[1].punti || b[1].v - a[1].v);
 }
@@ -9397,7 +9411,7 @@ window.chiudiStagione = chiudiStagione;
 // lo schermo i punteggi restano, finche' non si preme Reset.
 // ════════════════════════════════════════
 const DZ_CHIAVE = 'genesys-duello', DZ_LP = 8000;
-const dzNuovo = () => ({ lp: [DZ_LP, DZ_LP], nomi: ['', ''], mazzi: ['', ''], log: [], timer: null, chiesto: false, aperto: false });
+const dzNuovo = () => ({ lp: [DZ_LP, DZ_LP], nomi: ['', ''], mazzi: ['', ''], log: [], timer: null, chiesto: false, aperto: false, vinte: [0, 0], registra: false });
 let _dz = dzNuovo(), _dzIv = null, _dzTasti = null;
 try { const x = JSON.parse(localStorage.getItem(DZ_CHIAVE)); if (x && Array.isArray(x.lp)) _dz = Object.assign(dzNuovo(), x); } catch (e) {}
 function dzSalva() { try { localStorage.setItem(DZ_CHIAVE, JSON.stringify(_dz)); } catch (e) {} }
@@ -9421,16 +9435,16 @@ function dzSfondo(g) {
 }
 function dzMeta(g) {
   const lp = _dz.lp[g], pct = Math.max(0, Math.min(100, lp / DZ_LP * 100));
-  const chi = _dz.nomi[g] || _dz.mazzi[g] ? `${escapeHtml(_dz.nomi[g] || '')}${_dz.nomi[g] && _dz.mazzi[g] ? ' · ' : ''}${escapeHtml(_dz.mazzi[g] || '')}` : '';
+  const chi = _dz.nomi[g] || _dz.mazzi[g] ? `${escapeHtml(_dz.nomi[g] || '')}${_dz.nomi[g] && _dz.mazzi[g] ? ', ' : ''}${escapeHtml(_dz.mazzi[g] || '')}` : '';
   return `<div class="dz-meta ${g ? 'su' : 'giu'}${lp <= 0 ? ' ko' : ''}" id="dz-meta-${g}">
     <div class="dz-bg"${dzSfondo(g)}></div>
-    <button class="dz-chi" onclick="dzApriScelta()">${chi || DZ_ICO.chi}</button>
+    <button class="dz-chi" onclick="dzApriScelta()">${chi || DZ_ICO.chi + 'Chi gioca?'}${_dz.vinte[g] ? `<em>${_dz.vinte[g]} vint${_dz.vinte[g] === 1 ? 'o' : 'i'}</em>` : ''}</button>
     <button class="dz-lp" id="dz-lp-${g}" onclick="dzApriTasti(${g})">${dzFmt(lp)}</button>
-    <div class="dz-barra"><i style="width:${pct}%;background:${pct > 50 ? '#30d158' : pct > 25 ? '#ffd60a' : '#ff453a'}"></i></div>
-    <div class="dz-rapidi">
+    <div class="dz-barra"><i style="width:${pct}%;background:${pct > 25 ? '#ffcb3d' : '#ff6b60'}"></i></div>
+    ${lp <= 0 ? `<div class="dz-rapidi"><button class="fine" onclick="dzFineGame()">Fine del game</button></div>` : `<div class="dz-rapidi">
       <button class="meno" onclick="dzCambia(${g},-1000)">−1000</button><button class="meno" onclick="dzCambia(${g},-100)">−100</button>
-      <button class="altro" onclick="dzApriTasti(${g})">±</button>
-    </div>
+      <button class="altro" onclick="dzApriTasti(${g})" aria-label="Altro valore">±</button>
+    </div>`}
     <div class="dz-delta" id="dz-delta-${g}"></div>
   </div>`;
 }
@@ -9444,7 +9458,7 @@ function renderDuello() {
   const b = (az, ico, et, extra = '') => `<button class="dz-ic" onclick="${az}" aria-label="${et}"${extra}>${DZ_ICO[ico]}<span${ico === 'timer' ? ' id="dz-timer-et"' : ''}>${ico === 'timer' ? dzTestoTimer() : et}</span></button>`;
   ov.innerHTML = `${dzMeta(1)}
     <div class="dz-centro">
-      ${b('chiudiDuello()', 'esci', 'Esci')}${b('dzDado()', 'dado', 'Dado')}${b('dzApriTimer()', 'timer', 'Timer', _dz.timer && _dz.timer.attivo ? ' data-on="1"' : '')}${b('dzReset()', 'reset', 'Reset')}
+      ${b('chiudiDuello()', 'esci', 'Esci')}${b('dzAnnulla()', 'annulla', 'Annulla l\'ultimo colpo', _dz.log.some(x => x.tipo === 'lp') ? '' : ' disabled')}${b('dzDado()', 'dado', 'Dado')}${b('dzApriTimer()', 'timer', 'Timer', _dz.timer && _dz.timer.attivo ? ' data-on="1"' : '')}${b('dzReset()', 'reset', 'Nuovo duello')}
     </div>
     ${dzMeta(0)}
     <div class="dz-fogli" id="dz-fogli"></div>`;
@@ -9461,6 +9475,7 @@ function chiudiDuello() {
   _dz.aperto = false; dzSalva();
   document.getElementById('duel-overlay').classList.remove('open');
   document.body.style.overflow = '';
+  renderHome();
 }
 function dzCambia(g, delta) {
   if (!delta) return;
@@ -9472,7 +9487,35 @@ function dzCambia(g, delta) {
   const d = document.getElementById('dz-delta-' + g);
   if (d) { d.textContent = (a > da ? '+' : '−') + dzFmt(Math.abs(a - da)); d.className = 'dz-delta mostra ' + (a > da ? 'piu' : 'meno'); }
   document.getElementById('dz-lp-' + g)?.classList.add('colpo');
-  if (a === 0 && navigator.vibrate) navigator.vibrate(200);
+  if (a === 0) { if (navigator.vibrate) navigator.vibrate(200); dzFineGame(); }
+}
+// un giocatore e' a zero: si passa al game dopo oppure, a due vittorie, si registra la partita
+function dzFineGame() {
+  const pari = _dz.lp[0] <= 0 && _dz.lp[1] <= 0, w = _dz.lp[0] <= 0 ? 1 : 0;
+  const v = _dz.vinte.slice(); if (!pari) v[w]++;
+  const fine = v[w] >= 2 && !pari, nome = g => escapeHtml(_dz.nomi[g] || (g ? 'Chi sta in alto' : 'Chi sta in basso'));
+  dzFoglio(`<div class="dz-tit">${pari ? 'Game pari' : `${nome(w)} vince ${fine ? 'la partita' : 'il game'}`}</div>
+    <div class="dz-conto"><span>${nome(0)}<b>${v[0]}</b></span><span>${nome(1)}<b>${v[1]}</b></span></div>
+    <div class="dz-azioni colonna">${fine ? '<button class="blu" onclick="dzRegistra()">Registra la partita</button><button onclick="dzReset()">Nuovo duello</button>'
+      : `<button class="blu" onclick="dzProssimo(${pari ? -1 : w})">${pari ? 'Rigioca il game' : 'Prossimo game'}</button>`}
+      <button onclick="dzAnnulla()">Annulla il colpo</button></div>`, false, 'stretto');
+}
+function dzProssimo(w) {
+  if (w >= 0) _dz.vinte[w]++;
+  _dz.lp = [DZ_LP, DZ_LP]; _dz.log = [];
+  dzSalva(); renderDuello();
+}
+// porta giocatori, mazzi e punteggio nella scheda Registra; il duello si azzera solo a partita salvata
+function dzRegistra() {
+  const v = _dz.vinte.slice(), [a, b] = _dz.nomi, w = _dz.lp[0] <= 0 ? 1 : 0; v[w]++;
+  _dz.registra = true;
+  chiudiDuello();
+  if (a && b && a !== b) {
+    vsImposta('', 'g1', a); vsImposta('', 'g2', b);
+    _dz.mazzi.forEach((m, k) => { if (m) document.getElementById('m' + (k + 1)).value = m; });
+    vsImposta('', 'risultato', v.join('-'));
+  }
+  vsDisegna(''); homeVai('nuova');
 }
 function dzAnnulla() {
   for (let i = _dz.log.length - 1; i >= 0; i--) {
@@ -9484,8 +9527,8 @@ function dzAnnulla() {
   }
 }
 function dzReset() {
-  dzFoglio(`<div class="dz-tit">Nuovo duello?</div><p class="dz-nota">I punti vita tornano a ${dzFmt(DZ_LP)} e la cronologia si svuota.</p>
-    <div class="dz-azioni"><button onclick="dzChiudiFoglio()">Annulla</button><button class="rosso" onclick="dzResetOk()">Reset</button></div>`);
+  dzFoglio(`<div class="dz-tit">Nuovo duello?</div><p class="dz-nota">I punti vita tornano a ${dzFmt(DZ_LP)} e i game vinti a zero.</p>
+    <div class="dz-azioni"><button onclick="dzChiudiFoglio()">Annulla</button><button class="blu" onclick="dzResetOk()">Ricomincia</button></div>`);
 }
 function dzResetOk() {
   const aperto = _dz.aperto;
@@ -9503,7 +9546,7 @@ function dzApriTasti(g) {
   _dzTasti = { g, v: '' };
   const t = k => `<button onclick="dzTasto('${k}')">${k === 'c' ? '⌫' : k}</button>`;
   dzFoglio(`<button class="dz-x" onclick="dzChiudiFoglio()" aria-label="Chiudi">✕</button>
-    <div class="dz-tit">${escapeHtml(dzNome(g))} · ${dzFmt(_dz.lp[g])}</div>
+    <div class="dz-tit">${escapeHtml(dzNome(g))}, ${dzFmt(_dz.lp[g])}</div>
     <div class="dz-display" id="dz-display">0</div>
     <div class="dz-tasti">${['7', '8', '9', '4', '5', '6', '1', '2', '3', '0', '00', 'c'].map(t).join('')}</div>
     <div class="dz-azioni"><button class="rosso" onclick="dzTastiOk(-1)">− Togli</button><button class="verde" onclick="dzTastiOk(1)">+ Aggiungi</button></div>`, g === 1, 'tasti');
@@ -9529,15 +9572,16 @@ function dzDado(facce) {
   const faccia = f === 6
     ? `<div class="dz-dado rotola">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<i${DZ_PIP[n].includes(i) ? ' class="p"' : ''}></i>`).join('')}</div>`
     : `<div class="dz-dado num rotola${f === 20 ? ' d20' : ''}"><b>${n}</b></div>`;
-  dzFoglio(`<div class="dz-facce">${[6, 10, 20].map(x => `<button class="${x === f ? 'on' : ''}" onclick="dzDado(${x})">D${x}</button>`).join('')}</div>
+  dzFoglio(`${dzFacce(f)}
     ${faccia}
     ${f === 6 ? `<div class="dz-esito">${n}</div>` : ''}
     <div class="dz-azioni"><button onclick="dzDado()">Rilancia</button><button class="blu" onclick="dzChiudiFoglio()">OK</button></div>`, false, 'stretto');
 }
+const dzFacce = f => `<div class="dz-facce">${[6, 10, 20].map(x => `<button class="${x === f ? 'on' : ''}" onclick="dzDado(${x})">D${x}</button>`).join('')}<button class="${f ? '' : 'on'}" onclick="dzMoneta()">Moneta</button></div>`;
 function dzMoneta() {
   const testa = Math.random() < 0.5;
   _dz.log.push({ tipo: 'moneta', testa, ora: dzOra() }); dzSalva();
-  dzFoglio(`<div class="dz-moneta gira">${testa ? 'T' : 'C'}</div>
+  dzFoglio(`${dzFacce(0)}<div class="dz-moneta gira">${testa ? 'T' : 'C'}</div>
     <div class="dz-esito">${testa ? 'Testa' : 'Croce'}</div>
     <div class="dz-azioni"><button onclick="dzMoneta()">Rilancia</button><button class="blu" onclick="dzChiudiFoglio()">OK</button></div>`, false, 'stretto');
 }
@@ -9623,7 +9667,7 @@ function dzScegli(g, cosa, v) {
 }
 function dzSceltaOk() { _dz.nomi = _dzScelta.nomi; _dz.mazzi = _dzScelta.mazzi; dzSalva(); dzChiudiFoglio(); renderDuello(); }
 function dzSceltaVuota() { _dz.nomi = ['', '']; _dz.mazzi = ['', '']; dzSalva(); dzChiudiFoglio(); renderDuello(); }
-Object.assign(window, { apriDuello, chiudiDuello, dzCambia, dzAnnulla, dzReset, dzResetOk, dzChiudiFoglio, dzApriTasti, dzTasto, dzTastiOk, dzDado, dzMoneta, dzApriLog,
+Object.assign(window, { apriDuello, chiudiDuello, dzCambia, dzAnnulla, dzReset, dzResetOk, dzFineGame, dzProssimo, dzRegistra, dzChiudiFoglio, dzApriTasti, dzTasto, dzTastiOk, dzDado, dzMoneta, dzApriLog,
   dzApriTimer, dzTimerAvvia, dzTimerPausa, dzTimerVia, dzApriScelta, dzScegli, dzSceltaOk, dzSceltaVuota });
 // se il duello era aperto quando l'app e' stata chiusa, si riapre da solo sugli stessi punteggi
 function dzRiprendi() { if (_dz.aperto && document.getElementById('app-wrap')?.style.display === 'block' && !document.getElementById('duel-overlay').classList.contains('open')) apriDuello(); }
