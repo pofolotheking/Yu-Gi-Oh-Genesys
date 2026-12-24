@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" class="natale">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Yu-Gi-Oh! Genesys</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#e9f3f4" id="meta-theme-color">
+<meta name="theme-color" content="#edf4ef" id="meta-theme-color">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-status-bar">
 <script>
@@ -2928,6 +2928,31 @@
   @media (max-width: 350px) { .mr { grid-template-columns: 104px 1fr auto; } .mr-n { font-size: 18px; } .mr-v { font-size: 25px; } .mr.primo { grid-template-columns: 1fr auto; } .mr.primo .mr-n { font-size: 29px; } .mr.primo .mr-v { font-size: 34px; } #nuova .rg { min-height: 182px; } .cf-t i { width: 30px; height: 30px; } .cf-t button { font-size: 15px; gap: 6px; } .pg-testa h2 { font-size: 34px; } .rg-tasti .ris { font-size: 22px; } .rg-tasti button { font-size: 14px; } .lg-duello .lg-dt b { font-size: 17px; } .lg-duello > span > b { font-size: 21px; } nav button { font-size: 11.5px !important; }  }
   @media (max-height: 480px) and (max-width: 899px) { .lg-foto { height: 62svh; } #nuova .vs-corpo { grid-template-columns: 1fr 1fr; } #nuova .rg { min-height: 200px; } }
   @media (prefers-reduced-motion: reduce) { .sm-overlay .sm-modal, .vs-corpo.manca .ris { animation: none; } }
+
+  /* ════════ VESTITO DI NATALE: dopo le feste basta togliere class="natale" dal tag <html> e l'app torna com'era ════════ */
+  html.natale { --bg: #edf4ef; --bg-gruppo: #edf4ef; --seg-solido: #edf4ef; --barra: #edf4ef; --seg-fondo: #d3e4da; --riga: #8dbca5; --border: #aed0bf; --border-strong: #8dbca5; --barra-bordo: #8dbca5; --text: #0d3326; --text-dim: #34594a; --text-faint: #34594a; --blue: #0d3326; --bacca: #a3182a; --neve: #ffffff; }
+  html.natale[data-theme="dark"] { --bg: #08251b; --bg-gruppo: #08251b; --seg-solido: #08251b; --barra: #08251b; --bg-soft: #113a2b; --bg-card: #113a2b; --tasto-tondo: #113a2b; --nota-fondo: #113a2b; --seg-fondo: #1a4a38; --riga: #2d6650; --border: #2d6650; --border-strong: #43806a; --barra-bordo: #2d6650; --text: #f0faf4; --text-dim: #a9cebd; --text-faint: #a9cebd; --blue: #f0faf4; --su-blue: #08251b; --neve: #e4f1ea; }
+  /* il tasto + e' un regalo: il nastro disegna il piu' */
+  .natale nav .nav-add, .natale nav.seg-ready > .nav-add { position: relative; overflow: visible; background: linear-gradient(var(--oro), var(--oro)) center / 9px 100% no-repeat, linear-gradient(var(--oro), var(--oro)) center / 100% 9px no-repeat, #c3202f !important; border-radius: 10px; } .natale nav .nav-add svg { opacity: 0; }
+  .natale nav .nav-add::before { content: ''; position: absolute; left: 50%; top: -14px; width: 40px; height: 18px; margin-left: -20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 18'%3E%3Cpath fill='%23ffcb3d' d='M20 14C12 17 3 16 4 9 5 2 14 3 20 12 26 3 35 2 36 9 37 16 28 17 20 14Z'/%3E%3Cpath fill='%23a3182a' d='M17 12C12 13.500 7.500 13 8 9.500 8.500 6.500 13 7.500 17 12ZM23 12C28 13.500 32.500 13 32 9.500 31.500 6.500 27 7.500 23 12Z'/%3E%3Ccircle cx='20' cy='13' r='3.400' fill='%23e5a900'/%3E%3C/svg%3E") center / contain no-repeat; }
+  /* neve posata sulle foto e sul duello */
+  .natale .lg-foto::before, .natale .lg-duello::before { content: ''; position: absolute; left: 0; right: 0; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 20' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' d='M0 20V11C9 6 17 5 27 9 36 3 50 1 61 8 70 5 78 6 85 10 95 3 108 3 116 8 122 7 127 8 130 11V20Z'/%3E%3C/svg%3E") center / 130px 100% repeat-x; pointer-events: none; }
+  .natale .lg-foto::before { bottom: -1px; background-size: 100% 100%; } .natale .lg-nome { padding-bottom: 25px; }
+  .natale .lg-duello { position: relative; padding-top: 24px; background: var(--bacca); } .natale .lg-duello::before { top: -1px; transform: scaleY(-1); }
+  html.natale[data-theme="dark"] .lg-foto::before, html.natale[data-theme="dark"] .lg-duello::before { filter: brightness(0.93); }
+  /* un festone di lucine per foto: insieme fanno un filo solo */
+  .lg-tre { position: relative; } .ft-luci, .ft-neve, .ft-auguri { display: none; } .natale .ft-luci { display: block; position: absolute; left: -2px; right: -2px; top: calc(var(--alto-tb) - 8px); height: 48px; pointer-events: none; } .ft-luci svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ft-luci path { fill: none; stroke: #0a2219; stroke-width: 1.8; vector-effect: non-scaling-stroke; } .ft-luci i { position: absolute; width: 9px; height: 13px; margin: 0 0 0 -4.5px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: ftLuce 2.6s ease-in-out infinite; } .ft-luci i::before { content: ''; position: absolute; left: 2.5px; top: -3px; width: 4px; height: 4px; background: #0a2219; border-radius: 1px; } .ft-luci i:nth-of-type(even) { animation-delay: -1.3s; }
+  @keyframes ftLuce { 50% { opacity: 0.55; } }
+  .natale .ft-neve { display: block; position: absolute; left: 0; top: 0; pointer-events: none; }
+  .natale footer .ft-auguri { display: block; margin-bottom: 6px; font-family: var(--font-t); font-size: 21px !important; font-weight: 800; font-stretch: 90%; color: var(--text); }
+  /* duello, avvisi e vittoria */
+  .natale .dz { background: #0b2c20; } .natale .dz-meta { background: #7a1220; } .natale .dz-meta.su { background: #0d3f2c; } .natale .dz-foglio { background: #08251b; } .natale .h2h-pop-vs > span, .natale .vs-punti { background: #0d3326; } .natale .rg-tasti button:not(.on) { background: rgba(13, 51, 38, 0.88); } .natale .dz-rapidi .altro, .natale .dz-display, .natale .dz-min input { background: #0d3326; }
+  .natale .vitt-overlay { background: radial-gradient(circle at 50% 45%, rgba(163, 24, 42, 0.96), rgba(56, 6, 14, 0.98)); }
+  .natale .vitt-coriandoli i { width: 20px; height: 20px; border-radius: 0; background: #fff !important; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3 10.500l3.400-1L5.500 6M21 13.500l-3.400 1 .9 3.500M18.500 6l-.9 3.500 3.400 1M5.500 18l.9-3.500-3.400-1'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3 10.500l3.400-1L5.500 6M21 13.500l-3.400 1 .9 3.500M18.500 6l-.9 3.500 3.400 1M5.500 18l.9-3.500-3.400-1'/%3E%3C/svg%3E") center / contain no-repeat; } .natale .vitt-coriandoli i:nth-child(4n) { width: 30px; height: 30px; } .natale .vitt-coriandoli i:nth-child(5n) { background: var(--oro) !important; }
+  @media (min-width: 900px) { .natale .ft-luci { top: -3px; } }
+  @media (max-height: 480px) and (max-width: 899px) { .natale .ft-luci { top: -4px; } }
+  @media (prefers-reduced-motion: reduce) { .ft-luci i { animation: none; } .natale .ft-neve { display: none; } }
 </style>
 </head>
 <body class="on-home">
@@ -3409,8 +3434,8 @@
   </div>
 </div>
 
-<footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 165</div>
+<footer><div class="ft-auguri">Buone feste!</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 166</div>
 </footer>
 
 </div>
@@ -3822,12 +3847,13 @@ function renderHome() {
   if (!pt.length) { box.innerHTML = `<div class="lg-vuota"><h2>Si riparte da zero</h2><p>Registra la prima partita e qui compare la classifica.</p><button class="bt" onclick="homeVai('nuova')">Registra partita</button></div>` + (cur ? htmlDuello(inDuello, dz) : ''); return; }
   // stesso spazio per tutti: cambia solo l'ordine, che segue la classifica
   box.innerHTML = `<div class="lg-tre" style="--n:${Math.min(ord.length, 3)}">${ord.map(([n, s], i) => `<button class="lg-g" data-giocatore="${escapeHtml(n)}">
-      <span class="lg-foto" style="${sfondoUrl(fotoGioc(n))}${inquadra(fotoGioc(n))}"><span class="lg-nome">${escapeHtml(n)}</span></span>
+      <span class="lg-foto" style="${sfondoUrl(fotoGioc(n))}${inquadra(fotoGioc(n))}"><span class="lg-nome">${escapeHtml(n)}</span>${LUCINE}</span>
       <span class="lg-wr">${perc(s)}</span><span class="lg-pos">${i + 1}\u00ba posto</span>
-      <span class="lg-det">${vintePerse(s.v, s.p).replace(', ', '<br>')}<br>${riga2(n, s).replace(', ', '<br>')}</span>${forma(n)}</button>`).join('')}</div>
+      <span class="lg-det">${vintePerse(s.v, s.p).replace(', ', '<br>')}<br>${riga2(n, s).replace(', ', '<br>')}</span>${forma(n)}</button>`).join('')}<canvas class="ft-neve" aria-hidden="true"></canvas></div>
     ${_ambito === 'all' ? htmlAlbo() : `<h3 class="pg-tit">Ultima partita</h3>${htmlPartita(pt[pt.length - 1], 'home', pt.length - 1, false)}
       <button class="pg-link" onclick="homeVai('partite')">Tutte le partite</button>`}
     ${cur ? htmlDuello(inDuello, dz) : ''}`;
+  requestAnimationFrame(nevica);
 }
 function htmlDuello(inCorso, dz) {
   const lp = k => (inCorso ? dz.lp[k] : 8000), n = k => inCorso && dz.nomi && dz.nomi[k] ? escapeHtml(dz.nomi[k]) : '';
@@ -3841,6 +3867,31 @@ function htmlAlbo() {
     ${st.length ? `<h3 class="pg-tit">Albo d'oro</h3><p class="pg-nota">${Object.entries(titoli).sort((a, b) => b[1] - a[1]).map(([g, n]) => `${escapeHtml(g)} ${n} titol${n === 1 ? 'o' : 'i'}`).join(', ')}</p>
     <div class="albo">${st.map(x => { const g = capo(x); return `<button onclick="scegliAmbito('${x.id}')" style="${sfondoUrl(g && fotoGioc(g))}"><b>${escapeHtml(g || 'Nessuno')}</b><small>${escapeHtml(nomeAmbito(x.id))}<br>${(x.partite || []).length} partite</small></button>`; }).join('')}</div>` : ''}`;
 }
+// ============ VESTITO DI NATALE ============
+// un festone per foto: il filo e' una curva, le lampadine stanno sui suoi punti
+const LUCINE = (() => { const col = ['#ff5a4d', '#ffcb3d', '#7be3a6', '#8ccbff'], y = x => 6 + 30 * 4 * x * (1 - x);
+  return `<span class="ft-luci" aria-hidden="true"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><path d="M0 6Q50 66 100 6"/></svg>${[.1, .3, .5, .7, .9].map((x, i) => `<i style="left:${x * 100}%;top:${y(x) + 2}px;--c:${col[i % 4]}"></i>`).join('')}</span>`; })();
+// la neve cade solo sulle foto della Lega, e solo quando si vedono davvero
+let _neveRaf = 0;
+function nevica() {
+  cancelAnimationFrame(_neveRaf); _neveRaf = 0;
+  const tela = document.querySelector('.ft-neve'), foto = document.querySelector('.lg-foto');
+  if (!tela || !foto || !document.documentElement.classList.contains('natale') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const L = tela.parentElement.clientWidth, H = foto.offsetHeight, k = Math.min(devicePixelRatio || 1, 2); if (!L || !H) return;
+  tela.width = L * k; tela.height = H * k; tela.style.cssText = `width:${L}px;height:${H}px;top:${foto.offsetTop}px`;
+  const c = tela.getContext('2d'); c.scale(k, k); c.fillStyle = '#fff';
+  const fiocchi = Array.from({ length: Math.min(70, Math.round(L / 9)) }, () => ({ x: Math.random() * L, y: Math.random() * H, r: 0.9 + Math.random() * 2.1, f: Math.random() * 6.3 }));
+  let prima = 0;
+  const passo = ora => {
+    if (!tela.isConnected || document.hidden || !tela.offsetParent || window.scrollY > H) { _neveRaf = 0; return; }
+    const dt = Math.min(0.05, (ora - prima) / 1000 || 0); prima = ora; c.clearRect(0, 0, L, H);
+    for (const z of fiocchi) { z.y += (14 + z.r * 14) * dt; z.x += Math.sin(ora / 1400 + z.f) * 9 * dt; if (z.y > H) { z.y = -4; z.x = Math.random() * L; } c.globalAlpha = 0.45 + z.r * 0.17; c.beginPath(); c.arc(z.x, z.y, z.r, 0, 6.3); c.fill(); }
+    _neveRaf = requestAnimationFrame(passo);
+  };
+  _neveRaf = requestAnimationFrame(passo);
+}
+const neveSeFerma = () => { if (!_neveRaf && !document.hidden && document.body.classList.contains('on-home') && window.scrollY < 200) nevica(); };
+document.addEventListener('visibilitychange', neveSeFerma); window.addEventListener('scroll', neveSeFerma, { passive: true }); window.addEventListener('resize', () => { if (document.body.classList.contains('on-home')) nevica(); });
 // dalla Home si entra nelle sezioni come dalla barra in basso, che li' ricompare
 function homeVai(t) { switchTab(t); }
 window.homeVai = homeVai;
@@ -7547,7 +7598,7 @@ function ordinaClassifica(stat) {
   const wr = s => s.partite ? s.v / s.partite : -1;
   return Object.entries(stat).sort((a, b) => wr(b[1]) - wr(a[1]) || (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite);
 }
-// le stagioni chiuse prima della versione 165 erano ordinate per punti: il loro campione non cambia
+// le stagioni chiuse prima della versione 166 erano ordinate per punti: il loro campione non cambia
 function ordinaPerPunti(stat) {
   return Object.entries(stat).sort((a, b) => b[1].punti - a[1].punti || b[1].v - a[1].v);
 }
@@ -7973,7 +8024,7 @@ function applicaTema(tema) {
   const barra = document.getElementById('meta-status-bar');
   if (barra) barra.setAttribute('content', tema === 'dark' ? 'black-translucent' : 'default');
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', tema === 'dark' ? '#0a222b' : '#e9f3f4');
+  if (meta) meta.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
 }
 function toggleTema() {
   const attuale = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
