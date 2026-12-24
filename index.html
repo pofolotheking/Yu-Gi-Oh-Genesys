@@ -2941,18 +2941,41 @@
   .natale .lg-duello { position: relative; padding-top: 24px; background: var(--bacca); } .natale .lg-duello::before { top: -1px; transform: scaleY(-1); }
   html.natale[data-theme="dark"] .lg-foto::before, html.natale[data-theme="dark"] .lg-duello::before { filter: brightness(0.93); }
   /* un festone di lucine per foto: insieme fanno un filo solo */
-  .lg-tre { position: relative; } .ft-luci, .ft-neve, .ft-auguri { display: none; } .natale .ft-luci { display: block; position: absolute; left: -2px; right: -2px; top: calc(var(--alto-tb) - 8px); height: 48px; pointer-events: none; } .ft-luci svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .ft-luci path { fill: none; stroke: #0a2219; stroke-width: 1.8; vector-effect: non-scaling-stroke; } .ft-luci i { position: absolute; width: 9px; height: 13px; margin: 0 0 0 -4.5px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: ftLuce 2.6s ease-in-out infinite; } .ft-luci i::before { content: ''; position: absolute; left: 2.5px; top: -3px; width: 4px; height: 4px; background: #0a2219; border-radius: 1px; } .ft-luci i:nth-of-type(even) { animation-delay: -1.3s; }
-  @keyframes ftLuce { 50% { opacity: 0.55; } }
-  .natale .ft-neve { display: block; position: absolute; left: 0; top: 0; pointer-events: none; }
-  .natale footer .ft-auguri { display: block; margin-bottom: 6px; font-family: var(--font-t); font-size: 21px !important; font-weight: 800; font-stretch: 90%; color: var(--text); }
+  .lg-tre { position: relative; } .ft-luci, .ft-auguri { display: none; } .natale .ft-luci { display: block; position: absolute; left: -2px; right: -2px; top: calc(var(--alto-tb) - 8px); height: 48px; pointer-events: none; } .ft-luci svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .ft-luci path { fill: none; stroke: #0a2219; stroke-width: 1.8; vector-effect: non-scaling-stroke; } .ft-luci i { position: absolute; width: 9px; height: 13px; margin: 0 0 0 -4.5px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); } .ft-luci i::before { content: ''; position: absolute; left: 2.5px; top: -3px; width: 4px; height: 4px; background: #0a2219; border-radius: 1px; } 
+  /* neve su tutta l'app: una tela sola, sopra le pagine e sotto il duello */
+  .ft-neve { display: none; } .natale .ft-neve { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 499; pointer-events: none; } .natale .ft-neve.dietro { z-index: -1; } .natale body { background: transparent; }
+  /* la neve si posa sulla barra in basso e cresce finche' l'app resta aperta */
+  .natale nav::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 17px; margin-bottom: -2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 20' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' stroke='%23b5d2c3' stroke-width='1' vector-effect='non-scaling-stroke' d='M-2 22V11C9 6 17 5 27 9 36 3 50 1 61 8 70 5 78 6 85 10 95 3 108 3 116 8 122 7 127 8 132 11V22Z'/%3E%3C/svg%3E") center bottom / 130px 100% repeat-x; transform-origin: 50% 100%; animation: ftPosa 40s ease-out both; pointer-events: none; } html.natale[data-theme="dark"] nav::before { filter: brightness(0.93); } .natale nav { border-top: none; } @keyframes ftPosa { from { transform: scaleY(0.25); } }
+  /* regalo: ogni tanto si agita, il fiocco saltella */
+  .natale nav .nav-add { animation: ftScuoti 7s ease-in-out 2s infinite; z-index: 1; } .natale nav .nav-add::before { animation: ftFiocco 7s ease-in-out 2s infinite; transform-origin: 50% 90%; } .natale nav .nav-add:active { transform: scale(0.9); }
+  @keyframes ftScuoti { 0%, 86%, 100% { transform: none; } 88%, 92%, 96% { transform: rotate(-7deg) translateY(-3px); } 90%, 94%, 98% { transform: rotate(7deg) translateY(-3px); } } @keyframes ftFiocco { 0%, 86%, 100% { transform: none; } 90%, 95% { transform: translateY(-6px) scale(1.15, 0.95); } }
+  /* lucine: dondolano e si accendono a rincorsa; un filo anche sotto la testata delle altre pagine */
+  .natale .ft-luci { transform-origin: 50% 0; animation: ftDondola 5s ease-in-out infinite alternate; } .natale .lg-g:nth-child(even) .ft-luci { animation-delay: -2.5s; } @keyframes ftDondola { from { transform: skewX(-5deg) scaleY(0.94); } to { transform: skewX(5deg) scaleY(1.08); } }
+  .ft-luci i { animation: ftLuce 1.8s ease-in-out infinite; } .ft-luci i:nth-of-type(5n+2) { animation-delay: -1.440s; } .ft-luci i:nth-of-type(5n+3) { animation-delay: -1.080s; } .ft-luci i:nth-of-type(5n+4) { animation-delay: -0.720s; } .ft-luci i:nth-of-type(5n) { animation-delay: -0.360s; }
+  @keyframes ftLuce { 0%, 100% { opacity: 1; transform: scale(1.25); box-shadow: 0 0 14px 3px var(--c); } 50% { opacity: 0.5; transform: scale(0.95); box-shadow: 0 0 4px 0 var(--c); } }
+  .ft-filo { display: none; } .natale .ft-filo { position: absolute; left: 0; right: 0; top: 100%; display: flex; height: 32px; margin-top: -8px; pointer-events: none; } .ft-filo .ft-luci { position: relative !important; flex: 1; left: 0 !important; right: 0 !important; top: 0 !important; height: 48px !important; } .ft-filo .ft-luci i { width: 8px; height: 11px; margin-top: -1px; } [data-theme="dark"] .ft-filo path { stroke: #4c8a70; } [data-theme="dark"] .ft-filo .ft-luci i::before { background: #4c8a70; }
+  .natale body.on-home .ft-filo { display: none; } .natale body:not(.on-home) main { padding-top: calc(var(--alto-tb) + 26px) !important; } .natale body.in-nuova main { padding-top: calc(env(safe-area-inset-top) + 8px) !important; } .natale .cf-t { padding-top: 28px; }
+  /* slitta: attraversa le foto della Lega */
+  .ft-cielo { display: none; } .natale .ft-cielo { display: block; position: absolute; left: 0; right: 0; top: calc(var(--alto-tb) + 26px); height: 170px; overflow: hidden; pointer-events: none; } .ft-slitta { position: absolute; left: 0; top: 40px; width: 236px; height: 84px; transform: translate(-260px, 30px); animation: ftSlitta 24s linear 1.6s infinite; filter: drop-shadow(0 0 7px rgba(255, 214, 110, 0.85)); }
+  @keyframes ftSlitta { 0% { transform: translate(-260px, 46px) rotate(-7deg); } 9% { transform: translate(12vw, 4px) rotate(-2deg); } 17% { transform: translate(60vw, 18px) rotate(4deg); } 25%, 100% { transform: translate(calc(100vw + 40px), -20px) rotate(-9deg); } }
+  .ft-slitta .g1 { animation: ftGaloppo 0.42s ease-in-out infinite alternate; } .ft-slitta .g2 { animation: ftGaloppo 0.42s ease-in-out infinite alternate-reverse; } .ft-slitta g { transform-box: fill-box; transform-origin: 50% 0; } @keyframes ftGaloppo { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } } .ft-slitta .naso { animation: ftNaso 0.7s ease-in-out infinite alternate; } @keyframes ftNaso { to { fill: #ffb0a8; } }
+  /* paesaggio in fondo alle pagine */
+  .ft-scena { display: none; } .natale footer { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 0 !important; margin-left: 0; margin-right: 0; max-width: none; } .natale .ft-scena { display: block; position: relative; height: 270px; margin-top: 22px; overflow: hidden; background: linear-gradient(#0a2b20, #1c5a45); } .ft-scena svg { overflow: visible; position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; } .natale body.in-nuova .ft-scena { display: none; } .natale body { padding-bottom: calc(max(env(safe-area-inset-bottom), 7px) + 58px) !important; }
+  .natale footer .ft-auguri { display: block; font-family: var(--font-t); font-weight: 800; font-stretch: 90%; line-height: 1.1; position: absolute; left: 0; right: 0; top: 26px; z-index: 1; margin: 0; font-size: 34px !important; color: #fff; text-align: center; }
+  .ft-scena .lu circle { animation: ftAccesa 1.6s steps(1) infinite; } .ft-scena .lu circle:nth-child(even) { animation-delay: -0.8s; } @keyframes ftAccesa { 50% { opacity: 0.25; } } .ft-scena .ps { transform-box: fill-box; transform-origin: 50% 100%; animation: ftPupazzo 2.4s ease-in-out infinite alternate; } @keyframes ftPupazzo { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } } .ft-scena .br { transform-box: fill-box; transform-origin: 0 100%; animation: ftBraccio 0.6s ease-in-out infinite alternate; } @keyframes ftBraccio { from { transform: rotate(-16deg); } to { transform: rotate(18deg); } }
+  .ft-scena .fu circle { animation: ftFumo 4.5s linear infinite; transform-box: fill-box; } .ft-scena .fu circle:nth-child(2) { animation-delay: -1.5s; } .ft-scena .fu circle:nth-child(3) { animation-delay: -3s; } @keyframes ftFumo { from { transform: none; opacity: 0.55; } to { transform: translate(16px, -42px) scale(2.3); opacity: 0; } } .ft-scena .st { transform-box: fill-box; transform-origin: center; animation: ftStella 2s ease-in-out infinite alternate; } @keyframes ftStella { to { transform: scale(1.35) rotate(20deg); } }
+  @media (min-width: 1500px) { .natale .ft-scena { max-width: 1480px; margin-left: auto; margin-right: auto; } }
+  /* vittoria: fiocchi, stelle e palline */
+  .natale .vitt-coriandoli i:nth-child(3n+1) { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.500l3.100 6.700 7.300.8-5.400 5 1.500 7.200L12 17.500l-6.500 3.700L7 14 1.600 9l7.300-.8z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.500l3.100 6.700 7.300.8-5.400 5 1.500 7.200L12 17.500l-6.500 3.700L7 14 1.600 9l7.300-.8z'/%3E%3C/svg%3E"); background: var(--oro) !important; } .natale .vitt-coriandoli i:nth-child(6n) { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='14' r='9'/%3E%3Cpath d='M9.500 1.500h5V6h-5z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='14' r='9'/%3E%3Cpath d='M9.500 1.500h5V6h-5z'/%3E%3C/svg%3E"); background: #37b577 !important; } .natale .vitt-coriandoli i { animation-iteration-count: 3; }
+
   /* duello, avvisi e vittoria */
   .natale .dz { background: #0b2c20; } .natale .dz-meta { background: #7a1220; } .natale .dz-meta.su { background: #0d3f2c; } .natale .dz-foglio { background: #08251b; } .natale .h2h-pop-vs > span, .natale .vs-punti { background: #0d3326; } .natale .rg-tasti button:not(.on) { background: rgba(13, 51, 38, 0.88); } .natale .dz-rapidi .altro, .natale .dz-display, .natale .dz-min input { background: #0d3326; }
   .natale .vitt-overlay { background: radial-gradient(circle at 50% 45%, rgba(163, 24, 42, 0.96), rgba(56, 6, 14, 0.98)); }
   .natale .vitt-coriandoli i { width: 20px; height: 20px; border-radius: 0; background: #fff !important; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3 10.500l3.400-1L5.500 6M21 13.500l-3.400 1 .9 3.500M18.500 6l-.9 3.500 3.400 1M5.500 18l.9-3.500-3.400-1'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3 10.500l3.400-1L5.500 6M21 13.500l-3.400 1 .9 3.500M18.500 6l-.9 3.500 3.400 1M5.500 18l.9-3.500-3.400-1'/%3E%3C/svg%3E") center / contain no-repeat; } .natale .vitt-coriandoli i:nth-child(4n) { width: 30px; height: 30px; } .natale .vitt-coriandoli i:nth-child(5n) { background: var(--oro) !important; }
   @media (min-width: 900px) { .natale .ft-luci { top: -3px; } }
   @media (max-height: 480px) and (max-width: 899px) { .natale .ft-luci { top: -4px; } }
-  @media (prefers-reduced-motion: reduce) { .ft-luci i { animation: none; } .natale .ft-neve { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .natale nav::before, .natale nav .nav-add, .natale nav .nav-add::before, .natale .ft-luci, .natale .ft-luci i, .ft-scena * { animation: none !important; } .natale .ft-neve, .natale .ft-cielo { display: none; } }
 </style>
 </head>
 <body class="on-home">
@@ -2996,7 +3019,7 @@
 </div>
 
 <header class="tb" id="tb">
-  <button class="tb-st" id="tb-st" onclick="apriScegliStagione()" aria-label="Scegli la stagione"></button>
+  <button class="tb-st" id="tb-st" onclick="apriScegliStagione()" aria-label="Scegli la stagione"></button><span class="ft-filo" aria-hidden="true"></span>
   <button class="tb-ico" id="tb-cerca" onclick="hcApri()" aria-label="Cerca una carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2 21 21"/></svg></button>
   <button class="tb-ico gear-imp" onclick="apriImpostazioni()" aria-label="Impostazioni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -3434,9 +3457,12 @@
   </div>
 </div>
 
-<footer><div class="ft-auguri">Buone feste!</div>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 166</div>
+<footer>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 167</div>
+  <div class="ft-scena"><div class="ft-auguri">Buone feste!</div><svg viewBox='0 0 390 270' preserveAspectRatio='xMidYMax meet' aria-hidden='true'><circle cx='322' cy='100' r='20' fill='#fff4cf'/><path d='M-600 205C-420 150-300 215-120 175-40 158 40 190 120 172 220 150 300 192 390 168 520 140 640 205 990 165V270H-600Z' fill='#7fb39c'/><g transform='translate(30 182) scale(0.8)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(62 178) scale(0.62)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(352 176) scale(0.75)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(376 178) scale(1)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(-60 180) scale(1)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(-130 186) scale(0.8)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(450 170) scale(0.9)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(520 176) scale(0.75)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><path d='M-600 236C-400 190-200 232-60 212 60 192 130 222 215 208 300 194 340 214 420 206 620 188 760 230 990 200V270H-600Z' fill='#dcebe3'/><g transform='translate(262 158)'><path d='M4 24H56V56H4Z' fill='#8f2a2f'/><path d='M44-8H53V14H44Z' fill='#6b1c21'/><g class='fu' fill='#fff'><circle cx='48' cy='-14' r='4'/><circle cx='48' cy='-14' r='4'/><circle cx='48' cy='-14' r='4'/></g><path d='M-4 27 30-2 64 27 58 30 30 8 2 30Z' fill='#fff'/><path d='M4 27 30 6 56 27Z' fill='#8f2a2f'/><path d='M12 32H24V44H12Z' fill='#ffd76a'/><path d='M18 32V44M12 38H24' stroke='#6b1c21' stroke-width='1.500'/><path d='M36 34H48V56H36Z' fill='#5b3a1c'/><circle cx='42' cy='41' r='3.500' fill='none' stroke='#37b577' stroke-width='2'/></g><g transform='translate(120 222)'><path d='M-5 0H5V12H-5Z' fill='#5b3a1c'/><path d='M0-92 20-60H11L28-34H16L36 4H-36L-16-34H-28L-11-60H-20Z' fill='#13694a'/><path d='M-36 4 0 4 36 4C28 9 20 3 12 7 4 11-4 4-12 7-20 11-28 5-36 4Z' fill='#fff'/><g class='lu'><circle cx='-6' cy='-60' r='3.200' fill='#ffcb3d'/><circle cx='7' cy='-52' r='3.200' fill='#ff5a4d'/><circle cx='-10' cy='-38' r='3.200' fill='#8ccbff'/><circle cx='3' cy='-34' r='3.200' fill='#ffcb3d'/><circle cx='14' cy='-30' r='3.200' fill='#ff5a4d'/><circle cx='-20' cy='-14' r='3.200' fill='#ff5a4d'/><circle cx='-6' cy='-12' r='3.200' fill='#ffcb3d'/><circle cx='9' cy='-10' r='3.200' fill='#8ccbff'/><circle cx='23' cy='-8' r='3.200' fill='#ffcb3d'/></g><path class='st' d='M0-106 3.500-97 13-96.500 5.500-90.500 8-81 0-86.500-8-81-5.500-90.500-13-96.500-3.500-97Z' fill='#ffcb3d'/></g><g transform='translate(196 232)'><g class='ps'><circle cy='-12' r='17' fill='#fff'/><circle cy='-37' r='12.500' fill='#fff'/><g class='br'><path d='M14-20 30-38M26-34 33-34M27-36 27-43' stroke='#5b3a1c' stroke-width='2.500' stroke-linecap='round'/></g><path d='M-14-18-29-10' stroke='#5b3a1c' stroke-width='2.500' stroke-linecap='round'/><circle cx='-4' cy='-40' r='1.600' fill='#0a2219'/><circle cx='5' cy='-40' r='1.600' fill='#0a2219'/><path d='M1-37 13-34 1-33.500Z' fill='#ff8a3d'/><path d='M-10-28C-3-23 5-23 11-28L11-23C4-18-4-18-10-23ZM5-23 11-9 5-8 1-21Z' fill='#c3202f'/><path d='M-14-47H14V-50H-14ZM-9-50V-63H9V-50Z' fill='#0a2219'/><path d='M-9-51H9V-54H-9Z' fill='#c3202f'/><circle cy='-14' r='1.700' fill='#0a2219'/><circle cy='-6' r='1.700' fill='#0a2219'/></g></g><path d='M-600 252C-380 226-160 250 0 240 120 230 240 250 390 236 600 220 760 250 990 236V270H-600Z' fill='#fff'/></svg></div>
 </footer>
+<canvas class="ft-neve dietro" aria-hidden="true"></canvas>
+<canvas class="ft-neve" aria-hidden="true"></canvas>
 
 </div>
 <div class="modal-overlay" id="decklist-overlay" onclick="chiudiDecklist(event)" style="z-index:160">
@@ -3849,11 +3875,10 @@ function renderHome() {
   box.innerHTML = `<div class="lg-tre" style="--n:${Math.min(ord.length, 3)}">${ord.map(([n, s], i) => `<button class="lg-g" data-giocatore="${escapeHtml(n)}">
       <span class="lg-foto" style="${sfondoUrl(fotoGioc(n))}${inquadra(fotoGioc(n))}"><span class="lg-nome">${escapeHtml(n)}</span>${LUCINE}</span>
       <span class="lg-wr">${perc(s)}</span><span class="lg-pos">${i + 1}\u00ba posto</span>
-      <span class="lg-det">${vintePerse(s.v, s.p).replace(', ', '<br>')}<br>${riga2(n, s).replace(', ', '<br>')}</span>${forma(n)}</button>`).join('')}<canvas class="ft-neve" aria-hidden="true"></canvas></div>
+      <span class="lg-det">${vintePerse(s.v, s.p).replace(', ', '<br>')}<br>${riga2(n, s).replace(', ', '<br>')}</span>${forma(n)}</button>`).join('')}${CIELO}</div>
     ${_ambito === 'all' ? htmlAlbo() : `<h3 class="pg-tit">Ultima partita</h3>${htmlPartita(pt[pt.length - 1], 'home', pt.length - 1, false)}
       <button class="pg-link" onclick="homeVai('partite')">Tutte le partite</button>`}
     ${cur ? htmlDuello(inDuello, dz) : ''}`;
-  requestAnimationFrame(nevica);
 }
 function htmlDuello(inCorso, dz) {
   const lp = k => (inCorso ? dz.lp[k] : 8000), n = k => inCorso && dz.nomi && dz.nomi[k] ? escapeHtml(dz.nomi[k]) : '';
@@ -3869,29 +3894,56 @@ function htmlAlbo() {
 }
 // ============ VESTITO DI NATALE ============
 // un festone per foto: il filo e' una curva, le lampadine stanno sui suoi punti
-const LUCINE = (() => { const col = ['#ff5a4d', '#ffcb3d', '#7be3a6', '#8ccbff'], y = x => 6 + 30 * 4 * x * (1 - x);
-  return `<span class="ft-luci" aria-hidden="true"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><path d="M0 6Q50 66 100 6"/></svg>${[.1, .3, .5, .7, .9].map((x, i) => `<i style="left:${x * 100}%;top:${y(x) + 2}px;--c:${col[i % 4]}"></i>`).join('')}</span>`; })();
-// la neve cade solo sulle foto della Lega, e solo quando si vedono davvero
-let _neveRaf = 0;
-function nevica() {
-  cancelAnimationFrame(_neveRaf); _neveRaf = 0;
-  const tela = document.querySelector('.ft-neve'), foto = document.querySelector('.lg-foto');
-  if (!tela || !foto || !document.documentElement.classList.contains('natale') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const L = tela.parentElement.clientWidth, H = foto.offsetHeight, k = Math.min(devicePixelRatio || 1, 2); if (!L || !H) return;
-  tela.width = L * k; tela.height = H * k; tela.style.cssText = `width:${L}px;height:${H}px;top:${foto.offsetTop}px`;
-  const c = tela.getContext('2d'); c.scale(k, k); c.fillStyle = '#fff';
-  const fiocchi = Array.from({ length: Math.min(70, Math.round(L / 9)) }, () => ({ x: Math.random() * L, y: Math.random() * H, r: 0.9 + Math.random() * 2.1, f: Math.random() * 6.3 }));
-  let prima = 0;
+const festone = giu => { const col = ['#ff5a4d', '#ffcb3d', '#7be3a6', '#8ccbff'], y = x => 6 + giu * 4 * x * (1 - x);
+  return `<span class="ft-luci" aria-hidden="true"><svg viewBox="0 0 100 48" preserveAspectRatio="none"><path d="M0 6Q50 ${6 + 2 * giu} 100 6"/></svg>${[.1, .3, .5, .7, .9].map((x, i) => `<i style="left:${x * 100}%;top:${y(x) + 2}px;--c:${col[i % 4]}"></i>`).join('')}</span>`; };
+const LUCINE = festone(30);
+const CIELO = `<span class="ft-cielo" aria-hidden="true"><svg class='ft-slitta' viewBox='0 0 236 84' fill='none'><path d='M72 40C95 30 105 34 118 33M118 33C140 27 160 30 180 32' stroke='#ffcb3d' stroke-width='1.500'/><path d='M16 32C10 18 24 15 27 28' fill='#7a4b1e'/><path d='M12 34H66C76 34 78 24 74 18 86 22 84 52 66 55H28C16 55 11 45 12 34Z' fill='#c3202f'/><path d='M12 35H66C74 34 77 28 76 22' stroke='#ffcb3d' stroke-width='2.500'/><path d='M8 64H72C82 64 86 58 84 52M28 55V64M60 55V64' stroke='#ffcb3d' stroke-width='3' stroke-linecap='round'/><path d='M22 34C16 18 30 12 38 20L40 34Z' fill='#9a6b2f'/><path d='M22 22 36 18' stroke='#5f3d15' stroke-width='2'/><path d='M44 35C43 21 64 20 65 35Z' fill='#e23140'/><path d='M55 25 70 31' stroke='#e23140' stroke-width='6' stroke-linecap='round'/><circle cx='71' cy='31.500' r='3' fill='#fff'/><circle cx='56' cy='15' r='6.500' fill='#f3c7a5'/><path d='M50 16C50 27 62 28 63 17 59 19 54 19 50 16Z' fill='#fff'/><path d='M49 12C50 2 60 1 63 11Z' fill='#e23140'/><path d='M54 5C46 1 42 5 41 9' stroke='#e23140' stroke-width='5' stroke-linecap='round'/><circle cx='41' cy='11' r='3' fill='#fff'/><path d='M49 12H63' stroke='#fff' stroke-width='3.600' stroke-linecap='round'/><g transform='translate(104 0)'><path d='M8 36H34' stroke='#8d5426' stroke-width='11' stroke-linecap='round'/><path d='M35 34 43 20' stroke='#8d5426' stroke-width='7' stroke-linecap='round'/><path d='M43 18H50' stroke='#8d5426' stroke-width='7' stroke-linecap='round'/><path d='M41 14C38 8 41 5 39 1M40 8 45 3M43 13C45 9 48 8 48 3' stroke='#e9c79b' stroke-width='2' stroke-linecap='round' fill='none'/><circle class='naso' cx='54' cy='18' r='2.900' fill='#ff3b30'/><circle cx='46' cy='16.500' r='1' fill='#1d0f05'/><path d='M4 32 0 29' stroke='#e9c79b' stroke-width='4' stroke-linecap='round'/><g class='g1'><path d='M9 40 5 57M31 40 35 57' stroke='#6d3d18' stroke-width='3.400' stroke-linecap='round'/></g><g class='g2'><path d='M14 40 17 57M27 40 22 57' stroke='#8d5426' stroke-width='3.400' stroke-linecap='round'/></g><path d='M30 27 37 32' stroke='#ffcb3d' stroke-width='3'/></g><g transform='translate(168 0)'><path d='M8 36H34' stroke='#8d5426' stroke-width='11' stroke-linecap='round'/><path d='M35 34 43 20' stroke='#8d5426' stroke-width='7' stroke-linecap='round'/><path d='M43 18H50' stroke='#8d5426' stroke-width='7' stroke-linecap='round'/><path d='M41 14C38 8 41 5 39 1M40 8 45 3M43 13C45 9 48 8 48 3' stroke='#e9c79b' stroke-width='2' stroke-linecap='round' fill='none'/><circle class='naso' cx='54' cy='18' r='2.900' fill='#ff3b30'/><circle cx='46' cy='16.500' r='1' fill='#1d0f05'/><path d='M4 32 0 29' stroke='#e9c79b' stroke-width='4' stroke-linecap='round'/><g class='g1'><path d='M9 40 5 57M31 40 35 57' stroke='#6d3d18' stroke-width='3.400' stroke-linecap='round'/></g><g class='g2'><path d='M14 40 17 57M27 40 22 57' stroke='#8d5426' stroke-width='3.400' stroke-linecap='round'/></g><path d='M30 27 37 32' stroke='#ffcb3d' stroke-width='3'/></g></svg></span>`;
+document.querySelector('.ft-filo').innerHTML = festone(9).repeat(window.innerWidth > 800 ? 6 : 3);
+{ const o = new Date(); if (o.getMonth() === 11 && o.getDate() >= 24 && o.getDate() <= 26) document.querySelector('.ft-auguri').textContent = 'Buon Natale!'; }
+// neve su tutta l'app: segue lo scorrimento, prende vento quando si cambia pagina, si scosta dal dito.
+// Si ferma con l'app nascosta, durante il duello e dopo due minuti senza tocchi, per non consumare batteria
+const Neve = (() => {
+  const [sotto, tela] = document.querySelectorAll('.ft-neve'), c = tela.getContext('2d'), cs = sotto.getContext('2d');
+  const attiva = () => document.documentElement.classList.contains('natale') && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.getElementById('duel-overlay').classList.contains('open') && Date.now() - tocco < 120000;
+  let L = 0, H = 0, raf = 0, prima = 0, vento = 0, tocco = Date.now(), inizio = 0, yPrima = 0, fiocchi = [], scintille = [];
+  // due disegni pronti: palla di neve e cristallo, con un filo d'ombra per vedersi anche sul chiaro
+  const disegno = (lato, f) => { const t = document.createElement('canvas'); t.width = t.height = lato; const x = t.getContext('2d'); x.translate(lato / 2, lato / 2); f(x); return t; };
+  const PALLA = disegno(32, x => { const g = x.createRadialGradient(0, 0, 0, 0, 0, 15); g.addColorStop(0, '#fff'); g.addColorStop(0.62, '#fff'); g.addColorStop(0.74, 'rgba(70,140,110,0.85)'); g.addColorStop(1, 'rgba(120,170,148,0)'); x.fillStyle = g; x.fillRect(-16, -16, 32, 32); });
+  const CRISTALLO = disegno(72, x => { x.lineCap = 'round'; for (const [col, sp] of [['rgba(45,115,85,0.85)', 8.5], ['#fff', 4.5]]) { x.strokeStyle = col; x.lineWidth = sp; for (let i = 0; i < 6; i++) { x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -30); x.moveTo(-8, -26); x.lineTo(0, -17); x.lineTo(8, -26); x.stroke(); x.rotate(Math.PI / 3); } } });
+  const nuovo = (y, extra) => { const k = Math.random(), cr = k > 0.86; return { x: Math.random() * (L + 80) - 40, y, extra, cr, z: cr ? 0.9 + Math.random() * 0.8 : 0.35 + Math.random() * 1.1, f: Math.random() * 6.3, g: Math.random() * 6.3, vx: 0, vy: 0 }; };
+  const misura = () => { const k = Math.min(devicePixelRatio || 1, 2); L = innerWidth; H = innerHeight; for (const [t, x] of [[tela, c], [sotto, cs]]) { t.width = L * k; t.height = H * k; x.setTransform(k, 0, 0, k, 0, 0); } };
   const passo = ora => {
-    if (!tela.isConnected || document.hidden || !tela.offsetParent || window.scrollY > H) { _neveRaf = 0; return; }
-    const dt = Math.min(0.05, (ora - prima) / 1000 || 0); prima = ora; c.clearRect(0, 0, L, H);
-    for (const z of fiocchi) { z.y += (14 + z.r * 14) * dt; z.x += Math.sin(ora / 1400 + z.f) * 9 * dt; if (z.y > H) { z.y = -4; z.x = Math.random() * L; } c.globalAlpha = 0.45 + z.r * 0.17; c.beginPath(); c.arc(z.x, z.y, z.r, 0, 6.3); c.fill(); }
-    _neveRaf = requestAnimationFrame(passo);
+    if (!attiva()) { raf = 0; c.clearRect(0, 0, L, H); cs.clearRect(0, 0, L, H); return; }
+    const dt = Math.min(0.05, (ora - prima) / 1000 || 0), sY = window.scrollY, dS = Math.max(-60, Math.min(60, sY - yPrima)); prima = ora; yPrima = sY;
+    const folata = 1 + 1.6 * Math.exp(-(ora - inizio) / 1800); vento *= Math.exp(-dt * 1.3);
+    // in Registra e nelle schede la neve si dirada, per non coprire quello che si tocca
+    const calma = document.body.classList.contains('in-nuova') || document.querySelector('.detail-overlay.open, .cs-overlay') ? 0.45 : 1;
+    c.clearRect(0, 0, L, H); cs.clearRect(0, 0, L, H);
+    // davanti nevica solo sulle foto della Lega; altrove quasi tutti i fiocchi passano dietro ai testi
+    const foto = document.body.classList.contains('on-home') && document.querySelector('.lg-foto'), fineFoto = foto ? foto.getBoundingClientRect().bottom - 12 : 0;
+    fiocchi = fiocchi.filter((z, i) => {
+      z.vx *= Math.exp(-dt * 2.2); z.vy *= Math.exp(-dt * 2.2);
+      z.x += (Math.sin(ora / 1500 + z.f) * 14 + Math.sin(ora / 6000) * 16 + vento * z.z + z.vx) * dt; z.y += ((26 + z.z * 34) * folata + z.vy) * dt - dS * z.z * 0.3;
+      if (z.x > L + 40) z.x -= L + 80; else if (z.x < -40) z.x += L + 80;
+      if (z.y > H + 20) { if (z.extra) return false; z.y = -20; } else if (z.y < -40) z.y = H + 10;
+      if (i % 20 >= calma * 20) return true;
+      const r = z.cr ? 8 * z.z : 3.4 * z.z, x = z.y < fineFoto || (i % 7 === 0 && !z.cr) ? c : cs; x.globalAlpha = z.cr ? 0.9 : Math.min(1, 0.5 + z.z * 0.4);
+      if (z.cr) { x.save(); x.translate(z.x, z.y); x.rotate(z.g + ora / 2600 * (z.f > 3 ? 1 : -1)); x.drawImage(CRISTALLO, -r, -r, 2 * r, 2 * r); x.restore(); } else x.drawImage(PALLA, z.x - r, z.y - r, 2 * r, 2 * r);
+      return true; });
+    scintille = scintille.filter(q => { q.t += dt; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt; if (q.t > q.d) return false;
+      c.globalAlpha = 1 - q.t / q.d; c.save(); c.translate(q.x, q.y); c.rotate(q.t * q.g); if (q.col) { c.fillStyle = q.col; c.fillRect(-q.r, -q.r * 0.6, q.r * 2, q.r * 1.2); } else c.drawImage(CRISTALLO, -q.r, -q.r, q.r * 2, q.r * 2); c.restore(); return true; });
+    c.globalAlpha = 1; raf = requestAnimationFrame(passo);
   };
-  _neveRaf = requestAnimationFrame(passo);
-}
-const neveSeFerma = () => { if (!_neveRaf && !document.hidden && document.body.classList.contains('on-home') && window.scrollY < 200) nevica(); };
-document.addEventListener('visibilitychange', neveSeFerma); window.addEventListener('scroll', neveSeFerma, { passive: true }); window.addEventListener('resize', () => { if (document.body.classList.contains('on-home')) nevica(); });
+  const via = () => { if (raf || !attiva()) return; if (tela.width !== Math.round(innerWidth * Math.min(devicePixelRatio || 1, 2)) || H !== innerHeight) misura(); if (!fiocchi.length) { inizio = performance.now(); const n = Math.max(110, Math.min(320, Math.round(L * H / 1900))); fiocchi = Array.from({ length: n }, () => nuovo(Math.random() * H)).concat(Array.from({ length: n }, () => nuovo(-Math.random() * H, true))); } prima = performance.now(); yPrima = window.scrollY; raf = requestAnimationFrame(passo); };
+  const scoppio = (x, y, n, forza, colori) => { for (let i = 0; i < n; i++) { const a = colori ? -Math.PI / 2 + (Math.random() - 0.5) * 2 : Math.random() * 6.3, v = forza * (0.35 + Math.random() * 0.65); scintille.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0, d: colori ? 1.5 : 0.7, r: 3.5 + Math.random() * 4, g: Math.random() * 16 - 8, col: colori ? colori[i % colori.length] : null }); } };
+  document.addEventListener('pointerdown', e => { tocco = Date.now(); via(); if (!raf) return;
+    const regalo = e.target.closest && e.target.closest('.nav-add');
+    if (regalo) { const b = regalo.getBoundingClientRect(); scoppio(b.left + b.width / 2, b.top, 54, 900, ['#ffcb3d', '#ff5a4d', '#fff', '#37b577', '']); } else scoppio(e.clientX, e.clientY, 7, 190);
+    for (const z of fiocchi) { const dx = z.x - e.clientX, dy = z.y - e.clientY, d = Math.hypot(dx, dy) || 1; if (d < 120) { z.vx += dx / d * (120 - d) * 4; z.vy += dy / d * (120 - d) * 4; } } }, { passive: true });
+  window.addEventListener('scroll', () => { tocco = Date.now(); via(); }, { passive: true }); document.addEventListener('visibilitychange', () => { tocco = Date.now(); via(); });
+  window.addEventListener('resize', () => { misura(); via(); }); setInterval(via, 1500); misura(); via();
+  return { soffia: v => { vento += v; } };
+})();
 // dalla Home si entra nelle sezioni come dalla barra in basso, che li' ricompare
 function homeVai(t) { switchTab(t); }
 window.homeVai = homeVai;
@@ -4527,7 +4579,7 @@ function mostraVittoria(p) {
   const img = imgMazzo(mazzo);
   const ov = document.createElement('div');
   ov.className = 'vitt-overlay';
-  const coriandoli = Array.from({ length: 46 }, (_, i) => {
+  const coriandoli = Array.from({ length: 80 }, (_, i) => {
     const col = ['#ffcb3d', '#ffffff', '#86b9c1', '#ffcb3d', '#ff8cc0', '#7cc4ff', '#ffe49a'][i % 7];
     const x = Math.random() * 100, d = 1.6 + Math.random() * 1.6, rit = Math.random() * 0.6, rot = Math.random() * 720 - 360;
     return `<i style="left:${x}%;background:${col};animation-duration:${d}s;animation-delay:${rit}s;--rot:${rot}deg"></i>`;
@@ -6172,6 +6224,9 @@ let _primaDiNuova = 'home';
 function chiudiNuova() { switchTab(_primaDiNuova === 'nuova' ? 'home' : _primaDiNuova); }
 window.chiudiNuova = chiudiNuova;
 function switchTab(id) {
+  // cambiando pagina arriva una folata nel verso in cui ci si sposta
+  const ordine = ['home', 'mazzi', 'nuova', 'partite', 'statistiche'], qui = ordine.indexOf((document.querySelector('main > section.active') || {}).id), poi = ordine.indexOf(id);
+  if (qui >= 0 && poi >= 0 && qui !== poi) Neve.soffia(poi > qui ? -420 : 420);
   // Registra ricorda da dove si e' partiti, per tornarci con la X
   const attuale = (document.querySelector('main > section.active') || {}).id;
   if (id === 'nuova' && attuale !== 'nuova') _primaDiNuova = attuale || 'home';
@@ -7598,7 +7653,7 @@ function ordinaClassifica(stat) {
   const wr = s => s.partite ? s.v / s.partite : -1;
   return Object.entries(stat).sort((a, b) => wr(b[1]) - wr(a[1]) || (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite);
 }
-// le stagioni chiuse prima della versione 166 erano ordinate per punti: il loro campione non cambia
+// le stagioni chiuse prima della versione 167 erano ordinate per punti: il loro campione non cambia
 function ordinaPerPunti(stat) {
   return Object.entries(stat).sort((a, b) => b[1].punti - a[1].punti || b[1].v - a[1].v);
 }
