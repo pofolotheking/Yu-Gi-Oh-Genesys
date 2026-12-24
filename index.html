@@ -2811,16 +2811,13 @@
   .pg-ord { display: flex; gap: 18px; } .pg-ord button { min-width: 44px; min-height: 44px; margin: 0; padding: 0; border: none; border-bottom: 3px solid transparent; background: none; color: var(--text-dim); font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; } .pg-ord button.on { border-color: var(--text); color: var(--text); font-weight: 700; }
 
   /* Lega: il primo a tutto schermo, gli altri sotto */
-  .lg-primo { position: relative; display: grid; grid-template-columns: 1fr auto; align-content: end; align-items: end; gap: 0 12px; width: 100%; height: clamp(430px, 64svh, 620px); margin: 0; padding: 0 var(--lato) 20px; border: none; border-radius: 0; background: #0a222b center 22% / cover; color: #fff; font-family: inherit; text-align: left; cursor: pointer; isolation: isolate; }
-  .lg-primo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 38%, rgba(4, 20, 26, 0.93) 86%); }
-  .lg-tag { grid-column: 1 / -1; justify-self: start; padding: 5px 11px; border-radius: 7px; background: var(--oro); color: var(--su-oro); font-size: 15px; font-weight: 700; }
-  .lg-nome, .lg-wr, .lg-rn, .lg-rw, .lg-pos { font-family: var(--font-t); font-weight: 800; font-stretch: 90%; line-height: 1; }
-  .lg-nome { font-size: clamp(56px, 19vw, 88px); margin: 8px 0 10px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .lg-wr { justify-self: end; font-size: 44px; margin-bottom: 15px; color: var(--oro); }
-  .lg-det { font-size: 15.5px; font-weight: 500; line-height: 1.4; } .lg-forma { display: flex; gap: 4px; align-self: end; justify-self: end; }
-  .lg-forma i { width: 23px; height: 23px; border-radius: 6px; font-style: normal; font-size: 13px; font-weight: 700; line-height: 23px; text-align: center; background: var(--seg-fondo); color: var(--text-dim); } .lg-forma i.v { background: var(--verde); color: #fff; } .lg-primo .lg-forma i.s { background: rgba(255,255,255,0.24); color: #fff; }
-  .lg-riga { display: grid; grid-template-columns: 112px 26px 1fr auto; grid-template-rows: 1fr auto; align-items: end; column-gap: 0; width: 100%; height: 122px; margin: 0; padding: 0 var(--lato) 0 0; border: none; border-bottom: 1px solid var(--riga); background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
-  .lg-riga > i { grid-row: 1 / 3; align-self: stretch; margin-right: 16px; background: var(--seg-fondo) center 20% / cover; } .lg-pos { font-size: 20px; color: var(--text-dim); padding-bottom: 7px; } .lg-rn { font-size: 31px; padding-bottom: 5px; } .lg-rw { font-size: 31px; padding-bottom: 5px; text-align: right; }
-  .lg-rd { grid-column: 2 / 4; padding-bottom: 15px; font-size: 14.5px; line-height: 1.35; color: var(--text-dim); } .lg-riga .lg-forma { padding-bottom: 17px; }
+  .lg-tre { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 0 3px; }
+  .lg-g { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; margin: 0; padding: 0 0 18px; border: none; border-radius: 0; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; }
+  .lg-g > span:not(.lg-foto) { margin-left: 11px; } .lg-g:first-child > span:not(.lg-foto) { margin-left: 14px; }
+  .lg-foto { position: relative; display: flex; align-items: flex-end; width: 100%; height: clamp(250px, 45svh, 400px); background: #0a222b center 20% / cover; isolation: isolate; } .lg-foto::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 58%, rgba(4, 20, 26, 0.9)); }
+  .lg-nome, .lg-wr { font-family: var(--font-t); font-weight: 800; font-stretch: 90%; line-height: 1; } .lg-nome { min-width: 0; padding: 0 6px 13px 11px; font-size: clamp(27px, 8.7vw, 38px); color: #fff; overflow: hidden; text-overflow: ellipsis; } .lg-g:first-child .lg-nome { padding-left: 14px; }
+  .lg-wr { margin-top: 15px; font-size: clamp(31px, 10vw, 44px); } .lg-pos { margin-top: 5px; font-size: 15px; font-weight: 700; } .lg-det { margin-top: 9px; font-size: 15px; line-height: 1.45; color: var(--text-dim); }
+  .lg-forma { display: flex; gap: 2px; margin-top: 12px; } .lg-forma i { width: clamp(16px, 5.2vw, 23px); height: 22px; border-radius: 5px; font-style: normal; font-size: 12.5px; font-weight: 700; line-height: 22px; text-align: center; background: var(--seg-fondo); color: var(--text-dim); } .lg-forma i.v { background: var(--verde); color: #fff; }
   .lg-duello { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; width: 100%; min-height: 104px; margin: 26px 0 0; padding: 12px var(--lato); border: none; background: #08262f; color: #fff; font-family: inherit; text-align: center; cursor: pointer; } [data-theme="dark"] .lg-duello { background: #14404d; }
   .lg-duello > span > b { display: block; font-family: var(--font-t); font-size: 25px; font-weight: 800; font-stretch: 90%; } .lg-duello .lg-dt b { font-size: 21px; } .lg-duello small { font-size: 14px; opacity: 0.85; } .lg-duello > span:first-child { text-align: left; } .lg-duello > span:last-child { text-align: right; }
   .lg-vuota { padding: 40px var(--lato) 30px; } .lg-vuota h2 { font-size: 44px; line-height: 1; margin: 0 0 12px; } .lg-vuota p { font-size: 17px; line-height: 1.45; margin: 0 0 24px; } .lg-vuota .bt { width: 100%; margin: 0; }
@@ -2923,13 +2920,13 @@
   #carte .card, #carte .card.padded { background: none !important; padding: 0 !important; box-shadow: none; border-radius: 0; } #carte input, #carte select { min-height: 50px; background: var(--seg-fondo) !important; border-radius: 12px !important; } #carte .filtri-toggle { min-height: 48px; font-size: 16px; font-weight: 700; } .genesys-refresh-btn, #genesys-list button { min-height: 44px; }
 
   @media (min-width: 900px) {
-    .lg-griglia { display: grid; grid-template-columns: 3fr 2fr; max-width: 1120px; margin: 0 auto; padding-top: var(--alto-tb); } .lg-primo { height: 560px; padding: 0 28px 24px; } .lg-altri { display: grid; grid-auto-rows: 1fr; } .lg-riga { height: auto; grid-template-columns: 158px 26px 1fr auto; padding-right: 20px; } .lg-riga .lg-rd { white-space: nowrap; } .lg-riga .lg-forma i { width: 19px; height: 21px; font-size: 12px; line-height: 21px; }
+    .lg-tre { max-width: 960px; margin: 0 auto; padding-top: var(--alto-tb); }
     body.con-poster.on-home:not(.giu) .tb { background: var(--bg); color: var(--text); }
     .mt, .tf, .lg-duello, .albo, .mr-lista { max-width: 760px; margin-left: auto !important; margin-right: auto !important; } .mt-l.sx { left: 18px; } .mt-l.dx { right: 18px; } .mt-l { max-width: 320px; } .lg-duello, .albo { padding-left: 18px; padding-right: 18px; } .mr, .mr.primo { padding-right: 18px; } .mr.primo { padding-left: 18px; height: 320px; } .tf-b > span:first-child { padding-left: 18px; } .tf-b > span:last-child { padding-right: 18px; }
     #nuova .vs-corpo { grid-template-columns: 1fr 1fr; margin: 0 var(--lato); } #nuova .rg { padding-left: 18px; padding-right: 18px; min-height: 360px; }
   }
-  @media (max-width: 350px) { .lg-riga { grid-template-columns: 88px 22px 1fr auto; } .lg-riga .lg-forma { gap: 2px; } .lg-forma i { width: 18px; height: 20px; font-size: 11.5px; line-height: 20px; } .lg-rn, .lg-rw { font-size: 26px; } .mr { grid-template-columns: 104px 1fr auto; } .mr-n { font-size: 18px; } .mr-v { font-size: 25px; } .mr.primo { grid-template-columns: 1fr auto; } .mr.primo .mr-n { font-size: 29px; } .mr.primo .mr-v { font-size: 34px; } #nuova .rg { min-height: 182px; } .cf-t i { width: 30px; height: 30px; } .cf-t button { font-size: 15px; gap: 6px; } .pg-testa h2 { font-size: 34px; } .rg-tasti .ris { font-size: 22px; } .rg-tasti button { font-size: 14px; } .lg-duello .lg-dt b { font-size: 17px; } .lg-duello > span > b { font-size: 21px; } nav button { font-size: 11.5px !important; } .lg-rd { font-size: 13.5px; } }
-  @media (max-height: 480px) and (max-width: 899px) { .lg-primo { height: 84svh; } #nuova .vs-corpo { grid-template-columns: 1fr 1fr; } #nuova .rg { min-height: 200px; } }
+  @media (max-width: 350px) { .mr { grid-template-columns: 104px 1fr auto; } .mr-n { font-size: 18px; } .mr-v { font-size: 25px; } .mr.primo { grid-template-columns: 1fr auto; } .mr.primo .mr-n { font-size: 29px; } .mr.primo .mr-v { font-size: 34px; } #nuova .rg { min-height: 182px; } .cf-t i { width: 30px; height: 30px; } .cf-t button { font-size: 15px; gap: 6px; } .pg-testa h2 { font-size: 34px; } .rg-tasti .ris { font-size: 22px; } .rg-tasti button { font-size: 14px; } .lg-duello .lg-dt b { font-size: 17px; } .lg-duello > span > b { font-size: 21px; } nav button { font-size: 11.5px !important; }  }
+  @media (max-height: 480px) and (max-width: 899px) { .lg-foto { height: 62svh; } #nuova .vs-corpo { grid-template-columns: 1fr 1fr; } #nuova .rg { min-height: 200px; } }
   @media (prefers-reduced-motion: reduce) { .sm-overlay .sm-modal, .vs-corpo.manca .ris { animation: none; } }
 </style>
 </head>
@@ -3413,7 +3410,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 164</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 165</div>
 </footer>
 
 </div>
@@ -3803,10 +3800,14 @@ const stileGioc = nome => { const c = coloriGiocatore(nome); return `--gc:${c.c}
 const coloreSegno = nome => coloriGiocatore(nome)[document.documentElement.dataset.theme === 'dark' ? 's' : 'c'];
 const fotoGioc = nome => ((dati.profili || {})[nome] || {}).foto;
 const sfondoUrl = u => u ? `background-image:url('${escapeHtml(u)}')` : '';
+// nelle colonne strette della Lega: posizione e ingrandimento che portano i tre visi al centro e a misura simile.
+// Una foto nuova, che qui non c'e', resta semplicemente centrata
+const INQUADRA = { 'gio.jpg': '33% 0/auto 150%', 'richi.jpg': '74% 4%/auto 165%' };
+const inquadra = u => { const [pos, dim] = (INQUADRA[(u || '').split(/[?#]/)[0].split('/').pop()] || '').split('/'); return dim ? `;background-position:${pos};background-size:${dim}` : ''; };
 const winRate = s => s.partite ? Math.round(100 * s.v / s.partite) : null;
 
 // ============ HOME ============
-// il primo in classifica a tutta pagina, gli altri sotto, poi l'ultima partita e il duello
+// i giocatori affiancati alla pari, poi l'ultima partita e il duello
 function renderHome() {
   const box = document.getElementById('home-blocchi'); if (!box || !dati) return;
   const pt = partiteAmbito(), ord = classificaAmbito(), cur = _ambito === 'cur', st = stAmbito();
@@ -3818,16 +3819,12 @@ function renderHome() {
   const inDuello = dz && Array.isArray(dz.lp) && (dz.lp[0] !== 8000 || dz.lp[1] !== 8000 || (dz.vinte || []).some(Boolean));
   _storicoArr.home = { partite: pt, modificabile: cur };
   document.body.classList.toggle('con-poster', !!pt.length);
-  if (!pt.length) { box.innerHTML = `<div class="lg-vuota"><h2>Si riparte da zero</h2><p>Registra la prima partita e qui compare chi è in testa.</p><button class="bt" onclick="homeVai('nuova')">Registra partita</button></div>` + (cur ? htmlDuello(inDuello, dz) : ''); return; }
-  const [n1, s1] = ord[0];
-  box.innerHTML = `<div class="lg-griglia">
-    <button class="lg-primo" data-giocatore="${escapeHtml(n1)}" style="${sfondoUrl(fotoGioc(n1))}">
-      <span class="lg-tag">${st ? 'Campione' : _ambito === 'all' ? 'Primo di sempre' : 'In testa'}</span>
-      <span class="lg-nome">${escapeHtml(n1)}</span><span class="lg-wr">${perc(s1)}</span>
-      <span class="lg-det">${vintePerse(s1.v, s1.p)}<br>${riga2(n1, s1)}</span>${forma(n1)}</button>
-    <div class="lg-altri">${ord.slice(1).map(([n, s], i) => `<button class="lg-riga" data-giocatore="${escapeHtml(n)}"><i style="${sfondoUrl(fotoGioc(n))}"></i>
-      <span class="lg-pos">${i + 2}</span><span class="lg-rn">${escapeHtml(n)}</span><span class="lg-rw">${perc(s)}</span>
-      <span class="lg-rd">${vintePerse(s.v, s.p)}<br>${riga2(n, s)}</span>${forma(n)}</button>`).join('')}</div></div>
+  if (!pt.length) { box.innerHTML = `<div class="lg-vuota"><h2>Si riparte da zero</h2><p>Registra la prima partita e qui compare la classifica.</p><button class="bt" onclick="homeVai('nuova')">Registra partita</button></div>` + (cur ? htmlDuello(inDuello, dz) : ''); return; }
+  // stesso spazio per tutti: cambia solo l'ordine, che segue la classifica
+  box.innerHTML = `<div class="lg-tre" style="--n:${Math.min(ord.length, 3)}">${ord.map(([n, s], i) => `<button class="lg-g" data-giocatore="${escapeHtml(n)}">
+      <span class="lg-foto" style="${sfondoUrl(fotoGioc(n))}${inquadra(fotoGioc(n))}"><span class="lg-nome">${escapeHtml(n)}</span></span>
+      <span class="lg-wr">${perc(s)}</span><span class="lg-pos">${i + 1}\u00ba posto</span>
+      <span class="lg-det">${vintePerse(s.v, s.p).replace(', ', '<br>')}<br>${riga2(n, s).replace(', ', '<br>')}</span>${forma(n)}</button>`).join('')}</div>
     ${_ambito === 'all' ? htmlAlbo() : `<h3 class="pg-tit">Ultima partita</h3>${htmlPartita(pt[pt.length - 1], 'home', pt.length - 1, false)}
       <button class="pg-link" onclick="homeVai('partite')">Tutte le partite</button>`}
     ${cur ? htmlDuello(inDuello, dz) : ''}`;
@@ -7550,7 +7547,7 @@ function ordinaClassifica(stat) {
   const wr = s => s.partite ? s.v / s.partite : -1;
   return Object.entries(stat).sort((a, b) => wr(b[1]) - wr(a[1]) || (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite);
 }
-// le stagioni chiuse prima della versione 164 erano ordinate per punti: il loro campione non cambia
+// le stagioni chiuse prima della versione 165 erano ordinate per punti: il loro campione non cambia
 function ordinaPerPunti(stat) {
   return Object.entries(stat).sort((a, b) => b[1].punti - a[1].punti || b[1].v - a[1].v);
 }
