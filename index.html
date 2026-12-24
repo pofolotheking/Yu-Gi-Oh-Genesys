@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Yu-Gi-Oh! Genesys</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#f2f2f7" id="meta-theme-color">
+<meta name="theme-color" content="#bfe0e4" id="meta-theme-color">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-status-bar">
 <script>
@@ -22,52 +22,81 @@
 </script>
 <meta name="apple-mobile-web-app-title" content="Genesys">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=SF+Mono&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
+  /* caratteri dell'app, serviti dal sito stesso: funzionano anche senza rete */
+  @font-face { font-family: 'Instrument Sans'; src: url('fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+  @font-face { font-family: 'Anybody'; src: url('fonts/anybody.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+  /* COLORI DELL'APP: si cambiano solo qui.
+     Lo sfondo e' il tappetino da gioco, l'oro spetta solo a chi e' primo. */
   :root {
-    --bg: #ffffff;
-    --bg-soft: #f5f5f7;
-    --bg-card: #ffffff;
-    --seg-pill: #eaf3ff;
-    --seg-ombra: 0 0 0 1px rgba(0,122,255,0.18), 0 0 14px rgba(0,122,255,0.30);
-    --border: #e5e5ea;
-    --border-strong: #d2d2d7;
-    --text: #1d1d1f;
-    --text-dim: #6e6e73;
-    --text-faint: #a1a1a6;
-    --green: #34c759;
-    --green-dark: #28a745;
-    --green-soft: #f0fdf4;
-    --green-border: #bbf7d0;
-    --blue: #007aff;
-    --red: #ff3b30;
-    --red-soft: #fef2f2;
-    --orange: #ff9500;
-    --orange-soft: #fff7ed;
+    --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-t: 'Anybody', 'Instrument Sans', -apple-system, sans-serif;   /* titoli, nomi e punteggi */
+    --bg: #bfe0e4;
+    --bg-gruppo: #bfe0e4;
+    --bg-soft: #e6f4f5;
+    --bg-card: #e6f4f5;
+    --tasto-tondo: #e6f4f5;
+    --nota-fondo: #e6f4f5;
+    --seg-solido: #bfe0e4;
+    --seg-fondo: #cbe5e8;
+    --riga: #86b9c1;
+    --border: #a9cfd5;
+    --border-strong: #86b9c1;
+    --barra: #bfe0e4;
+    --barra-bordo: #86b9c1;
+    --text: #08262f;
+    --text-dim: #2f5661;
+    --text-faint: #2f5661;
+    /* azione: tasti pieni e scelta attiva */
+    --blue: #08262f;
+    --su-blue: #e6f4f5;
+    --seg-pill: var(--blue);
+    --seg-ombra: none;
+    --oro: #ffcb3d;
+    --su-oro: #231900;
+    --green: #14602f;
+    --green-dark: #14602f;
+    --green-soft: #cdebd6;
+    --green-border: #8cc79f;
+    --red: #a81c18;
+    --red-soft: #f6d9d6;
+    --orange: #854000;
+    --orange-soft: #ffe7c9;
+    /* fondi pieni con scritta bianca: uguali di giorno e di notte */
+    --rosso-pieno: #b3241f;
+    --arancio-pieno: #9a4b00;
+    --verde-pieno: #1b7038;
   }
   [data-theme="dark"] {
-    --bg: #000000;
-    --bg-soft: #1c1c1e;
-    --bg-card: #1c1c1e;
-    --seg-pill: #13263d;
-    --seg-ombra: 0 0 0 1px rgba(10,132,255,0.30), 0 0 16px rgba(10,132,255,0.40);
-    --border: #2c2c2e;
-    --border-strong: #3a3a3c;
-    --text: #f5f5f7;
-    --text-dim: #aeaeb2;
-    --text-faint: #8e8e93;
-    --green: #30d158;
-    --green-dark: #28a745;
-    --green-soft: #122a18;
-    --green-border: #1f5130;
-    --blue: #0a84ff;
-    --red: #ff453a;
-    --red-soft: #2a1413;
-    --orange: #ff9f0a;
-    --orange-soft: #2a1e0d;
+    --bg: #0d2b35;
+    --bg-gruppo: #0d2b35;
+    --bg-soft: #153a46;
+    --bg-card: #153a46;
+    --tasto-tondo: #153a46;
+    --nota-fondo: #153a46;
+    --seg-solido: #0d2b35;
+    --seg-fondo: #1f4b59;
+    --riga: #2d5866;
+    --border: #2d5866;
+    --border-strong: #427080;
+    --barra: #0d2b35;
+    --barra-bordo: #2d5866;
+    --text: #eefafc;
+    --text-dim: #a5c6ce;
+    --text-faint: #a5c6ce;
+    --blue: #eefafc;
+    --su-blue: #0d2b35;
+    --green: #74dc98;
+    --green-dark: #74dc98;
+    --green-soft: #17472f;
+    --green-border: #2f7350;
+    --red: #ffa39c;
+    --red-soft: #4a2426;
+    --orange: #ffbd72;
+    --orange-soft: #46331c;
   }
   /* override dark per sezione duello (usa colori fissi) */
   [data-theme="dark"] .duel-overlay { background: #000; }
@@ -100,7 +129,7 @@
   html, body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font);
     font-size: 16px;
     line-height: 1.5;
     min-height: 100vh;
@@ -118,7 +147,7 @@
   .header-btn-primary {
     width: 100%;
     max-width: 320px;
-    background: var(--green);
+    background: var(--verde-pieno);
     color: white;
     border: none;
     padding: 14px 20px;
@@ -129,7 +158,7 @@
     cursor: pointer;
     transition: background 0.15s, transform 0.05s;
   }
-  .header-btn-primary:hover { background: var(--green-dark); }
+  .header-btn-primary:hover { background: var(--verde-pieno); }
   .header-btn-primary:active { transform: scale(0.98); }
   .header-btn-secondary {
     width: 100%;
@@ -227,7 +256,7 @@
     box-shadow: 0 1px 4px rgba(0,0,0,0.08);
   }
   .search-btn:hover { background: var(--border); color: var(--text); }
-  .search-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .search-btn.active { background: var(--blue); border-color: var(--blue); color: var(--su-blue); }
   @media (max-width: 720px) { .search-btn { right: 16px; } }
   @media (max-width: 600px) { .search-btn { top: 56px; } }
   .gear-btn {
@@ -469,7 +498,7 @@
   .wr-cell { display: flex; align-items: center; gap: 8px; }
   .wr-text { font-variant-numeric: tabular-nums; font-size: 0.9rem; min-width: 38px; }
   .wr-bar { flex: 1; max-width: 60px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
-  .wr-bar > span { display: block; height: 100%; background: var(--green); transition: width 0.3s; }
+  .wr-bar > span { display: block; height: 100%; background: var(--verde-pieno); transition: width 0.3s; }
   .empty { text-align: center; color: var(--text-faint); padding: 40px 20px; font-size: 0.95rem; }
 
   /* striscia immagine mazzo in classifica deck, sfumata ai lati, forma a parallelogramma */
@@ -511,7 +540,7 @@
   .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .vs { text-align: center; color: var(--text-faint); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; margin: 4px 0; }
   button.primary {
-    background: var(--green);
+    background: var(--verde-pieno);
     color: white;
     border: none;
     padding: 14px;
@@ -523,7 +552,7 @@
     margin-top: 8px;
     transition: background 0.15s, transform 0.05s;
   }
-  button.primary:hover { background: var(--green-dark); }
+  button.primary:hover { background: var(--verde-pieno); }
   button.primary:active { transform: scale(0.98); }
   button.secondary {
     background: var(--bg-card);
@@ -560,7 +589,7 @@
     display: none;
   }
   .output-box.show { display: block; animation: fade 0.3s ease; }
-  .output-box .check { display: inline-block; width: 20px; height: 20px; background: var(--green); color: white; border-radius: 50%; text-align: center; font-size: 0.75rem; line-height: 20px; margin-right: 8px; vertical-align: middle; }
+  .output-box .check { display: inline-block; width: 20px; height: 20px; background: var(--verde-pieno); color: white; border-radius: 50%; text-align: center; font-size: 0.75rem; line-height: 20px; margin-right: 8px; vertical-align: middle; }
   .output-box .title { font-weight: 600; color: #14532d; margin-bottom: 6px; }
   .output-box p { color: #166534; font-size: 0.92rem; margin-bottom: 0; }
   
@@ -770,8 +799,8 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 0.74rem; font-weight: 800; color: #fff;
   }
-  .dmh-row.win  .dmh-esito { background: var(--green); }
-  .dmh-row.lose .dmh-esito { background: var(--red); }
+  .dmh-row.win  .dmh-esito { background: var(--verde-pieno); }
+  .dmh-row.lose .dmh-esito { background: var(--rosso-pieno); }
   .dmh-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .dmh-vs {
     font-size: 0.93rem; font-weight: 600; color: var(--text);
@@ -854,7 +883,7 @@
   .decklist-close {
     position: absolute; top: 12px; right: 12px;
     width: 32px; height: 32px; border-radius: 50%;
-    background: var(--red); color: #fff; border: none;
+    background: var(--rosso-pieno); color: #fff; border: none;
     font-size: 1rem; font-weight: 700; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     z-index: 10; transition: transform 0.1s, background 0.15s;
@@ -893,7 +922,7 @@
   .dla-card { position: relative; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); }
   .dla-card img { width: 100%; aspect-ratio: 59/86; object-fit: cover; display: block; background: var(--bg-soft); }
   .dla-pts-badge { position: absolute; top: 2px; right: 2px; background: #1d1d1f; color: #fff; font-size: 0.56rem; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
-  .dla-pts-badge.high { background: var(--red); } .dla-pts-badge.mid { background: var(--orange); } .dla-pts-badge.low { background: var(--green); }
+  .dla-pts-badge.high { background: var(--rosso-pieno); } .dla-pts-badge.mid { background: var(--arancio-pieno); } .dla-pts-badge.low { background: var(--verde-pieno); }
   @media (max-width: 700px) {
     .decklist-modal { width: 100vw; max-width: 100vw !important; height: 100vh; max-height: 100vh; border-radius: 0; }
     .dla-grid.main, .dla-grid.extra, .dla-grid.side { grid-template-columns: repeat(8, 1fr); }
@@ -911,7 +940,7 @@
   .dl-assoc-card { position: relative; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
   .dl-assoc-card img { width: 100%; aspect-ratio: 59/86; object-fit: cover; display: block; background: var(--bg-soft); }
   .dl-assoc-pts { position: absolute; top: 2px; right: 2px; background: #1d1d1f; color: #fff; font-size: 0.58rem; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
-  .dl-assoc-pts.high { background: var(--red); } .dl-assoc-pts.mid { background: var(--orange); } .dl-assoc-pts.low { background: var(--green); }
+  .dl-assoc-pts.high { background: var(--rosso-pieno); } .dl-assoc-pts.mid { background: var(--arancio-pieno); } .dl-assoc-pts.low { background: var(--verde-pieno); }
 
   .medal {
     display: inline-block;
@@ -1016,7 +1045,7 @@
   .add-form > div { flex: 1; min-width: 140px; }
   .add-form > div label { margin-bottom: 4px; }
   .add-form button {
-    background: var(--green);
+    background: var(--verde-pieno);
     color: white;
     border: none;
     padding: 12px 18px;
@@ -1027,7 +1056,7 @@
     cursor: pointer;
     height: 46px;
   }
-  .add-form button:hover { background: var(--green-dark); }
+  .add-form button:hover { background: var(--verde-pieno); }
 
   /* ── MODALE PROFILO ── */
   .modal-overlay {
@@ -1471,9 +1500,9 @@
     min-width: 50px;
     text-align: center;
   }
-  .genesys-points-badge.high { background: var(--red); }
-  .genesys-points-badge.mid { background: var(--orange); }
-  .genesys-points-badge.low { background: var(--green); }
+  .genesys-points-badge.high { background: var(--rosso-pieno); }
+  .genesys-points-badge.mid { background: var(--arancio-pieno); }
+  .genesys-points-badge.low { background: var(--verde-pieno); }
 
   .carta-chip.genesys-chip {
     background: var(--text);
@@ -1493,9 +1522,9 @@
     line-height: 1.4;
     pointer-events: none;
   }
-  .genesys-thumb-badge.high { background: var(--red); }
-  .genesys-thumb-badge.mid  { background: var(--orange); }
-  .genesys-thumb-badge.low  { background: var(--green); }
+  .genesys-thumb-badge.high { background: var(--rosso-pieno); }
+  .genesys-thumb-badge.mid  { background: var(--arancio-pieno); }
+  .genesys-thumb-badge.low  { background: var(--verde-pieno); }
 
   /* ── BADGE GENESYS NEL DETTAGLIO CARTA ── */
   .genesys-detail-badge {
@@ -1510,9 +1539,9 @@
     margin-top: 6px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
   }
-  .genesys-detail-badge.high { background: var(--red); }
-  .genesys-detail-badge.mid  { background: var(--orange); }
-  .genesys-detail-badge.low  { background: var(--green); }
+  .genesys-detail-badge.high { background: var(--rosso-pieno); }
+  .genesys-detail-badge.mid  { background: var(--arancio-pieno); }
+  .genesys-detail-badge.low  { background: var(--verde-pieno); }
   .genesys-detail-icon { font-size: 1rem; opacity: 0.85; }
   .genesys-detail-pts { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
   .genesys-detail-label { font-size: 0.75rem; font-weight: 500; opacity: 0.85; letter-spacing: 0.03em; text-transform: uppercase; }
@@ -1582,9 +1611,9 @@
     color: white;
     font-weight: 700;
   }
-  .carta-preview-chip.genesys.high { background: var(--red); }
-  .carta-preview-chip.genesys.mid  { background: var(--orange); }
-  .carta-preview-chip.genesys.low  { background: var(--green); }
+  .carta-preview-chip.genesys.high { background: var(--rosso-pieno); }
+  .carta-preview-chip.genesys.mid  { background: var(--arancio-pieno); }
+  .carta-preview-chip.genesys.low  { background: var(--verde-pieno); }
 
   /* ── FILTRI AVANZATI ── */
   .filtri-toggle {
@@ -2024,7 +2053,6 @@
 
     nav { padding: 4px; gap: 1px; }
     nav button { font-size: 0.72rem; padding: 7px 4px; }
-    nav button svg { display: none; }
 
     #tabella-giocatori th:nth-child(2),
     #tabella-giocatori td:nth-child(2) { display: none; }
@@ -2111,7 +2139,7 @@
     display: none; position: fixed; inset: 0;
     background: #fff; z-index: 300;
     flex-direction: column; overflow: hidden;
-    font-family: -apple-system, 'Inter', sans-serif;
+    font-family: var(--font);
   }
   .duel-overlay.open { display: flex; }
 
@@ -2410,7 +2438,7 @@
   .dadi-close {
     position: absolute; top: 12px; right: 12px;
     width: 30px; height: 30px; border-radius: 50%;
-    background: var(--red); color: #fff; border: none;
+    background: var(--rosso-pieno); color: #fff; border: none;
     font-size: 0.95rem; font-weight: 700; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
@@ -2695,10 +2723,10 @@
     --ddm-alto: 12px;
     position: fixed; top: var(--pop-alto); bottom: max(10px, env(safe-area-inset-bottom)); left: var(--pop-lato); right: var(--pop-lato);
     width: auto; height: auto; max-width: none; max-height: none;
-    --pop-fondo: #e4e4ea;
+    --pop-fondo: var(--bg);
     border-radius: 22px; box-shadow: 0 10px 40px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06); overscroll-behavior: contain;
   }
-  [data-theme="dark"] .detail-modal.deck-full { --pop-fondo: #141416; box-shadow: 0 0 0 1px rgba(255,255,255,0.16); }
+  [data-theme="dark"] .detail-modal.deck-full { --pop-fondo: var(--bg); box-shadow: 0 0 0 1px rgba(255,255,255,0.16); }
   /* fuori dalla finestra tutto uguale, barra di stato compresa: fondo pieno, senza velo */
   .detail-overlay:has(.deck-full) { padding: 0; background: var(--bg-gruppo); }
   /* niente barra di scorrimento a destra nella scheda del mazzo e nelle sue finestre (si scorre col dito) */
@@ -2738,15 +2766,15 @@
     border-radius: 12px;
     padding: 8px;
   }
+  /* tasto di chiusura: uno solo per tutte le finestre */
   .detail-close {
-    position: absolute; top: 14px; right: 14px;
-    border: none; background: #ff3b30; color: #fff;
-    width: 32px; height: 32px; border-radius: 50%;
-    font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    position: absolute; top: 10px; right: 10px;
+    border: none; background: #111a1d; color: #fff;
+    width: 44px; height: 44px; border-radius: 50%;
+    font-size: 17px; font-weight: 600; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     z-index: 2;
   }
-  .detail-close:hover { background: #d9342b; }
   .detail-head { margin-bottom: 14px; padding: 0 36px; text-align: center; }
   .detail-head .dh-name { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.01em; }
   .detail-head .dh-sub { font-size: 0.85rem; color: var(--text-dim); margin-top: 2px; }
@@ -2764,27 +2792,6 @@
   .ico-svg, .ico-imp, .edit-azione, .storico-dettagli-btn, .h2h-m, .dado-m, .h2h-bg, .m-freccia { display: none; }
   tr.cl-riga[onclick] { cursor: pointer; }
   .dh-hero { display: contents; }
-  :root {
-    --nav-carta: #f9f9fb;   /* riempimento delle carte nell'icona Deck: copre quelle dietro */
-    --bg-gruppo: #f2f2f7;
-    --barra: rgba(249, 249, 251, 0.86);
-    --barra-bordo: rgba(60, 60, 67, 0.22);
-    --tasto-tondo: #ffffff;
-    --seg-fondo: rgba(118, 118, 128, 0.12);
-    --seg-solido: #e4e4e9;
-    --nota-fondo: rgba(255, 255, 255, 0.86);
-  }
-  [data-theme="dark"] {
-    --nav-carta: #161618;
-    --bg-gruppo: #000000;
-    --barra: rgba(22, 22, 24, 0.84);
-    --barra-bordo: rgba(84, 84, 88, 0.6);
-    --tasto-tondo: #1c1c1e;
-    --seg-fondo: rgba(118, 118, 128, 0.24);
-    --seg-solido: #2c2c2e;
-    --nota-fondo: rgba(28, 28, 30, 0.86);
-  }
-
   /* Lo stile nuovo vale ovunque: telefono in verticale e in orizzontale, tablet e PC.
      Sugli schermi larghi il contenuto resta una colonna centrata e le icone in alto
      si allineano ai suoi bordi (e lontano dalla tacca del telefono in orizzontale). */
@@ -2859,19 +2866,19 @@
     #carte.active, #config.active {
       --pop-alto: calc(env(safe-area-inset-top) + 10px);
       --pop-lato: max(10px, calc((100vw - 760px) / 2), calc(env(safe-area-inset-left) + 6px));
-      --pop-fondo: #e4e4ea;
+      --pop-fondo: var(--bg);
       position: fixed; z-index: 395; top: var(--pop-alto); bottom: max(10px, env(safe-area-inset-bottom)); left: var(--pop-lato); right: var(--pop-lato);
       overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; -ms-overflow-style: none;
       padding: 18px 16px 24px; border-radius: 22px; background: var(--pop-fondo);
       box-shadow: 0 10px 40px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06);
     }
     #carte.active::-webkit-scrollbar, #config.active::-webkit-scrollbar { display: none; width: 0; }
-    [data-theme="dark"] #carte.active, [data-theme="dark"] #config.active { --pop-fondo: #141416; box-shadow: 0 0 0 1px rgba(255,255,255,0.16); }
+    [data-theme="dark"] #carte.active, [data-theme="dark"] #config.active { --pop-fondo: var(--bg); box-shadow: 0 0 0 1px rgba(255,255,255,0.16); }
     #carte .rc-chiudi, #config .rc-chiudi { display: none; }
     #carte.active .rc-chiudi, #config.active .rc-chiudi {
-      display: flex; position: fixed; z-index: 396; width: 36px; height: 36px;
+      display: flex; position: fixed; z-index: 396; width: 44px; height: 44px;
       top: calc(var(--pop-alto) + 14px); right: calc(var(--pop-lato) + 14px);
-      background: #ff3b30; color: #fff; box-shadow: 0 2px 8px rgba(255, 59, 48, 0.4);
+      background: #111a1d; color: #fff;
     }
     #carte.active > h2, #config.active > h2 { margin-top: 2px; padding-right: 52px; }
 
@@ -2994,25 +3001,6 @@
     table.tab-box tr.riga-gioc .cl-testo { font-size: 21px; }
     table.tab-box tr.riga-gioc .cl-testo { font-size: 21px !important; }
     table.tab-box tr.riga-gioc .cl-chi { min-height: 62px; }
-    /* classifica giocatori a righe sottili, senza foto ne' colori del podio */
-    table.tab-box tr.cl-riga.riga-g2 td { flex: 1 1 auto; padding: 0 14px 0 10px; }
-    .g2 { --traccia: rgba(120,120,128,0.2); min-height: 54px;
-      /* colonne di larghezza fissa: dadi, cerchio e V-P cadono nella stessa colonna in tutte le righe */
-      display: grid; grid-template-columns: 30px minmax(0, 1fr) 54px 44px 92px; align-items: center; column-gap: 10px; }
-    [data-theme="dark"] .g2 { --traccia: rgba(255,255,255,0.13); }
-    .g2-pos { width: auto; text-align: center; font-size: 17px; font-weight: 700; color: var(--text-dim); }
-    .g2-pos.medaglia { font-size: 26px; line-height: 1; }
-    .g2-nome { min-width: 0; line-height: 1.25; font-size: 20px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .g2-dado { display: flex; align-items: center; gap: 5px; color: var(--text-dim); }
-    .g2-dado b { color: var(--text); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .g2-wr { display: flex; justify-content: center; }
-    .g2-wr .db-ring { width: 44px; height: 44px; }
-    .g2 .vp-cell { min-width: 0; text-align: right; }
-    @media (max-width: 360px) {
-      .g2 { grid-template-columns: 26px minmax(0, 1fr) 46px 40px 72px; column-gap: 6px; }
-      .g2-nome { font-size: 17px; } .g2-dado svg { width: 19px; height: 19px; } .g2-wr .db-ring { width: 40px; height: 40px; }
-      .g2 .vp-cell { font-size: 18px !important; }
-    }
     @media (max-width: 360px) {
       table.tab-box tr.riga-mazzo .cl-testo { font-size: 17px; }
       .vp-cell { font-size: 20px !important; }
@@ -3054,86 +3042,6 @@
     .profile-inline-stats .pis-val[style] { font-size: 15px !important; line-height: 1.6 !important; }
     .profile-inline-ach-head { background: none; padding: 18px 16px 0; }
     .profile-inline-ach { background: none; padding: 12px 12px 18px; }
-
-    /* ── STORICO COMPATTO ──
-       nomi vicino al punteggio (in un riquadro), immagine del mazzo sui lati,
-       data sotto il punteggio, modifica ed elimina in colonna a destra */
-    .match-card {
-      position: relative; isolation: isolate; overflow: hidden;
-      flex-direction: row; flex-wrap: wrap; align-items: center;
-      column-gap: 8px; row-gap: 0; padding: 7px 10px 7px 14px;
-    }
-    .mc-bg {
-      display: block; position: absolute; top: 0; bottom: 0; width: 30%; z-index: -1;
-      background-size: cover; background-position: center 30%; opacity: 0.9;
-    }
-    .mc-bg.sx { left: 0; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 100%); }
-    .mc-bg.dx { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 35%, transparent 100%); mask-image: linear-gradient(270deg, #000 0%, #000 35%, transparent 100%); }
-    [data-theme="dark"] .mc-bg { opacity: 0.85; }
-    /* alone del colore del riquadro attorno al testo: si legge anche sopra l'immagine */
-    .match-card .player, .match-card .deck {
-      text-shadow: 0 0 2px var(--bg-card), 0 0 6px var(--bg-card), 0 0 12px var(--bg-card), 0 0 16px var(--bg-card);
-    }
-    [data-theme="dark"] .match-card .player, [data-theme="dark"] .match-card .deck {
-      text-shadow: 0 1px 3px #000, 0 0 8px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.7);
-    }
-    /* storico della classifica: di base solo i mazzi, grandi; i dettagli a richiesta */
-    .storico-dettagli-btn {
-      display: block; background: none; border: none; padding: 2px 4px 10px; cursor: pointer;
-      font-family: inherit; font-size: 15px; font-weight: 500; color: var(--blue);
-    }
-    .match-card .deck .mc-dado { display: none; }
-    #lista-partite:not(.dettagli) .player,
-    #lista-partite:not(.dettagli) .date,
-    #lista-partite:not(.dettagli) .mc-side { display: none; }
-    #lista-partite:not(.dettagli) .deck {
-      font-size: 17px; font-weight: 700; line-height: 1.2; margin: 0; color: var(--text);
-    }
-    #lista-partite:not(.dettagli) .deck.win { color: var(--green-dark); }
-    [data-theme="dark"] #lista-partite:not(.dettagli) .deck.win { color: var(--green); }
-    #lista-partite:not(.dettagli) .deck .mc-dado { display: inline; }
-    #lista-partite:not(.dettagli) .score { grid-row: 1 / span 2; }
-    #lista-partite:not(.dettagli) .match-card { min-height: 64px; }
-    .match-card .mc-main {
-      flex: 1; min-width: 0;
-      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      column-gap: 10px; align-items: center;
-    }
-    .match-card .mc-versus { display: contents; }
-    .match-card .side-left { grid-column: 1; grid-row: 1 / span 2; text-align: right; min-width: 0; }
-    .match-card .side-right { grid-column: 3; grid-row: 1 / span 2; text-align: left; min-width: 0; }
-    .match-card .score {
-      grid-column: 2; grid-row: 1; font-size: 15px; padding: 4px 10px; border-radius: 10px;
-      background: var(--bg-card); border: 1px solid var(--border-strong);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-    }
-    .match-card .date { grid-column: 2; grid-row: 2; text-align: center; font-size: 10.5px; margin: 3px 0 0; white-space: nowrap; }
-    .match-card .date .mc-stagione { display: block; }
-    .match-card .player { display: block; font-size: 15px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .match-card .deck {
-      font-size: 12px; line-height: 1.25; margin-top: 1px; color: var(--text-dim);
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-    }
-    [data-theme="dark"] .match-card .player.win { color: var(--green); }
-    .mc-dado { display: inline; font-size: 12px; margin: 0 4px; vertical-align: 1px; }
-    .match-card .mc-side { order: 3; flex: 0 0 100%; padding: 0; text-align: center; }
-    .match-card .mc-side .match-extra { display: none; }
-    /* nota senza riquadro: ombra in rilievo sul tratto del testo */
-    .match-card .mc-side .match-note {
-      display: block; margin: 4px 0 1px; padding: 0; background: none; border-radius: 0;
-      color: var(--text); font-size: 12px; font-weight: 500; text-align: center;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 6px var(--bg-card), 0 0 2px var(--bg-card);
-    }
-    .match-card .btn-group { position: static; order: 2; flex-direction: column; gap: 4px; }
-    .match-card .edit-btn, .match-card .del-btn {
-      display: flex; align-items: center; justify-content: center;
-      width: 26px; height: 26px; padding: 0; border-radius: 50%;
-      background: var(--tasto-tondo); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-    }
-    .match-card .edit-btn { color: var(--blue); }
-    .match-card .del-btn { color: var(--red); }
-    .match-card .edit-btn:hover, .match-card .del-btn:hover { background: var(--tasto-tondo); }
-    .match-card .ico-svg { display: block; width: 14px; height: 14px; }
 
     /* ── DECK ── la riga apre il dettaglio: i riquadri grandi sono superflui */
     #grid-matchup { display: none; }
@@ -3271,7 +3179,7 @@
       font-size: 13px; font-weight: 500; letter-spacing: 0.02em; color: var(--text-dim);
     }
     .stagione-body > .st-sec-title:first-child { padding-top: 4px; }
-    .stagione-corrente-body { background: var(--bg-card); border-radius: 14px; margin-top: 8px; padding: 4px 16px 14px; }
+    .stagione-corrente-body { padding: 0 0 14px; }
     .st-box { padding: 0; margin-bottom: 10px; }
     /* righe etichetta / valore, come nelle impostazioni */
     .card .deck-mu-stat-list { padding: 0; max-width: none; }
@@ -3313,7 +3221,7 @@
 
     /* azioni principali nel blu di sistema */
     button.primary, button.primary:hover,
-    .add-form button, .add-form button:hover { background: var(--blue); }
+    .add-form button, .add-form button:hover { background: var(--blue); color: var(--su-blue); }
     button.primary { border-radius: 12px; }
 
     /* ── FINESTRA MODIFICA PARTITA: foglio dal basso ── */
@@ -3368,8 +3276,8 @@
     }
     .edit-modal { max-width: 600px; max-height: 92vh; display: flex; flex-direction: column; }
     .edit-modal-body { overflow-y: auto; flex: 1 1 auto; min-height: 0; }
-    [data-theme="dark"] .edit-modal { background: #1c1c1e; }
-    [data-theme="dark"] .edit-modal-body { background: #2c2c2e; }
+    .edit-modal { background: var(--bg); }
+    .edit-modal-body { background: none; }
     .edit-modal-body #edit-note {
       border: none !important; background: transparent !important; border-radius: 0 !important;
       padding: 10px 0 !important; min-height: 76px; font-size: 16px !important; resize: none !important;
@@ -3400,9 +3308,9 @@
     .detail-modal .dh-hero:not(.senza-img) .dh-sub { color: rgba(255,255,255,0.88); }
     .detail-modal .dh-sub { font-size: 15px; margin-top: 4px; }
     .detail-modal.deck-full .detail-close {
-      position: fixed; z-index: 7; width: 36px; height: 36px;
+      position: fixed; z-index: 7; width: 44px; height: 44px;
       top: calc(var(--pop-alto) + var(--ddm-alto) + 4px); right: calc(var(--pop-lato) + 14px);
-      background: #ff3b30; color: #fff; box-shadow: 0 2px 8px rgba(255, 59, 48, 0.4);
+      background: #111a1d; color: #fff;
       -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     }
     .detail-modal .detail-section-title { display: none; }
@@ -3419,8 +3327,6 @@
       border-radius: 12px; background: var(--seg-solido); box-shadow: none;
     }
     .detail-modal .ddm-tabs .inner-tab { padding: 0 4px; height: 38px; font-size: 15px; border-radius: 9px; white-space: nowrap; }
-    .detail-modal.deck-full .ddm-tabs { background: rgba(120,120,128,0.2); }
-    .detail-modal .ddm-tabs .seg-pill { border-radius: 9px; }
     .detail-modal .dh-hero { min-height: 360px; align-items: flex-start; padding-top: 20px; margin-top: 0;
       -webkit-mask-image: linear-gradient(180deg, #000 0, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 58%, transparent 100%); }
     .detail-modal .dh-hero.senza-img { -webkit-mask-image: none; mask-image: none; }
@@ -3524,7 +3430,7 @@
     /* pulsanti principali senza stile (attiva notifiche, collega, copia dati) */
     #notifiche-pannello > button, #copia-dati-btn, .add-form button {
       width: 100%; border: none; border-radius: 12px; padding: 13px;
-      background: var(--blue); color: #fff; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+      background: var(--blue); color: var(--su-blue); font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
     }
     .notif-azioni button.secondary { flex: 1; padding: 12px; font-size: 15px; border-radius: 12px; }
     .add-form { background: none; border-top: none; padding: 14px 16px; gap: 10px; }
@@ -3548,47 +3454,6 @@
     #profili-config .accordion-body label { margin-bottom: 6px; }
     #profili-config .accordion-body button.primary { margin-top: 6px !important; }
 
-    /* barra delle sezioni in basso, con il + al centro */
-    nav {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-      max-width: none; margin: 0; border-radius: 0;
-      display: flex; gap: 0; overflow: visible;
-      padding: 6px max(4px, calc((100vw - 620px) / 2), env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 4px) max(4px, calc((100vw - 620px) / 2), env(safe-area-inset-left));
-      background: var(--barra);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      backdrop-filter: saturate(180%) blur(20px);
-      border-top: 0.5px solid var(--barra-bordo);
-    }
-    nav .seg-pill { display: none; }
-    nav button, nav.seg-ready > button, nav button.active, nav.seg-ready > button.active {
-      flex: 1 1 0; min-width: 0;
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 2px 0 0; border-radius: 0; background: none; box-shadow: none;
-      font-size: 12px; font-weight: 500; letter-spacing: 0.01em; color: var(--text-faint);
-    }
-    nav button.active:not(.nav-add), nav.seg-ready > button.active:not(.nav-add) { color: var(--blue); }
-    nav button:not(.nav-add) { position: relative; z-index: 0; }
-
-    nav button.active:not(.nav-add)::before {
-      content: ''; position: absolute; z-index: -1; inset: -4px max(4px, calc(50% - 40px)) -2px;
-      border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 132, 255, 0.24), rgba(10, 132, 255, 0) 100%);
-    }
-    nav button:not(.active):hover { color: var(--text-faint); }
-    nav button:not(.nav-add) svg {
-      display: block; width: 32px; height: 32px;
-      margin: 0 !important; vertical-align: 0 !important;
-    }
-    nav button:not(.nav-add) svg * { stroke-width: 1.15; }
-    nav .nav-add, nav.seg-ready > .nav-add { display: flex; justify-content: flex-start; }
-    nav .nav-add svg { display: block; }
-    .nav-add-cerchio {
-      display: flex; align-items: center; justify-content: center;
-      width: 54px; height: 54px; margin-top: -24px; border-radius: 50%;
-      background: var(--blue); color: #fff;
-      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.38);
-      transition: transform 0.12s;
-    }
-    nav .nav-add:active .nav-add-cerchio { transform: scale(0.92); }
   }
   /* telefoni stretti: riquadri un po' piu' compatti */
   @media (max-width: 360px) {
@@ -3663,12 +3528,12 @@
   }
   .ist-col { width: 26px; display: flex; flex-direction: column; align-items: center; }
   .ist-area { position: relative; height: 150px; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-top: 18px; border-bottom: 1px solid var(--border-strong); }
-  .ist-barra { width: 18px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #5ac8fa, var(--blue)); min-height: 0; }
+  .ist-barra { width: 18px; border-radius: 6px 6px 2px 2px; background: var(--blue); min-height: 0; }
   .ist-n { font-size: 11px; font-weight: 700; color: var(--text-dim); margin-bottom: 3px; }
   .ist-g { font-size: 12px; font-weight: 600; margin-top: 5px; font-variant-numeric: tabular-nums; }
   .ist-gs { font-size: 10px; color: var(--text-faint); }
   .ist-col.fest .ist-gs { color: var(--red); }
-  .ist-col.oggi .ist-g { color: #fff; background: var(--blue); border-radius: 999px; padding: 0 5px; }
+  .ist-col.oggi .ist-g { color: var(--su-blue); background: var(--blue); border-radius: 999px; padding: 0 5px; }
 
   /* ── NEMESI E VITTIMA ── */
   .nv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px 0; }
@@ -3763,7 +3628,7 @@
   .past::-webkit-scrollbar { display: none; }
   .past button { flex: none; width: auto; margin: 0; height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: var(--seg-fondo); color: var(--text);
     font-family: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; box-shadow: none; }
-  .past button.on { background: var(--blue); color: #fff; }
+  .past button.on { background: var(--blue); color: var(--su-blue); }
   .filtri-grid:has(.past) { grid-template-columns: 1fr !important; }
 
   /* tocco su riga -> finestra: piccola freccia al posto di tendine, matite e cestini */
@@ -3788,8 +3653,8 @@
   .pd-riga span { color: var(--text-dim); }
   .pd-note { margin: 0 4px; font-size: 15px; line-height: 1.45; color: var(--text); white-space: pre-wrap; }
   .pd-azioni { display: flex; gap: 10px; margin-top: 18px; }
-  .pd-azioni button { flex: 1; height: 48px; border: none; border-radius: 14px; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin: 0; }
-  .pd-azioni .blu { background: var(--blue); } .pd-azioni .rosso { background: var(--red); }
+  .pd-azioni button { flex: 1; height: 48px; border: none; border-radius: 24px; color: #fff; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin: 0; }
+  .pd-azioni .blu { background: var(--blue); color: var(--su-blue); } .pd-azioni .rosso { background: var(--rosso-pieno); }
 
   /* ── PANNELLO DATI SOTTO IL VENTAGLIO (stile cruscotto) ── */
   .dd-pannello { --traccia: rgba(120,120,128,0.2); color: var(--text); padding-top: 4px; }
@@ -3799,7 +3664,7 @@
   .dd-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
   .dd-tabs button { flex: 1 1 0; height: 42px; padding: 0 6px; border-radius: 999px; border: none; background: var(--bg-card); color: var(--text);
     font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: background 0.2s; }
-  .dd-tabs button.on { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(10,132,255,0.35); }
+  .dd-tabs button.on { background: var(--blue); color: var(--su-blue); box-shadow: none; }
   .dd-corpo { min-height: 90px; }
   .db-kpi, .db-box, .db-tiles > div, .dd-graf, .dd-pannello .deck-mu-vs-list, .dd-pannello .dmh-list {
     background: var(--bg-card) !important; border: none; border-radius: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
@@ -3847,7 +3712,7 @@
   .vs-quattro button, .vs-due button { height: 48px; margin: 0; padding: 0 8px; border: none; border-radius: 14px; background: var(--bg-card); color: var(--text); font-family: inherit;
     font-size: 17px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); width: auto; }
   .vs-due button { font-size: 15px; font-weight: 700; } .vs-due em { font-style: normal; font-weight: 800; opacity: 0.75; }
-  .vs-quattro button.on, .vs-due button.on { background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgba(0,122,255,0.35); }
+  .vs-quattro button.on, .vs-due button.on { background: var(--blue); color: var(--su-blue); box-shadow: none; }
   .vs-data { position: relative; display: flex; align-items: center; height: 48px; padding: 0 16px; border-radius: 14px; background: var(--bg-card); font-size: 16px; font-weight: 600; margin: 0 !important; color: var(--text) !important; text-transform: none !important; letter-spacing: 0 !important; }
   .vs-data input { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: 0; margin: 0; padding: 0; cursor: pointer; }
   #nuova #form-partita { gap: 0; } #nuova .card.padded { background: none; padding: 0; box-shadow: none; }
@@ -3868,47 +3733,100 @@
   .vs-sc-mazzi .nuovo span { background: none; color: var(--text-dim); }
   @media (max-width: 350px) { .vs-scheda { height: 190px; } .vs-quattro button { font-size: 15px; } .vs-due button { font-size: 13.5px; } }
 
-  /* ── SEZIONI APERTE DALLA HOME: a tutto schermo, solo "< Home" in alto a sinistra ── */
-  .home-back { display: none; }
-  body:not(.on-home) nav, body:not(.on-home) .search-btn, body:not(.on-home) .duel-btn,
+  /* ── BARRA IN BASSO delle sezioni: Home e Registra partita ── */
+  nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-width: none; margin: 0; border-radius: 0; overflow: visible;
+    display: flex; gap: 10px; background: var(--barra); border-top: 2px solid var(--barra-bordo);
+    padding: 10px var(--lato-dx) calc(max(env(safe-area-inset-bottom), 8px) + 4px) var(--lato-sx);
+  }
+  nav .seg-pill { display: none; }
+  nav button, nav.seg-ready > button, nav.seg-ready > button.active {
+    flex: 0 0 116px; min-width: 0; height: 54px; margin: 0; padding: 0; border: 2px solid var(--text); border-radius: 12px; background: none; box-shadow: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-size: 17px; font-weight: 700; letter-spacing: 0; color: var(--text);
+  }
+  nav button:hover { color: var(--text); }
+  nav button svg { flex: none; width: 21px; height: 21px; }
+  nav .nav-add, nav.seg-ready > .nav-add { flex: 1; background: var(--blue); color: var(--su-blue); }
+  nav button:active, .hm-reg:active { opacity: 0.75; }
+  /* in Home ci sono le carte in mano; registrazione e ricerca prendono tutto lo schermo */
+  body.on-home nav, body.in-nuova nav, body.hc-aperta nav { display: none !important; }
+  /* tema e impostazioni stanno solo in Home */
   body:not(.on-home) .theme-btn, body:not(.on-home) .gear-btn { display: none !important; }
-  body:not(.on-home) { padding-bottom: calc(env(safe-area-inset-bottom) + 24px) !important; }
-  body:not(.on-home) .home-back {
-    display: flex; align-items: center; gap: 6px; position: absolute; z-index: 50; top: calc(env(safe-area-inset-top) + 14px); left: var(--lato-sx);
-    height: 44px; padding: 0 16px 0 12px; border: none; border-radius: 13px; background: var(--tasto-tondo); color: var(--blue);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.16), 0 0 0 0.5px rgba(0,0,0,0.06); font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer; margin: 0; width: 96px;
-  }
-  /* nelle sezioni niente titolo ne' fascia in alto: "< Home" e la scelta Stagione corrente / All-time
-     sono due tasti sospesi sulla stessa riga, che restano visibili scorrendo */
-  body:not(.on-home) .m-topbar, body:not(.on-home) main > section > h2 { display: none !important; }
-  body:not(.on-home) main { padding-top: calc(env(safe-area-inset-top) + 14px) !important; }
-  body:not(.on-home) main > section > .inner-tab-bar {
-    position: sticky; top: calc(env(safe-area-inset-top) + 14px); z-index: 49;
-    margin: 54px 0 18px 0 !important; width: auto; max-width: none !important; height: 44px; padding: 3px; border-radius: 13px;
-    background: var(--seg-solido); box-shadow: 0 4px 14px rgba(0,0,0,0.16), 0 0 0 0.5px rgba(0,0,0,0.06) !important;
-  }
-  body:not(.on-home) main > section > .inner-tab-bar .inner-tab { height: 38px; padding: 0 4px; font-size: 15px; border-radius: 10px; }
-  body:not(.on-home) main > section > .inner-tab-bar .seg-pill { border-radius: 10px; }
-  body:not(.on-home) #nuova { padding-top: 60px; }
-  body:not(.on-home) #statistiche > .inner-tab-bar { margin-left: 0 !important; width: auto; align-self: stretch; }
-  body:not(.on-home) main > section > .inner-tab-bar .inner-tab { white-space: nowrap; font-size: 15px; }
 
-  [data-theme="dark"] body:not(.on-home) .home-back, [data-theme="dark"] body:not(.on-home) main > section > .inner-tab-bar { box-shadow: 0 4px 16px rgba(0,0,0,0.6), 0 0 0 0.5px rgba(255,255,255,0.1) !important; }
-  .home-back:active { opacity: 0.5; }
+  /* ── TESTATA DELLE SEZIONI: titolo, poi la scelta In corso / Di sempre che resta in vista ── */
+  body { padding-bottom: calc(env(safe-area-inset-bottom) + 100px) !important; }
+  body.in-nuova { padding-bottom: calc(env(safe-area-inset-bottom) + 24px) !important; }
+  body:not(.on-home) main { padding-top: calc(env(safe-area-inset-top) + 16px) !important; }
+  h1, h2, h3.sez, .cc-foglio-testa span, .sm-testa b, .sp-testa b, .stagione-nome { font-family: var(--font-t); font-weight: 800 !important; font-stretch: 90%; letter-spacing: 0 !important; }
+  main > section > h2, main > section > h2.section-title-centered { font-size: 36px; line-height: 1.1; margin: 0 0 12px; text-align: left; }
+  main > section > .inner-tab-bar { position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 49; margin: 0 0 16px !important; box-shadow: 0 0 0 8px var(--bg); }
+  .inner-tab-bar, main > section > .inner-tab-bar, #inner-tab-bar-wrap .inner-tab-bar, .detail-modal .ddm-tabs { height: 52px; padding: 2px; border: 2px solid var(--riga); border-radius: 12px; background: var(--seg-solido); }
+  .inner-tab, .detail-modal .ddm-tabs .inner-tab { height: 44px; padding: 0 6px; border-radius: 8px; font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .seg-pill, .detail-modal .ddm-tabs .seg-pill { border-radius: 8px; }
+  .inner-tab-bar.seg-ready > button.active, .detail-modal .ddm-tabs.seg-ready > button.active { color: var(--su-blue); }
+  .in-chiudi { position: absolute; top: calc(env(safe-area-inset-top) + 12px); right: var(--lato-dx); }
+  h3.sez { font-size: 24px; line-height: 1.15; margin: 28px 0 4px; }
+  .sez-nota { font-size: 14px; color: var(--text-dim); margin: 0 0 10px; }
+  .mostra-tutti { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; margin: 4px 0 0; padding: 0; border: none; background: none; color: var(--text); font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .mostra-tutti::after { content: ''; width: 8px; height: 8px; margin-top: -4px; border-right: 2.5px solid; border-bottom: 2.5px solid; transform: rotate(45deg); }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  /* colore del giocatore: --ga pieno, --gt la scritta che ci sta sopra */
+  [style*="--gc"] { --ga: var(--gc); --gt: #fff; }
+  [data-theme="dark"] [style*="--gc"] { --ga: var(--gs); --gt: #14100a; }
+
+  /* ── PODIO: la carta d'oro e' di chi e' in testa ── */
+  .podio { width: 100%; box-sizing: border-box; max-width: 520px; margin-left: auto; margin-right: auto; display: grid; grid-template-columns: 1fr 1.22fr 1fr; align-items: end; gap: 10px; }
+  .podio.due { grid-template-columns: 1fr 1.22fr; } .podio.uno { grid-template-columns: 1fr; }
+  .podio + .podio { margin-top: 10px; grid-template-columns: repeat(3, 1fr); }
+  .po { min-width: 0; margin: 0; padding: 5px; border: 2px solid var(--riga); border-radius: 12px; background: none; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; transition: transform 0.12s; }
+  .po:active, .mz-c:active { transform: scale(0.97); }
+  .po-foto { display: block; height: clamp(84px, 31vw, 150px); border-radius: 8px; background: var(--seg-fondo) center 20% / cover; }
+  .po b { display: block; padding: 7px 3px 0; font-family: var(--font-t); font-size: 20px; font-weight: 800; font-stretch: 90%; line-height: 1.05; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .po span + b + span { display: block; padding: 3px; font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .po.primo { border-color: var(--oro); background: var(--oro); color: var(--su-oro); }
+  .po.primo .po-foto { height: clamp(116px, 44vw, 200px); } .po.primo b { font-size: 27px; }
+
+  /* ── MAZZI A GRIGLIA ── */
+  .mz { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+  .mz-c { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 4px; border: none; border-radius: 10px; background: var(--bg-card); color: var(--text); font-family: inherit; text-align: left; cursor: pointer; transition: transform 0.12s; }
+  .mz-img { display: grid; place-items: center; width: 100%; height: 98px; border-radius: 7px; background: var(--seg-fondo) center 25% / cover; font-family: var(--font-t); font-size: 34px; font-weight: 800; color: var(--text-dim); }
+  .mz-nome { flex: 1; min-height: 37px; padding: 6px 3px 0; font-family: var(--font-t); font-size: 14.5px; font-weight: 800; font-stretch: 70%; line-height: 1.05; overflow-wrap: break-word; }
+  .mz-dati { display: flex; justify-content: space-between; align-items: baseline; padding: 3px; font-size: 14px; color: var(--text-dim); }
+  .mz-dati b { font-size: 16px; font-weight: 700; color: var(--text); }
+  .mz-c.primo { background: var(--oro); color: var(--su-oro); } .mz-c.primo .mz-dati, .mz-c.primo .mz-dati b { color: inherit; }
+  @media (min-width: 700px) { .mz { grid-template-columns: repeat(6, 1fr); } }
+  @media (max-width: 350px) { .mz { grid-template-columns: repeat(2, 1fr); } }
+
+  /* ── PARTITE ── */
+  .pt { display: grid; gap: 9px; background: none !important; }
+  .pt .mostra-tutti { justify-self: start; }
+  .pt-riga { display: grid; grid-template-columns: 40px minmax(min-content, 1fr) auto minmax(min-content, 1fr) 40px; align-items: center; column-gap: 7px; width: 100%; min-height: 64px; margin: 0; padding: 9px 8px; border: 2px solid var(--riga); border-radius: 12px;
+    background: none; color: var(--text-dim); font-family: inherit; font-size: 13.5px; font-weight: 500; line-height: 1.25; text-align: left; cursor: pointer; }
+  .pt-riga:active { background: var(--bg-card); }
+  .pt-riga > i { width: 40px; height: 40px; border-radius: 6px; background: var(--seg-fondo) center 25% / cover; }
+  .pt-lato { overflow-wrap: break-word; }
+  .pt-lato.vinto { color: var(--text); font-weight: 700; }
+  .pt-lato.dx { text-align: right; }
+  .pt-lato svg { width: 15px; height: 15px; margin: 0 4px; vertical-align: -2px; }
+  .pt-ris { text-align: center; color: var(--text); font-family: var(--font-t); font-size: 21px; font-weight: 800; font-stretch: 90%; line-height: 1.15; }
+  .pt-ris small { display: block; font-family: var(--font); font-size: 12.5px; font-weight: 500; color: var(--text-dim); }
+  .pt-nota { grid-column: 1 / -1; margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--riga); font-size: 14px; line-height: 1.35; }
+  @media (max-width: 350px) { nav button, nav.seg-ready > button, nav.seg-ready > button.active { flex-basis: 98px; font-size: 16px; gap: 6px; } .podio { gap: 7px; } .po { padding: 4px; } .po span + b + span { font-size: 12.5px; padding: 3px 1px; } .pt-riga { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .pt-riga > i { display: none; } }
 
   /* ── RICERCA DALLA HOME (barra vera + elenco a tendina) ── */
-  body.on-home .search-btn { display: none !important; }
-  .hc-barra { display: none; }
-  body.on-home .hc-barra {
-    display: flex; align-items: center; gap: 10px; position: fixed; z-index: 57; top: calc(env(safe-area-inset-top) + 21px);
-    left: var(--lato-sx); right: calc(var(--lato-dx) + 82px); transition: right 0.25s ease;
-  }
-  .hc-campo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; margin: 0; border-radius: 12px;
-    background: var(--tasto-tondo); box-shadow: 0 1px 3px rgba(0,0,0,0.1); color: var(--blue); cursor: text; text-transform: none; letter-spacing: 0; }
+  .hc-barra { display: flex; align-items: center; gap: 10px; position: absolute; z-index: 57; top: calc(env(safe-area-inset-top) + 10px); left: var(--lato-sx); right: calc(var(--lato-dx) + 92px); }
+  .hc-campo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 14px; margin: 0; border-radius: 12px;
+    background: var(--bg-card); color: var(--text-dim); cursor: text; }
+  .hc-campo input { color: var(--text) !important; }
+  body.on-home .theme-btn, body.on-home .gear-btn { position: absolute; top: calc(env(safe-area-inset-top) + 11px); width: 44px; height: 44px; background: none; box-shadow: none; color: var(--text); }
+  body.on-home .theme-btn { right: calc(var(--lato-dx) + 40px); }
+  body.on-home .gear-btn { right: calc(var(--lato-dx) - 6px); }
+  body.hc-aperta .hc-barra { position: fixed; }
+  body.hc-aperta { overflow: hidden; }
   .hc-campo svg { flex: none; }
   .hc-campo input { flex: 1; min-width: 0; width: 100%; height: 100%; border: none !important; background: none !important; padding: 0 !important; margin: 0;
-    font-family: inherit; font-size: 16px !important; color: var(--text); outline: none; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
-  .hc-campo input::placeholder { color: var(--text-dim); }
+    font-family: inherit; font-size: 16px !important; outline: none; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
+  .hc-campo input::placeholder { color: var(--text-dim); opacity: 1; }
   .hc-campo input::-webkit-search-cancel-button { -webkit-appearance: none; }
   .hc-annulla { display: none; border: none; background: none; margin: 0; padding: 0 2px; width: auto; color: var(--blue); font-family: inherit; font-size: 17px; cursor: pointer; box-shadow: none; }
   body.hc-aperta .hc-barra { right: var(--lato-dx); }
@@ -3935,58 +3853,36 @@
   .hc-t b { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .hc-t small { font-size: 13px; color: var(--text-dim); }
   .hc-pts { flex: none; min-width: 30px; padding: 3px 7px; border-radius: 8px; font-size: 13px; font-weight: 800; color: #fff; text-align: center; }
-  .hc-pts.high { background: var(--red); } .hc-pts.mid { background: var(--orange); } .hc-pts.low { background: var(--green-dark); }
+  .hc-pts.high { background: var(--rosso-pieno); } .hc-pts.mid { background: var(--arancio-pieno); } .hc-pts.low { background: var(--verde-pieno); }
 
-  /* ── HOME ── */
-  body.on-home { padding-bottom: 0 !important; overflow: hidden; }
-  body.on-home nav, body.on-home .duel-btn, body.on-home .m-topbar, body.on-home footer { display: none !important; }
-  /* barra di ricerca a tutta larghezza, tema e impostazioni alla sua destra */
-  body.on-home .search-btn { right: calc(var(--lato-dx) + 82px) !important; justify-content: flex-start; padding: 0 14px; height: 38px; top: calc(env(safe-area-inset-top) + 21px); font-size: 16px; font-weight: 500; color: var(--text-dim); }
-  body.on-home .search-btn svg { color: var(--blue); }
-  body.on-home .search-btn-txt::after { content: ' carte'; }
-  body.on-home .theme-btn { right: calc(var(--lato-dx) + 42px); top: calc(env(safe-area-inset-top) + 23px); }
-  body.on-home .gear-btn { top: calc(env(safe-area-inset-top) + 23px); }
-  /* tutto un po' piu' in basso: sotto la barra di stato l'iPhone sfuma i contenuti */
+  /* ── HOME: podio, ultima partita, registra e le quattro sezioni come carte in mano ── */
+  body.on-home { padding-bottom: 0 !important; overflow-x: clip; }
+  footer { margin-top: 8px; }
+  body.on-home footer { display: none; }
+  .home-blocchi { display: flex; flex-direction: column; gap: 14px; min-height: calc(100svh - env(safe-area-inset-top) - 72px); }
   body.on-home main { padding-top: calc(env(safe-area-inset-top) + 72px) !important; }
-  #home.active { display: block; }
-  .home-blocchi {
-    position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px;
-    height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 90px); min-height: 380px; padding-bottom: 4px;
-  }
-  @supports (height: 100dvh) { .home-blocchi { height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 90px); } }
-  .hb { position: relative; overflow: hidden; isolation: isolate; border: none; border-radius: 28px; padding: 18px; margin: 0; cursor: pointer; color: #fff; font-family: inherit;
-    display: flex; flex-direction: column; text-align: left; background: var(--c1); box-shadow: 0 8px 22px rgba(0,0,0,0.18); transition: transform 0.15s; }
-  .hb:active { transform: scale(0.97); }
-  .hb.giu { justify-content: flex-end; }
-  .hb.dx { align-items: flex-end; text-align: right; }
-  .hb-img { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center 22%; }
-  /* velo leggero e uniforme del colore del blocco, piu' scuro solo dietro alle scritte:
-     prima il colore pieno in cima copriva l'immagine e la parte alta sembrava sfocata */
-  .hb::before { content: ''; position: absolute; inset: 0; z-index: -1;
-    background: linear-gradient(180deg, var(--c1) 0%, var(--c1) 19%, rgba(var(--c1r), 0.6) 25%, rgba(var(--c1r), 0) 33%); }
-  .hb.giu::before { background: linear-gradient(0deg, var(--c1) 0%, var(--c1) 21%, rgba(var(--c1r), 0.6) 27%, rgba(var(--c1r), 0) 35%); }
-  /* l'immagine occupa solo la parte del blocco lontana dalle scritte: dove c'e' il colore pieno non c'e' immagine */
-  .hb.su .hb-img { top: 19%; }
-  .hb.giu .hb-img { bottom: 21%; }
-  .hb-testa { display: flex; flex-direction: column; gap: 4px; max-width: 100%; }
-  .hb.dx .hb-testa { align-items: flex-end; }
-  .hb-ico { display: flex; margin-bottom: 6px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.8)) drop-shadow(0 0 10px rgba(0,0,0,0.5)); }
-  .hb.giu .hb-ico { order: -1; }
-  .hb b { font-size: clamp(21px, 6.4vw, 30px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; text-shadow: 0 2px 4px rgba(0,0,0,0.85), 0 3px 14px rgba(0,0,0,0.75), 0 0 28px rgba(0,0,0,0.55); }
-  .hb small { font-size: 13.5px; font-weight: 600; opacity: 0.95; text-shadow: 0 1px 4px rgba(0,0,0,0.5); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-  /* colore pieno sotto le scritte che sfuma verso il centro; l'immagine del mazzo resta con i suoi colori */
-  .hb.arancio { --c1: #e8b100; --c1r: 232,177,0; } .hb.verde { --c1: #1f6fe0; --c1r: 31,111,224; }
-  .hb.rosso { --c1: #e5352b; --c1r: 229,53,43; } .hb.viola { --c1: #8a5a2b; --c1r: 138,90,43; }
-  .hb-piu { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; width: 100px; height: 100px; border-radius: 50%; border: none; margin: 0; padding: 0; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; background: var(--blue); color: #fff; font-family: inherit;
-    box-shadow: 0 0 0 8px var(--bg-gruppo), 0 10px 28px rgba(10,132,255,0.5); transition: transform 0.15s; }
-  .hb-piu:active { transform: translate(-50%, -50%) scale(0.93); }
-  .hb-piu span { font-size: 11px; font-weight: 800; margin-top: -2px; letter-spacing: 0.02em; }
+  .hm-reg { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 56px; margin: 0; border: none; border-radius: 12px; background: var(--blue); color: var(--su-blue); font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+  .hm-reg svg { width: 22px; height: 22px; }
+  .hm-vuota { margin: 0; padding: 14px; border: 2px solid var(--riga); border-radius: 12px; font-size: 15px; color: var(--text-dim); }
+  .mano { position: relative; flex: 1 1 auto; min-height: 172px; max-height: 330px; margin: auto -16px 0; overflow: hidden; }
+  .mano button { position: absolute; top: calc(22px + var(--y)); bottom: -60px; left: var(--x); width: 32.5%; margin: 0; padding: 5px; border: none; border-radius: 12px; background: #111a1d; color: #fff; font-family: inherit; text-align: left; cursor: pointer;
+    box-shadow: 0 0 0 1px #ffffff40, 0 8px 18px #0006; transform: rotate(var(--g)); transform-origin: 50% 100%; transition: transform 0.16s; }
+  .mano button:active { transform: rotate(var(--g)) translateY(-14px); }
+  .mano b { position: absolute; left: 9px; right: 4px; top: 11px; font-size: clamp(12px, 3.7vw, 17px); font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .mano i { position: absolute; inset: 43px 5px 5px; border-radius: 7px; background: #2b3a3f center 20% / cover; }
+  .mano em { position: absolute; left: 9px; top: 49px; padding: 3px 7px; border-radius: 6px; background: var(--oro); color: var(--su-oro); font-style: normal; font-size: 12.5px; font-weight: 700; }
+  .mano button:focus-visible { outline-color: var(--oro); outline-offset: -4px; }
+  /* le carte si pescano una alla volta solo all'apertura dell'app */
+  .mano.pesca button { animation: pesca 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both; animation-delay: var(--t); }
+  @keyframes pesca { from { transform: translateY(110%) rotate(0deg); } }
+  @media (prefers-reduced-motion: reduce) { .mano.pesca button { animation: none; } }
   @media (orientation: landscape) and (max-height: 520px) {
-    .home-blocchi { gap: 10px; min-height: 0; } .hb { padding: 12px 16px; border-radius: 22px; } .hb-ico svg { width: 28px; height: 28px; } .hb-ico { margin-bottom: 2px; }
-    .hb b { font-size: 22px; } .hb-piu { width: 84px; height: 84px; }
+    .home-blocchi { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 20px; gap: 10px 20px; min-height: calc(100svh - 66px); }
+    .home-blocchi > .podio { grid-row: 1 / 4; align-self: center; }
+    .po-foto { height: 92px; } .po.primo .po-foto { height: 138px; }
+    .mano { margin: 0; min-height: 120px; } .hm-reg { min-height: 48px; } .mano b { font-size: 14px; }
+    nav { padding-top: 6px; padding-bottom: calc(env(safe-area-inset-bottom) + 6px); } nav button, nav.seg-ready > button, nav.seg-ready > button.active { height: 44px; }
   }
-  .st-deck-tit { margin-top: 26px !important; }
 
   /* ── DUELLO A SPECCHIO ── */
   .dz { display: none; position: fixed; inset: 0; z-index: 500; background: #000; color: #fff; flex-direction: column;
@@ -4093,7 +3989,7 @@
   .cc-testa { display: flex; justify-content: flex-end; margin-bottom: 8px; }
   .cc-aggiungi {
     display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: none; border-radius: 50%;
-    background: var(--blue); color: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+    background: var(--blue); color: var(--su-blue); cursor: pointer; box-shadow: none;
   }
   .cc-aggiungi svg { width: 14px; height: 14px; }
   /* le carte scorrono libere (nessun aggancio): vanno veloci quanto il dito */
@@ -4129,8 +4025,6 @@
   .detail-modal.sm-modal { background: var(--bg-gruppo); max-width: 520px; max-height: 84vh; padding: 20px 16px 18px; }
   [data-theme="dark"] .detail-modal.sm-modal { box-shadow: 0 0 0 1px rgba(255,255,255,0.16); }
   .sm-scelta { margin: 0 46px 14px 0; }
-  .sm-modal .sm-scelta .ddm-tabs { height: 40px; }
-  .sm-modal .sm-scelta .ddm-tabs .inner-tab { height: 34px; font-size: 14px; }
   .sp-overlay { z-index: 390; }
   #config.active > h2 { margin-bottom: 26px; }
   .cfg-esci { display: block; width: 100%; margin: 22px 0 6px; padding: 14px; border: none; border-radius: 14px; background: var(--bg-card); color: var(--red); font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
@@ -4139,7 +4033,7 @@
     display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px); padding: 9px 10px 9px 16px; border-radius: 16px;
     background: #1c1c1e; color: #fff; font-size: 15px; box-shadow: 0 8px 28px rgba(0,0,0,0.4); animation: popIn 0.3s ease;
   }
-  .agg-banner button { border: none; border-radius: 10px; padding: 7px 14px; background: var(--blue); color: #fff; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .agg-banner button { border: none; border-radius: 10px; padding: 7px 14px; background: var(--blue); color: var(--su-blue); font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
   .agg-banner .agg-x { background: rgba(255,255,255,0.15); padding: 7px 10px; }
   /* ---- stile unico per tutte le grandi finestre: stessa animazione, stessi angoli, fascia col dorso della carta in alto ---- */
   @keyframes popIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: none; } }
@@ -4213,7 +4107,7 @@
   .ce-modo + .ce-modo { border-top: 0.5px solid var(--border); }
   .ce-modo small { color: var(--text-dim); font-size: 12px; }
   .ce-modo.attivo { color: var(--blue); font-weight: 600; }
-  .ce-elimina { background: var(--red) !important; box-shadow: 0 4px 14px rgba(255,59,48,0.35) !important; }
+  .ce-elimina { background: var(--rosso-pieno) !important; box-shadow: 0 4px 14px rgba(255,59,48,0.35) !important; }
   .cc-scorri .cc-carta img { border-radius: 8px; box-shadow: 0 10px 24px 2px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.4); }
   .cc-scorri .cc-pts { top: 5px; left: 5px; min-width: 24px; padding: 2px 6px; font-size: 13px; border-radius: 7px; }
   .cc-carta { position: relative; cursor: pointer; border-radius: 6px; }
@@ -4222,7 +4116,7 @@
     position: absolute; top: 3px; left: 3px; min-width: 20px; padding: 1px 5px; border-radius: 6px;
     font-size: 11px; font-weight: 800; color: #fff; text-align: center; background: #1d1d1f; box-shadow: 0 1px 3px rgba(0,0,0,0.4);
   }
-  .cc-pts.high { background: var(--red); } .cc-pts.mid { background: var(--orange); } .cc-pts.low { background: var(--green-dark); }
+  .cc-pts.high { background: var(--rosso-pieno); } .cc-pts.mid { background: var(--arancio-pieno); } .cc-pts.low { background: var(--verde-pieno); }
   /* risultato della ricerca gia' nel mazzo: spunta verde */
   .cc-carta.aggiunta::after {
     content: ''; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; pointer-events: none;
@@ -4255,12 +4149,12 @@
   .cc-foglio-testa { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 17px; font-weight: 700; }
   .cc-foglio-testa span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .cc-chiudi {
-    flex: none; width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer;
-    background: #ff3b30; color: #fff; font-size: 15px; font-weight: 700;
+    flex: none; width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+    background: #111a1d; color: #fff; font-size: 15px; font-weight: 700;
   }
   .cc-cerca { display: flex; flex-direction: row; gap: 8px; margin-bottom: 10px; }
   .cc-cerca input { flex: 1; min-width: 0; border: none; border-radius: 10px; padding: 11px 12px; font-size: 16px; background: var(--bg-card); color: var(--text); font-family: inherit; }
-  .cc-cerca button { border: none; border-radius: 10px; padding: 0 16px; background: var(--blue); color: #fff; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .cc-cerca button { border: none; border-radius: 10px; padding: 0 16px; background: var(--blue); color: var(--su-blue); font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .cc-risultati { flex: 1; min-height: 0; overflow-y: auto; }
   .cc-riga-ris { display: flex; align-items: center; gap: 14px; margin: 0 2px 8px; }
   .cc-riga-ris .cc-conta { flex: 1; margin: 0; }
@@ -4269,13 +4163,13 @@
   .cc-carta.sel img { outline: 3.5px solid var(--blue); outline-offset: -3.5px; }
   .cc-carta.sel::after {
     content: ''; position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%; pointer-events: none;
-    background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
+    background: #15151b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat;
     box-shadow: 0 1px 4px rgba(0,0,0,0.4);
   }
   .cc-griglia.selezione .cc-carta:not(.sel):not(.aggiunta) img { opacity: 0.8; }
   .cc-barra { display: none; padding-top: 10px; }
   .cc-barra.visibile { display: block; }
-  .cc-barra button { width: 100%; padding: 14px; border: none; border-radius: 14px; background: var(--blue); color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0,122,255,0.35); }
+  .cc-barra button { width: 100%; padding: 14px; border: none; border-radius: 14px; background: var(--blue); color: var(--su-blue); font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; box-shadow: none; }
   .cc-griglia { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding-bottom: 8px; }
   .ci-testa { width: var(--ci-l); min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .ci-punti {
@@ -4283,13 +4177,13 @@
     background: #48484a; color: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 3px 12px rgba(0,0,0,0.35);
   }
   .ci-punti b { font-size: 19px; font-weight: 800; line-height: 1; }
-  .ci-punti.high { background: var(--red); } .ci-punti.mid { background: var(--orange); } .ci-punti.low { background: var(--green-dark); }
-  .ci-chiudi { width: 36px; height: 36px; font-size: 16px; box-shadow: 0 4px 14px rgba(255, 59, 48, 0.45); }
+  .ci-punti.high { background: var(--rosso-pieno); } .ci-punti.mid { background: var(--arancio-pieno); } .ci-punti.low { background: var(--verde-pieno); }
+  .ci-chiudi { width: 44px; height: 44px; font-size: 16px; }
   .ci-destra { display: flex; align-items: center; gap: 10px; margin-left: auto; }
   .ci-aggiungi {
-    flex: none; width: 36px; height: 36px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; color: #fff;
-    background: var(--blue); box-shadow: 0 4px 14px rgba(0, 122, 255, 0.45); transition: background 0.2s, box-shadow 0.2s;
+    flex: none; width: 44px; height: 44px; border-radius: 50%; border: none; padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #15151b;
+    background: #fff; box-shadow: none; transition: background 0.2s, box-shadow 0.2s;
   }
   .ci-aggiungi svg { width: 18px; height: 18px; }
   .ci-aggiungi.fatto { background: #34c759; box-shadow: 0 4px 14px rgba(52, 199, 89, 0.45); }
@@ -4351,26 +4245,6 @@
 
 <div id="app-wrap" style="display:none">
 
-<header>
-  <h1>Yu-Gi-Oh! Genesys</h1>
-  <div class="subtitle">Il gioco che se vai primo vinci</div>
-  <div class="header-actions">
-    <button class="header-btn-primary" onclick="switchTab('nuova')">+ Registra Partita</button>
-    <!-- DECK EDITING sospeso: per riattivarlo togliere il commento (la pagina deck-builder.html e' ancora nel progetto)
-    <a class="header-btn-search" href="deck-builder.html" style="text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:7px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a1a1a6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Deck Editing</a>
-    -->
-  </div>
-</header>
-
-<!-- barra in alto su telefono: sfondo sfocato e titolo piccolo della sezione quando si scorre -->
-<div class="m-topbar" aria-hidden="true"><span class="m-topbar-title" id="m-topbar-title"></span></div>
-
-<!-- DECK EDITING sospeso: icona in alto su telefono, da riattivare insieme al link nell'intestazione
-<a class="deck-edit-btn" href="deck-builder.html" title="Deck Editing" aria-label="Deck Editing">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-</a>
--->
-
 <button class="gear-btn" onclick="apriImpostazioni()" title="Impostazioni" id="gear-btn">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -4378,15 +4252,10 @@
   </svg>
 </button>
 
-<button class="duel-btn" onclick="apriDuello()" title="Duello"><span class="ico-emoji">⚔️</span><svg class="ico-svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/></svg></button>
 
 <button class="theme-btn" onclick="toggleTema()" title="Modalità scura/chiara" id="theme-btn">
   <svg id="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
   <svg id="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-</button>
-
-<button class="search-btn" id="search-btn" onclick="apriRicerca()" title="Ricerca carte e lista Genesys">
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg><span class="search-btn-txt">Ricerca</span>
 </button>
 
 <!-- OVERLAY DUELLO (disegnato da renderDuello) -->
@@ -4401,20 +4270,16 @@
   </div>
 </div>
 
-<button class="home-back" onclick="homeVai('home')" aria-label="Torna alla Home"><svg width="12" height="20" viewBox="0 0 12 20" fill="none"><path d="M10 2L2 10l8 8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</button>
-<nav>
-  <button class="tab-btn" data-tab="home"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:4px"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>Home</button>
-  <button class="tab-btn" data-tab="giocatori"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:4px"><path d="M4 1.5h6v3a3 3 0 0 1-6 0v-3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M5.5 7.6v2.2M8.5 7.6v2.2M4.5 10.2h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 2.5H2v1a2 2 0 0 0 2 2M10 2.5h2v1a2 2 0 0 1-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Stagione</button>
-  <button class="tab-btn nav-add" data-tab="nuova" title="Registra partita" aria-label="Registra partita"><span class="nav-add-cerchio"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
-  <button class="tab-btn" data-tab="statistiche"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:4px"><polyline points="2,11 5,7 8,9 12,3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>Statistiche</button>
-  <button class="tab-btn" data-tab="stagioni" onclick="apriStagioni()"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:4px"><path d="M7 3.2C5.6 2.2 3.6 1.9 1.5 2.2v8.6c2.1-.3 4.1 0 5.5 1 1.4-1 3.4-1.3 5.5-1V2.2c-2.1-.3-4.1 0-5.5 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M7 3.2v8.6" stroke="currentColor" stroke-width="1.4"/><path d="M3.3 4.6c.9-.1 1.8 0 2.4.3M3.3 6.6c.9-.1 1.8 0 2.4.3M8.3 4.9c.6-.3 1.5-.4 2.4-.3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>Archivio</button>
+<nav aria-label="Navigazione">
+  <button class="tab-btn" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.500 7M5.500 9.500V20h13V9.500"/></svg>Home</button>
+  <button class="tab-btn nav-add" data-tab="nuova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registra partita</button>
 </nav>
 
 <main>
   <section id="home" class="active">
     <div class="hc-barra">
       <label class="hc-campo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></svg>
-        <input id="hc-input" type="search" placeholder="Ricerca carte" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" onfocus="hcApri()" oninput="hcDigita()" onkeydown="if(event.key==='Enter'){this.blur()}"></label>
+        <input id="hc-input" type="search" placeholder="Cerca una carta" aria-label="Cerca una carta" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" onfocus="hcApri()" oninput="hcDigita()" onkeydown="if(event.key==='Enter'){this.blur()}"></label>
       <button class="hc-annulla" type="button" onclick="hcChiudi()">Annulla</button>
     </div>
     <div class="hc-pannello">
@@ -4428,36 +4293,23 @@
   </section>
   <section id="giocatori">
     <h2 class="section-title-centered">Stagione</h2>
-    <div class="inner-tab-bar" style="max-width:640px;margin:0 auto 18px">
-      <button class="inner-tab active" id="ctab-cur" onclick="switchScopeClassifica('cur')">Stagione corrente</button>
-      <button class="inner-tab" id="ctab-all" onclick="switchScopeClassifica('all')">All-time</button>
+    <div class="inner-tab-bar">
+      <button class="inner-tab active" id="ctab-cur" onclick="switchScopeClassifica('cur')">In corso</button>
+      <button class="inner-tab" id="ctab-all" onclick="switchScopeClassifica('all')">Di sempre</button>
     </div>
-    <div class="classifica-top">
-      <div class="card card-box card-classifica"><table id="tabella-giocatori" class="tab-box"></table></div>
-    </div>
-    <h3 class="subsection-title st-deck-tit">Deck</h3>
-    <div class="desktop-split">
-      <div class="desktop-col-left">
-        <p class="section-note m-nascondi"><em>Ordinati per win rate. I mazzi con meno di 3 partite sono In prova.</em></p>
-        <div class="card card-box"><table id="tabella-mazzi"></table></div>
-      </div>
-      <div class="desktop-col-right">
-        <div id="mazzi-right-col"></div>
-        <div id="grid-matchup"></div>
-      </div>
-    </div>
-    <div class="classifica-top">
-      <h3 class="subsection-title m-nascondi">Storico Partite</h3>
-      <p class="section-note m-nascondi" id="storico-nota">Tocca ✏️ per modificare o 🗑 per eliminare.</p>
-      <button class="storico-dettagli-btn" id="storico-dettagli-btn" onclick="toggleDettagliStorico()">Mostra dettagli</button>
-      <div class="card" id="lista-partite"></div>
-    </div>
+    <div id="tabella-giocatori"></div>
+    <h3 class="sez">Mazzi</h3>
+    <p class="sez-nota">Per percentuale di vittorie. Sotto le 3 partite un mazzo è in prova.</p>
+    <div id="tabella-mazzi"></div>
+    <div id="mazzi-right-col" hidden></div><div id="grid-matchup" hidden></div>
+    <h3 class="sez">Partite</h3>
+    <div class="pt" id="lista-partite"></div>
   </section>
   <section id="statistiche">
     <h2 class="section-title-centered">Statistiche</h2>
-    <div class="inner-tab-bar" style="max-width:640px;margin:0 auto 18px">
-      <button class="inner-tab active" id="xtab-cur" onclick="switchScopeStat('cur')">Stagione corrente</button>
-      <button class="inner-tab" id="xtab-all" onclick="switchScopeStat('all')">All-time</button>
+    <div class="inner-tab-bar">
+      <button class="inner-tab active" id="xtab-cur" onclick="switchScopeStat('cur')">In corso</button>
+      <button class="inner-tab" id="xtab-all" onclick="switchScopeStat('all')">Di sempre</button>
     </div>
     <div class="desktop-split stat-top">
       <div class="desktop-col-left">
@@ -4483,16 +4335,17 @@
 
   <section id="mazzi">
     <h2 class="section-title-centered">Deck</h2>
-    <div class="inner-tab-bar" style="max-width:640px;margin:0 auto 18px">
-      <button class="inner-tab active" id="dtab-cur" onclick="switchScopeDeck('cur')">Stagione corrente</button>
-      <button class="inner-tab" id="dtab-all" onclick="switchScopeDeck('all')">All-time</button>
+    <div class="inner-tab-bar">
+      <button class="inner-tab active" id="dtab-cur" onclick="switchScopeDeck('cur')">In corso</button>
+      <button class="inner-tab" id="dtab-all" onclick="switchScopeDeck('all')">Di sempre</button>
     </div>
   </section>
 
   <section id="storico" style="display:none"></section>
 
   <section id="nuova">
-    <h2>Registra partita</h2>
+    <h2>Nuova partita</h2>
+    <button class="detail-close in-chiudi" onclick="chiudiNuova()" aria-label="Chiudi">✕</button>
     <div class="info m-nascondi">Compila e premi <strong>Registra</strong>. I dati verranno salvati in automatico nel Cloud.</div>
     <div class="card padded">
       <form id="form-partita">
@@ -4822,9 +4675,9 @@
 
   <section id="stagioni">
     <h2 class="section-title-centered">Archivio</h2>
-    <div class="inner-tab-bar" style="max-width:640px;margin:0 auto 18px">
+    <div class="inner-tab-bar">
       <button class="inner-tab active" id="stab-archivio" onclick="switchStagioniTab('archivio')"><span class="ico-emoji">📚 </span>Stagioni</button>
-      <button class="inner-tab" id="stab-alltime" onclick="switchStagioniTab('alltime')"><span class="ico-emoji">🏆 </span>All-time</button>
+      <button class="inner-tab" id="stab-alltime" onclick="switchStagioniTab('alltime')"><span class="ico-emoji">🏆 </span>Di sempre</button>
     </div>
 
     <div id="stagioni-archivio">
@@ -4897,7 +4750,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 160</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 161</div>
 </footer>
 
 </div>
@@ -5199,11 +5052,6 @@ function switchScopeClassifica(scope) {
   const pt = partiteScope(scope);
   renderGiocatori(pt);
   renderStorico(pt, scope === 'cur');
-  adattaNomiStorico();
-  const nota = document.getElementById('storico-nota');
-  if (nota) nota.textContent = scope === 'cur'
-    ? 'Tocca \u270F\uFE0F per modificare o \uD83D\uDDD1 per eliminare.'
-    : 'Comprende le partite delle stagioni archiviate, che non sono modificabili.';
 }
 window.switchScopeDeck = switchScopeDeck;
 window.switchScopeClassifica = switchScopeClassifica;
@@ -5265,55 +5113,63 @@ async function hcRender() {
 }
 Object.assign(window, { hcApri, hcChiudi, hcFonte, hcDigita });
 
-// ============ HOME ============
-// quattro blocchi a tutto schermo con un'immagine di sfondo velata dal loro colore e,
-// incastrato al centro, il + azzurro per registrare una partita. Lo sfondo di Stagione
-// e' il mazzo primo in classifica; gli altri sono scelti a caso a ogni apertura.
-let _homeImg = null;
-const _homeSvg = d => `<svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const HOME_ICO = {
-  stagione: _homeSvg('<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v3M8.5 20h7M10 16h4v4h-4z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3"/>'),
-  statistiche: _homeSvg('<path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-7"/>'),
-  duello: _homeSvg('<path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="m13 19 6-6"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="M14.5 6.5 18 3h3v3l-3.5 3.5"/><path d="m5 14 4 4"/><path d="m7 17-3 3"/><path d="m3 19 2 2"/>'),
-  archivio: _homeSvg('<path d="M12 6.5C10.2 5 7.2 4.6 4 5v13c3.2-.4 6.2 0 8 1.5 1.8-1.5 4.8-1.9 8-1.5V5c-3.2-.4-6.2 0-8 1.5z"/><path d="M12 6.5v13"/>'),
+// ============ COLORI DEI GIOCATORI ============
+// c: col tema chiaro (scritta bianca sopra), s: col tema scuro (scritta nera sopra)
+const COLORI_GIOC = {
+  Tia:   { c: '#a81f66', s: '#ff8cc0' },
+  Gio:   { c: '#a34f00', s: '#ff9f5a' },
+  Richi: { c: '#0a5a9c', s: '#7cc4ff' },
 };
+// per i giocatori aggiunti in seguito, in ordine
+const COLORI_LIBERI = [{ c: '#2c6b2f', s: '#83d987' }, { c: '#5b3fb0', s: '#b7a1ff' }, { c: '#7a4a21', s: '#d9ab80' }, { c: '#4d5a12', s: '#cbd86f' }];
+const COLORE_NEUTRO = { c: '#2f5661', s: '#a5c6ce' };
+function coloriGiocatore(nome) {
+  if (COLORI_GIOC[nome]) return COLORI_GIOC[nome];
+  const i = (dati.giocatori || []).filter(g => !COLORI_GIOC[g]).indexOf(nome);
+  return i < 0 ? COLORE_NEUTRO : COLORI_LIBERI[i % COLORI_LIBERI.length];
+}
+const stileGioc = nome => { const c = coloriGiocatore(nome); return `--gc:${c.c};--gs:${c.s}`; };
+const coloreSegno = nome => coloriGiocatore(nome)[document.documentElement.dataset.theme === 'dark' ? 's' : 'c'];
+const fotoGioc = nome => ((dati.profili || {})[nome] || {}).foto;
+const sfondoUrl = u => u ? `background-image:url('${escapeHtml(u)}')` : '';
+const winRate = s => s.partite ? Math.round(100 * s.v / s.partite) : null;
+
+// ============ HOME ============
+// il podio, l'ultima partita, il tasto per registrare e le quattro sezioni come carte in mano.
+// Sulla carta Stagione c'e' il mazzo primo in classifica; le altre immagini cambiano a ogni apertura.
+let _homeImg = null;
 function mazzoPrimoStagione() {
-  const stat = calcolaStatMazzi(dati.partite);
-  const arr = Object.entries(stat).filter(([, s]) => s.partite > 0).sort((a, b) => {
-    const ua = a[1].partite >= SOGLIA_MAZZO ? 1 : 0, ub = b[1].partite >= SOGLIA_MAZZO ? 1 : 0;
-    if (ua !== ub) return ub - ua;
-    if (b[1].wr !== a[1].wr) return b[1].wr - a[1].wr;
-    return (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite;
-  });
+  const arr = ordinaMazzi(calcolaStatMazzi(dati.partite)).filter(([, s]) => s.partite > 0);
   return arr.length ? arr[0][0] : null;
 }
 function renderHome() {
   const box = document.getElementById('home-blocchi'); if (!box || !dati) return;
-  const primo = mazzoPrimoStagione(), imgPrimo = primo && imgMazzo(primo);
+  const primo = mazzoPrimoStagione(), imgPrimo = primo && imgMazzo(primo), pesca = !_homeImg;
   if (!_homeImg) {
     const tutte = [...new Set(Object.values(MAZZI_IMG))].filter(u => u !== imgPrimo);
     for (let i = tutte.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [tutte[i], tutte[j]] = [tutte[j], tutte[i]]; }
-    _homeImg = { statistiche: tutte[0], duello: tutte[1], archivio: tutte[2] };
+    _homeImg = tutte;
   }
-  const ord = ordinaClassifica(statGiocatoriDa(dati.partite, dati.giocatori));
   const n = dati.partite.length;
   const dz = (() => { try { return JSON.parse(localStorage.getItem('genesys-duello')); } catch (e) { return null; } })();
-  const duelloAperto = dz && Array.isArray(dz.lp) && (dz.lp[0] !== 8000 || dz.lp[1] !== 8000);
-  const nSt = (_stagioniCache || []).length;
-  const blocco = (k, cls, titolo, sotto, img, az) => `<button class="hb ${cls}" onclick="${az}">
-      ${img ? `<span class="hb-img" style="background-image:url('${escapeHtml(img)}')"></span>` : ''}
-      <span class="hb-testa"><span class="hb-ico">${HOME_ICO[k]}</span><b>${titolo}</b></span></button>`;
+  const inDuello = dz && Array.isArray(dz.lp) && (dz.lp[0] !== 8000 || dz.lp[1] !== 8000);
+  _storicoArr.home = { partite: dati.partite, modificabile: true };
+  const carta = (nome, img, az, x, y, g, t, segno) => `<button onclick="${az}" style="--x:${x}%;--y:${y}px;--g:${g}deg;--t:${t}s"><b>${nome}</b><i style="${sfondoUrl(img)}"></i>${segno ? `<em>${segno}</em>` : ''}</button>`;
   box.innerHTML = `
-    ${blocco('stagione', 'arancio su sx', 'Stagione', n && ord.length ? 'In testa ' + escapeHtml(ord[0][0]) : 'Nessuna partita', imgPrimo || _homeImg.statistiche, "homeVai('giocatori')")}
-    ${blocco('statistiche', 'verde su dx', 'Statistiche', n + (n === 1 ? ' partita' : ' partite'), _homeImg.statistiche, "homeVai('statistiche')")}
-    ${blocco('duello', 'rosso giu sx', 'Duello', duelloAperto ? `In corso · ${dz.lp[0].toLocaleString('it-IT')} – ${dz.lp[1].toLocaleString('it-IT')}` : 'Punti vita', _homeImg.duello, 'apriDuello()')}
-    ${blocco('archivio', 'viola giu dx', 'Archivio', nSt ? nSt + (nSt === 1 ? ' stagione' : ' stagioni') : 'Stagioni passate', _homeImg.archivio, "homeVai('stagioni')")}
-    <button class="hb-piu" onclick="homeVai('nuova')" aria-label="Registra partita"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Registra</span></button>`;
+    ${htmlPodio(ordinaClassifica(statGiocatoriDa(dati.partite, dati.giocatori)))}
+    ${n ? htmlPartita(dati.partite[n - 1], 'home', n - 1, false) : '<p class="hm-vuota">Stagione nuova: ancora nessuna partita.</p>'}
+    <button class="hm-reg" onclick="homeVai('nuova')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registra partita</button>
+    <div class="mano${pesca ? ' pesca' : ''}">
+      ${carta('Stagione', imgPrimo || _homeImg[3], "homeVai('giocatori')", 5, 10, -3.5, 0)}
+      ${carta('Statistiche', _homeImg[0], "homeVai('statistiche')", 26, 2, -1, 0.06)}
+      ${carta('Duello', _homeImg[1], 'apriDuello()', 47.5, 2, 1.5, 0.12, inDuello ? 'In corso' : '')}
+      ${carta('Archivio', _homeImg[2], "homeVai('stagioni')", 67.5, 9, 4, 0.18)}
+    </div>`;
 }
 // dalla Home si entra nelle sezioni come dalla barra in basso, che li' ricompare
 function homeVai(t) {
-  const b = document.querySelector(`nav .tab-btn[data-tab="${t}"]`);
-  if (b) b.click(); else switchTab(t);
+  if (t === 'stagioni') apriStagioni();
+  switchTab(t);
 }
 window.homeVai = homeVai;
 function popolaTutto() {
@@ -5325,7 +5181,6 @@ function popolaTutto() {
   renderStatExtra(partiteScope(_scopeStat));
   renderMazzi(partiteScope(_scopeDeck));
   renderStorico(partiteScope(_scopeClassifica), _scopeClassifica === 'cur');
-  adattaNomiStorico();
   renderMatchup(partiteScope(_scopeDeck));
   popolaSelectGiocatori();
   aggiornaOpzioniRisultato();
@@ -5338,37 +5193,26 @@ function popolaTutto() {
   vsDisegna('');
 }
 
-const ICO_DADO_G2 = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.35" fill="currentColor" stroke="none"/></svg>';
+const ICO_DADO_G2 = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" role="img" aria-label="Ha vinto il dado"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><g fill="currentColor" stroke="none"><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="8.5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8.5" cy="15.5" r="1.5"/><circle cx="15.5" cy="15.5" r="1.5"/></g></svg>';
+// classifica dei giocatori, uguale in Home, Stagione e Archivio: podio con la carta d'oro al primo.
+// 'sotto' aggiunge una riga (dadi in Stagione, punti in Archivio)
+function htmlPodio(ord, sotto) {
+  const gioco = ord.some(([, s]) => s.v + s.p > 0);
+  const carta = ([nome, s], i) => {
+    const wr = winRate({ v: s.v, partite: s.partite != null ? s.partite : s.v + s.p });
+    return `<button class="po${i === 0 && gioco ? ' primo' : ''}" data-giocatore="${escapeHtml(nome)}" aria-label="${i + 1}° ${escapeHtml(nome)}">
+      <span class="po-foto" style="${sfondoUrl(fotoGioc(nome))}"></span><b>${escapeHtml(nome)}</b>
+      <span>${wr == null ? 'Nessuna partita' : `${s.v}-${s.p}, ${wr}%`}${sotto ? '<br>' + sotto(nome, s) : ''}</span></button>`;
+  };
+  const c = ord.map(carta), cima = c.length > 2 ? [c[1], c[0], c[2]] : c.length === 2 ? [c[1], c[0]] : c;
+  return `<div class="podio${c.length === 2 ? ' due' : c.length < 2 ? ' uno' : ''}">${cima.join('')}</div>`
+    + (c.length > 3 ? `<div class="podio">${c.slice(3).join('')}</div>` : '');
+}
 function renderGiocatori(partite = dati.partite) {
-  const stat = calcolaStatGiocatori(partite);
-  // niente punti né podio: si ordina per win rate, poi per partite giocate
-  const arr = Object.entries(stat).sort((a, b) => {
-    const wa = a[1].partite > 0 ? a[1].v / a[1].partite : -1;
-    const wb = b[1].partite > 0 ? b[1].v / b[1].partite : -1;
-    if (wb !== wa) return wb - wa;
-    // a pari win rate decide il saldo vittorie-sconfitte: chi ha perso di piu' scende
-    return (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite;
-  });
   const t = document.getElementById('tabella-giocatori');
-  if (arr.length === 0 || arr.every(([_, s]) => s.partite === 0)) {
-    t.innerHTML = '<tr><td class="empty">Ancora nessuna partita registrata.</td></tr>';
-    return;
-  }
-  // righe sottili: medaglia (o posizione), nome, dadi vinti, cerchio del win rate e V-P
-  const medaglie = ['🥇', '🥈', '🥉'];
+  if (!partite.length) { t.innerHTML = '<div class="empty">Ancora nessuna partita registrata.</div>'; return; }
   const dadi = {}; partite.forEach(p => { if (p.dado) dadi[p.dado] = (dadi[p.dado] || 0) + 1; });
-  let html = '';
-  arr.forEach(([nome, s], i) => {
-    const wr = s.partite ? Math.round(100 * s.v / s.partite) : null;
-    html += `<tr class="cl-riga riga-g2" data-giocatore="${escapeHtml(nome)}"><td><div class="g2">
-      <span class="g2-pos${i < 3 ? ' medaglia' : ''}">${i < 3 ? medaglie[i] : i + 1}</span>
-      <span class="g2-nome">${escapeHtml(nome)}</span>
-      <span class="g2-dado" title="Dadi vinti">${ICO_DADO_G2}<b>${dadi[nome] || 0}</b></span>
-      <span class="g2-wr" title="Win rate">${ringWR(wr)}</span>
-      <span class="vp-cell">${s.v}-${s.p}</span>
-    </div></td></tr>`;
-  });
-  t.innerHTML = html;
+  t.innerHTML = htmlPodio(ordinaClassifica(calcolaStatGiocatori(partite)), nome => { const d = dadi[nome] || 0; return d + (d === 1 ? ' dado' : ' dadi'); });
 }
 
 function renderProfiliSempreAperti() {
@@ -5612,7 +5456,7 @@ function avatarGiocatore(nome) {
 
 // ============ GRAFICO ANDAMENTO PUNTI ============
 let _chartInstance = null;
-const COLORS = ['#007aff', '#34c759', '#ff9500', '#ff3b30'];
+
 
 function renderGrafico(partite = dati.partite) {
   if (typeof Chart === 'undefined') return;
@@ -5655,7 +5499,7 @@ function renderGrafico(partite = dati.partite) {
   legendEl.innerHTML = giocatori.map((g, i) => {
     const serie = serieWr[g], n = Math.max(0, serie.length - 1);
     return `<div class="chart-legend-item">
-      <div class="chart-legend-dot" style="background:${COLORS[i % COLORS.length]}"></div>
+      <div class="chart-legend-dot" style="background:${coloreSegno(g)}"></div>
       <span class="chart-legend-nome">${g}</span>
       <span class="chart-legend-wr">${n ? serie[serie.length - 1] + '%' : '\u2014'}</span>
       <span class="chart-legend-n">${n}</span>
@@ -5680,22 +5524,12 @@ function renderGrafico(partite = dati.partite) {
       c.beginPath(); c.moveTo(a.left, yy); c.lineTo(a.right, yy); c.stroke(); c.restore();
     }
   };
-  // alone luminoso del colore di ogni linea
-  const alone = {
-    id: 'alone',
-    beforeDatasetDraw(chart, args) {
-      const c = chart.ctx; c.save();
-      c.shadowColor = (chart.data.datasets[args.index].borderColor || '#000') + '80';
-      c.shadowBlur = 10; c.shadowOffsetY = 3;
-    },
-    afterDatasetDraw(chart) { chart.ctx.restore(); }
-  };
   _chartInstance = new Chart(ctx, {
     type: 'line',
     data: {
       labels,
       datasets: giocatori.map((g, i) => {
-        const col = COLORS[i % COLORS.length];
+        const col = coloreSegno(g);
         const ultimo = serieWr[g].length - 1;
         return {
           label: g,
@@ -5716,7 +5550,7 @@ function renderGrafico(partite = dati.partite) {
         };
       })
     },
-    plugins: [linea50, alone],
+    plugins: [linea50],
     options: {
       responsive: true,
       maintainAspectRatio: false,
@@ -6664,83 +6498,34 @@ function renderMazzi(partite = dati.partite, contId = 'tabella-mazzi') {
     const giocati = new Set(); partite.forEach(p => { giocati.add(p.m1); giocati.add(p.m2); });
     Object.keys(dati.mazzi || {}).forEach(m => { if (!giocati.has(m)) maiGiocati.add(m); });
   }
-  const arr = Object.entries(stat).filter(([n, s]) => s.partite > 0 || maiGiocati.has(n)).sort((a, b) => {
-    const za = a[1].partite ? 0 : 1, zb = b[1].partite ? 0 : 1;
-    if (za !== zb) return za - zb;
-    const ua = a[1].partite >= SOGLIA_MAZZO ? 1 : 0;
-    const ub = b[1].partite >= SOGLIA_MAZZO ? 1 : 0;
-    if (ua !== ub) return ub - ua;
-    if (b[1].wr !== a[1].wr) return b[1].wr - a[1].wr;
-    // a pari win rate decide il saldo vittorie-sconfitte: chi ha perso di piu' scende
-    return (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite;
-  });
+  const arr = ordinaMazzi(stat).filter(([n, s]) => s.partite > 0 || maiGiocati.has(n));
   const t = document.getElementById(contId);
   if (!t) return;
-  t.classList.add('tab-box');
-  if (arr.length === 0) {
-    t.innerHTML = '<tr><td class="empty">Ancora nessun mazzo registrato.</td></tr>';
-    return;
-  }
-  const medals = ['🥇', '🥈', '🥉'];
-  const metalli = ['oro', 'argento', 'bronzo'];
-  const ufficiali = arr.filter(([_, s]) => s.partite >= SOGLIA_MAZZO).length;
-  // nella sezione Deck la riga apre il dettaglio del mazzo (negli archivi no:
-  // il dettaglio usa le statistiche della sezione Deck)
-
-  let html = '<tr class="tab-intestazione"><th>#</th><th>Mazzo</th><th></th><th>V</th><th>P</th><th>V-P</th></tr>';
-  arr.forEach(([nome, s], i) => {
-    const provv = s.partite < SOGLIA_MAZZO;
-    const hasMedal = i < 3 && !provv && i < ufficiali;
-    const rankCell = hasMedal
-      ? `<td class="rank m-col-no"><span class="medal">${medals[i]}</span></td>`
-      : `<td class="rank m-col-no">${i + 1}</td>`;
-    const imgUrl = imgMazzo(nome);
-    const stripCell = imgUrl
-      ? `<td class="deck-strip-cell m-col-no"><div class="deck-strip" style="background-image:url('${imgUrl}')"></div></td>`
-      : `<td class="m-col-no"></td>`;
-    const prop = (dati.mazzi || {})[nome];
-    const miniatura = `<span class="cl-avatar mazzo">${escapeHtml(nome.charAt(0).toUpperCase())}${imgUrl ? `<img src="${imgUrl}" alt="" onerror="this.remove()">` : ''}</span>`;
-    const classi = ['cl-riga', 'riga-mazzo', hasMedal ? metalli[i] : '', i === 0 && !provv ? 'top-1' : ''].filter(Boolean).join(' ');
-    const click = ` data-mazzo="${escapeHtml(nome)}"`;
-    html += `<tr class="${classi}"${click}>
-      ${rankCell}
-      <td><div class="cl-chi">${miniatura}<div class="cl-testo">${nome}${provv ? '<span class="pill">In prova</span>' : ''}</div></div></td>
-      ${stripCell}
-      <td class="num m-col-no">${s.v}</td><td class="num m-col-no">${s.p}</td>
-      <td class="vp-td"><span class="vp-cell">${s.v}-${s.p}</span></td>
-    </tr>`;
-  });
-  t.innerHTML = html;
+  if (!arr.length) { t.innerHTML = '<div class="empty">Ancora nessun mazzo registrato.</div>'; return; }
+  // all'inizio solo le prime tre file: il resto si apre con il tasto
+  const quanti = window.innerWidth >= 700 ? 12 : window.innerWidth <= 350 ? 8 : 9, tutti = arr.length <= quanti + 1 || _mazziAperti.has(contId);
+  t.innerHTML = `<div class="mz">${(tutti ? arr : arr.slice(0, quanti)).map(([nome, s], i) => htmlCartaMazzo(nome, s, i)).join('')}</div>
+    ${tutti ? '' : `<button class="mostra-tutti">Mostra tutti i ${arr.length} mazzi</button>`}`;
+  const b = t.querySelector('.mostra-tutti');
+  if (b) b.onclick = () => { _mazziAperti.add(contId); renderMazzi(partite, contId); };
+}
+const _mazziAperti = new Set();
+// prima chi ha abbastanza partite, poi win rate, saldo vittorie-sconfitte e partite; mai giocati in fondo
+function ordinaMazzi(stat) {
+  const fascia = s => s.partite >= SOGLIA_MAZZO ? 0 : s.partite ? 1 : 2;
+  return Object.entries(stat).sort(([, a], [, b]) => fascia(a) - fascia(b) || b.wr - a.wr || (b.v - b.p) - (a.v - a.p) || b.partite - a.partite);
+}
+function htmlCartaMazzo(nome, s, i) {
+  const prova = s.partite < SOGLIA_MAZZO, img = imgMazzo(nome);
+  return `<button class="mz-c${i === 0 && !prova ? ' primo' : ''}" data-mazzo="${escapeHtml(nome)}">
+    <span class="mz-img" style="${sfondoUrl(img)}">${img ? '' : escapeHtml(nome.charAt(0).toUpperCase())}</span>
+    <span class="mz-nome">${escapeHtml(nome)}</span>
+    <span class="mz-dati"><b>${s.v}-${s.p}</b>${prova ? 'in prova' : Math.round(100 * s.wr) + '%'}</span></button>`;
 }
 
 // icone a linea per modifica ed eliminazione (su PC restano le emoji)
 const SVG_MATITA = '<svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const SVG_CESTINO = '<svg class="ico-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
-
-// su telefono lo storico mostra solo i mazzi: giocatori, data e note compaiono a richiesta
-// un nome lungo di una sola parola (es. Adamancipator) non va a capo: si riduce
-// il carattere finche' il nome, con l'eventuale dado, entra nella sua colonna
-function adattaNomiStorico() {
-  const lista = document.getElementById('lista-partite');
-  if (!lista || !lista.clientWidth) return;
-  lista.querySelectorAll('.deck').forEach(el => {
-    el.style.fontSize = ''; el.style.overflowWrap = ''; el.style.hyphens = '';
-    if (!el.clientWidth) return;
-    let px = parseFloat(getComputedStyle(el).fontSize);
-    while (el.scrollWidth > el.clientWidth + 1 && px > 11.5) { px -= 0.5; el.style.fontSize = px + 'px'; }
-    // sotto gli 11,5px si leggerebbe male: meglio andare a capo dentro la parola
-    if (el.scrollWidth > el.clientWidth + 1) { el.style.overflowWrap = 'anywhere'; el.style.hyphens = 'auto'; }
-  });
-}
-if (window.ResizeObserver) new ResizeObserver(() => adattaNomiStorico()).observe(document.getElementById('lista-partite'));
-
-function toggleDettagliStorico() {
-  const lista = document.getElementById('lista-partite');
-  const aperti = lista.classList.toggle('dettagli');
-  document.getElementById('storico-dettagli-btn').textContent = aperti ? 'Nascondi dettagli' : 'Mostra dettagli';
-  adattaNomiStorico();
-}
-window.toggleDettagliStorico = toggleDettagliStorico;
 
 const _storicoArr = {};
 function renderStorico(partite = dati.partite, modificabile = true, contId = 'lista-partite') {
@@ -6752,39 +6537,22 @@ function renderStorico(partite = dati.partite, modificabile = true, contId = 'li
     return;
   }
   const arr = partite.map((p, idx) => ({ p, idx })).reverse();
-  // su telefono: immagine del mazzo sfumata dietro ogni giocatore e 🎲 accanto a chi ha vinto il dado
-  const sfondo = (m, lato) => { const u = imgMazzo(m); return u ? `<span class="mc-bg ${lato}" style="background-image:url('${u}')"></span>` : ''; };
-  // \u2060 (word joiner) tiene l'icona attaccata al nome: non va a capo da sola
-  const dado = `<span class="mc-dado" title="Ha vinto il dado">\u2060\uD83C\uDFB2\u2060</span>`;
-  c.innerHTML = arr.map(({p, idx}) => {
-    const [p1, p2] = PUNTI[p.risultato];
-    const g1win = p1 > p2;
-    const extraBadges = [];
-    if (p.dado) extraBadges.push(`<span class="match-badge">🎲 Dado: ${p.dado}</span>`);
-    const noteHtml = p.note ? `<div class="match-note">${escapeHtml(p.note)}</div>` : '';
-    return `<div class="match-card" onclick="apriPartita('${contId}', ${idx})">
-      ${sfondo(p.m1, 'sx')}${sfondo(p.m2, 'dx')}
-      <div class="mc-main">
-        <div class="date">${formatData(p.data)}${p._stagione ? ` · <span class="mc-stagione">${escapeHtml(p._stagione)}</span>` : ''}</div>
-        <div class="mc-versus">
-          <div class="side-left">
-            <span class="player ${g1win ? 'win' : ''}">${p.dado === p.g1 ? dado : ''}${p.g1}</span>
-            <span class="deck${g1win ? ' win' : ''}" data-mazzo="${escapeHtml(p.m1)}">${p.dado === p.g1 ? dado : ''}${p.m1}</span>
-          </div>
-          <div class="score">${p.risultato}</div>
-          <div class="side-right">
-            <span class="player ${!g1win ? 'win' : ''}">${p.g2}${p.dado === p.g2 ? dado : ''}</span>
-            <span class="deck${!g1win ? ' win' : ''}" data-mazzo="${escapeHtml(p.m2)}">${p.m2}${p.dado === p.g2 ? dado : ''}</span>
-          </div>
-        </div>
-      </div>
-      <div class="mc-side">
-        ${extraBadges.length ? `<div class="match-extra">${extraBadges.join('')}</div>` : ''}
-        ${noteHtml}
-      </div>
-      <span class="mc-apri">\u203A</span>
-    </div>`;
-  }).join('');
+  const tutte = arr.length <= 15 || _storicoAperto.has(contId);
+  c.innerHTML = (tutte ? arr : arr.slice(0, 12)).map(({ p, idx }) => htmlPartita(p, contId, idx, true)).join('')
+    + (tutte ? '' : `<button class="mostra-tutti">Mostra tutte le ${arr.length} partite</button>`);
+  const b = c.querySelector('.mostra-tutti');
+  if (b) b.onclick = () => { _storicoAperto.add(contId); renderStorico(partite, modificabile, contId); };
+}
+const _storicoAperto = new Set();
+// una partita: il vincitore e' in evidenza, il dado sta accanto a chi l'ha vinto
+function htmlPartita(p, contId, idx, conNota) {
+  const [p1, p2] = PUNTI[p.risultato] || [0, 0];
+  const lato = (g, m, vinto, cls) => { const d = p.dado === g ? ICO_DADO_G2 : ''; return `<span class="pt-lato ${cls}${vinto ? ' vinto' : ''}">${cls === 'dx' ? d : ''}${escapeHtml(g)}${cls === 'sx' ? d : ''}<br>${escapeHtml(m)}</span>`; };
+  return `<button class="pt-riga" onclick="apriPartita('${contId}', ${idx})">
+    <i style="${sfondoUrl(imgMazzo(p.m1))}"></i>${lato(p.g1, p.m1, p1 > p2, 'sx')}
+    <span class="pt-ris">${p.risultato}<small>${formatData(p.data).replace(/\/20(\d\d)$/, '/$1')}</small>${p._stagione ? `<small>${escapeHtml(p._stagione)}</small>` : ''}</span>
+    ${lato(p.g2, p.m2, p2 > p1, 'dx')}<i style="${sfondoUrl(imgMazzo(p.m2))}"></i>
+    ${conNota && p.note ? `<span class="pt-nota">${escapeHtml(p.note)}</span>` : ''}</button>`;
 }
 
 // finestra di una partita: scheda VS, dettagli e (nella stagione in corso) Modifica / Elimina
@@ -7139,7 +6907,7 @@ function ringWR(p) {
   const col = p == null ? 'transparent' : 'var(--blue)';   // sempre blu, qualunque sia la percentuale
   return `<svg class="db-ring" viewBox="0 0 36 36" width="92" height="92"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--traccia)" stroke-width="3.6"/>${p == null ? '' :
     `<circle cx="18" cy="18" r="15" fill="none" stroke="${col}" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="${(p * 0.9425).toFixed(1)} 100" transform="rotate(-90 18 18)"/>`}
-    <text x="18" y="20.6" text-anchor="middle" font-size="${p == null ? 8 : 8.4}" font-weight="800" fill="currentColor" font-family="Inter, system-ui, sans-serif">${p == null ? '\u2014' : p + '%'}</text></svg>`;
+    <text x="18" y="20.6" text-anchor="middle" font-size="${p == null ? 8 : 8.4}" font-weight="800" fill="currentColor" font-family="inherit">${p == null ? '\u2014' : p + '%'}</text></svg>`;
 }
 function htmlStatB(st) {
   const wr = st.partite ? Math.round(100 * st.v / st.partite) : null;
@@ -7154,8 +6922,8 @@ function renderPannello() {
   const tab = (k, t) => `<button type="button" data-k="${k}" class="${_ddTab === k ? 'on' : ''}" onclick="ddTab('${k}')">${t}</button>`;
   box.innerHTML = `<div class="dd-pannello">
     ${P.fisso ? `<div class="dd-fisso">${escapeHtml(P.fisso)}</div>` : `<div class="inner-tab-bar ddm-tabs dd-scope">
-      <button class="inner-tab${P.scope === 'cur' ? ' active' : ''}" onclick="ddScope('cur')">Stagione corrente</button>
-      <button class="inner-tab${P.scope === 'all' ? ' active' : ''}" onclick="ddScope('all')">All-time</button></div>`}
+      <button class="inner-tab${P.scope === 'cur' ? ' active' : ''}" onclick="ddScope('cur')">In corso</button>
+      <button class="inner-tab${P.scope === 'all' ? ' active' : ''}" onclick="ddScope('all')">Di sempre</button></div>`}
     <div class="dd-tabs">${tab('statistiche', 'Statistiche')}${tab('matchup', 'Match-up')}${tab('storico', 'Storico')}</div>
     <div class="dd-corpo" id="dd-corpo"></div>
     <div class="dd-graf"><div class="dd-tit">Andamento</div><div class="ddm-grafico-wrap"><canvas id="ddm-chart"></canvas></div></div>
@@ -7193,8 +6961,8 @@ function apriSottoMazzo(k) {
   ov.innerHTML = `<div class="detail-modal sm-modal">
     <button class="detail-close" onclick="chiudiSottoMazzo()" title="Chiudi" aria-label="Chiudi">✕</button>
     ${_ddmCtx.fisso ? '' : `<div class="sm-scelta"><div class="inner-tab-bar ddm-tabs">
-      <button class="inner-tab${_ddmCtx.scope === 'cur' ? ' active' : ''}" onclick="scopeSottoMazzo('cur', '${k}')">Stagione corrente</button>
-      <button class="inner-tab${_ddmCtx.scope === 'all' ? ' active' : ''}" onclick="scopeSottoMazzo('all', '${k}')">All-time</button>
+      <button class="inner-tab${_ddmCtx.scope === 'cur' ? ' active' : ''}" onclick="scopeSottoMazzo('cur', '${k}')">In corso</button>
+      <button class="inner-tab${_ddmCtx.scope === 'all' ? ' active' : ''}" onclick="scopeSottoMazzo('all', '${k}')">Di sempre</button>
     </div></div>`}
     <div class="sm-testa"><b>${pz.titolo}</b><span>${escapeHtml(_ddmCtx.mazzo)}${_ddmCtx.fisso ? ' \u00B7 ' + escapeHtml(_ddmCtx.fisso) : ''}</span></div>
     ${pz.html}</div>`;
@@ -7863,9 +7631,18 @@ function chiudiRicerca() {
 }
 window.apriRicerca = apriRicerca; window.chiudiRicerca = chiudiRicerca;
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !e._gestito && document.body.classList.contains('ricerca-aperta') && !document.getElementById('ci-overlay')?.classList.contains('open')) chiudiRicerca(); });
+let _primaDiNuova = 'home';
+function chiudiNuova() { switchTab(_primaDiNuova === 'nuova' ? 'home' : _primaDiNuova); }
+window.chiudiNuova = chiudiNuova;
 function switchTab(id) {
+  // Registra ricorda da dove si e' partiti, per tornarci con la X
+  const attuale = (document.querySelector('main > section.active') || {}).id;
+  if (id === 'nuova' && attuale !== 'nuova') _primaDiNuova = attuale || 'home';
   document.body.classList.toggle('ricerca-aperta', id === 'carte' || id === 'config');
-  if (id !== 'carte' && id !== 'config') document.body.classList.toggle('on-home', id === 'home');
+  if (id !== 'carte' && id !== 'config') {
+    document.body.classList.toggle('on-home', id === 'home');
+    document.body.classList.toggle('in-nuova', id === 'nuova');
+  }
   if (id !== 'home' && document.body.classList.contains('hc-aperta')) hcChiudi();
   if (id === 'home') renderHome();
   document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
@@ -7874,19 +7651,12 @@ function switchTab(id) {
   if (btn) btn.classList.add('active');
   const sec = document.getElementById(id);
   if (sec) sec.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 document.querySelectorAll('.tab-btn').forEach(b => {
   b.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
-    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
-    b.classList.add('active');
-    document.getElementById(b.dataset.tab).classList.add('active');
-    document.body.classList.remove('ricerca-aperta');
-    document.body.classList.toggle('on-home', b.dataset.tab === 'home');
-    if (b.dataset.tab === 'home') renderHome();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    switchTab(b.dataset.tab);
   });
 });
 
@@ -9278,8 +9048,23 @@ function statMazziDa(partite) {
   return stat;
 }
 
+// REGOLA UNICA di chi e' in testa (Home, Stagione, Archivio e campione alla chiusura):
+// win rate, poi saldo vittorie-sconfitte, poi partite giocate. Chi non ha giocato va in fondo.
 function ordinaClassifica(stat) {
+  const wr = s => s.partite ? s.v / s.partite : -1;
+  return Object.entries(stat).sort((a, b) => wr(b[1]) - wr(a[1]) || (b[1].v - b[1].p) - (a[1].v - a[1].p) || b[1].partite - a[1].partite);
+}
+// le stagioni chiuse prima della versione 161 erano ordinate per punti: il loro campione non cambia
+function ordinaPerPunti(stat) {
   return Object.entries(stat).sort((a, b) => b[1].punti - a[1].punti || b[1].v - a[1].v);
+}
+// una stagione archiviata si riordina con la regola con cui era stata chiusa
+function ordinaComeArchivio(st, stat) {
+  const c = st.classifica || [];
+  if (!c.length) return ordinaPerPunti(stat);
+  const nomi = o => o.map(([g]) => g).join('|');
+  const salvata = Object.fromEntries(c.map(x => [x.giocatore, x]));
+  return nomi(ordinaPerPunti(salvata)) === c.map(x => x.giocatore).join('|') ? ordinaPerPunti(stat) : ordinaClassifica(stat);
 }
 
 async function caricaStagioni(forza = false) {
@@ -9333,23 +9118,7 @@ function renderStagioneCorrente() {
 }
 
 function tabellaClassifica(ord) {
-  const metalli = ['oro', 'argento', 'bronzo'];
-  let html = '<table class="tab-box"><tr class="tab-intestazione"><th>#</th><th>Giocatore</th><th>Punti</th><th>PG</th><th>V</th><th>P</th><th>V-P</th></tr>';
-  ord.forEach(([nome, s], i) => {
-    const pg = s.partite != null ? s.partite : (s.v + s.p);
-    const foto = ((dati.profili || {})[nome] || {}).foto;
-    const avatar = `<span class="cl-avatar mazzo">${escapeHtml(nome.charAt(0).toUpperCase())}${foto ? `<img src="${escapeHtml(foto)}" alt="" onerror="this.remove()">` : ''}</span>`;
-    const classi = ['cl-riga', 'riga-mazzo', 'riga-gioc', i < 3 ? metalli[i] : '', i === 0 ? 'top-1' : ''].filter(Boolean).join(' ');
-    html += `<tr class="${classi}" data-giocatore="${escapeHtml(nome)}">
-      <td class="rank m-col-no">${i + 1}</td>
-      <td><div class="cl-chi">${avatar}<div class="cl-testo">${escapeHtml(nome)}</div></div></td>
-      <td class="pts m-col-no">${s.punti}</td>
-      <td class="num m-col-no">${pg}</td>
-      <td class="num m-col-no">${s.v}</td><td class="num m-col-no">${s.p}</td>
-      <td class="vp-td"><span class="vp-cell">${s.v}-${s.p}</span></td>
-    </tr>`;
-  });
-  return html + '</table>';
+  return htmlPodio(ord, (_, s) => s.punti + (s.punti === 1 ? ' punto' : ' punti'));
 }
 
 const SVG_TROFEO = '<svg class="ico-svg ico-trofeo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>';
@@ -9374,7 +9143,7 @@ function renderListaStagioni() {
         <div class="st-sec-title">Classifica</div>
         ${tabellaClassifica(ordCorr)}
         <div class="st-sec-title">Classifica mazzi</div>
-        <table id="st-mazzi-corrente"></table>
+        <div id="st-mazzi-corrente"></div>
         <button class="danger chiudi-stagione-btn" style="width:100%;margin-top:14px" onclick="chiudiStagione()"><span class="ico-emoji">\uD83D\uDD12 </span>Chiudi stagione e archivia</button>
         <p class="section-note m-nascondi" style="margin:10px 0 0;text-align:left">
           Archivia tutte le partite giocate finora in una nuova stagione e azzera la classifica.
@@ -9387,7 +9156,7 @@ function renderListaStagioni() {
     // la classifica salvata alla chiusura \u00E8 la storia ufficiale della stagione
     const ord = (st.classifica && st.classifica.length)
       ? st.classifica.map(r => [r.giocatore, r])
-      : ordinaClassifica(statGiocatoriDa(st.partite, st.giocatori));
+      : ordinaPerPunti(statGiocatoriDa(st.partite, st.giocatori));
     const data = st.chiusaIl
       ? new Date(st.chiusaIl).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' })
       : '\u2014';
@@ -9404,13 +9173,13 @@ function renderListaStagioni() {
         <div class="st-sec-title">Classifica</div>
         ${tabellaClassifica(ord)}
         <div class="st-sec-title">Classifica mazzi</div>
-        <table id="st-mazzi-${k}"></table>
+        <div id="st-mazzi-${k}"></div>
         <div class="st-sec-title">Statistiche</div>
         <div class="st-box"><div class="card padded" id="st-h2hcard-${k}"><div id="st-h2h-${k}"></div></div></div>
         <div class="st-box" id="st-dado-${k}"></div>
         <div class="st-sec-title">Storico stagione ${st.numero || ''}</div>
         <div class="st-filtri" id="st-filtri-${k}"></div>
-        <div class="st-box"><div class="card" id="st-storico-${k}"></div></div>
+        <div class="pt" id="st-storico-${k}"></div>
         ${iSt === 0 && nPartite > 1 ? `<button class="riporta-partita-btn" onclick="riportaUltimaPartita('${k}')">Riporta l'ultima partita nella stagione in corso</button>
         <p class="section-note" style="margin:8px 0 0;text-align:left">Se alla chiusura è finita qui per sbaglio una partita della stagione nuova.</p>` : ''}
       </div>
@@ -9481,7 +9250,7 @@ async function riportaUltimaPartita(id) {
   const p = st.partite[st.partite.length - 1];
   if (!confirm(`Spostare questa partita da ${st.nome || 'Stagione ' + st.numero} alla stagione in corso?\n\n${formatData(p.data)} · ${p.g1} (${p.m1}) ${p.risultato} ${p.g2} (${p.m2})\n\nLa classifica della stagione archiviata viene ricalcolata senza questa partita.`)) return;
   const resto = st.partite.slice(0, -1).map(x => { const { _stagione, ...y } = x; return y; });
-  const classifica = ordinaClassifica(statGiocatoriDa(resto, st.giocatori || dati.giocatori)).map(([g, s], i) => ({
+  const classifica = ordinaComeArchivio(st, statGiocatoriDa(resto, st.giocatori || dati.giocatori)).map(([g, s], i) => ({
     pos: i + 1, giocatore: g, punti: s.punti, v: s.v, p: s.p, partite: s.partite }));
   const { _stagione, ...partita } = p;
   try {
@@ -9522,7 +9291,7 @@ function renderAllTime() {
   archiviate.forEach(st => {
     const o = (st.classifica && st.classifica.length)
       ? st.classifica.map(r => [r.giocatore, r])
-      : ordinaClassifica(statGiocatoriDa(st.partite, st.giocatori));
+      : ordinaPerPunti(statGiocatoriDa(st.partite, st.giocatori));
     if (o.length) titoli[o[0][0]] = (titoli[o[0][0]] || 0) + 1;
   });
   const albo = Object.entries(titoli).sort((a, b) => b[1] - a[1]);
@@ -9530,7 +9299,7 @@ function renderAllTime() {
   const vincitori = [...archiviate].sort((a, b) => (b.numero || 0) - (a.numero || 0)).map(st => {
     const o = (st.classifica && st.classifica.length)
       ? st.classifica.map(r => [r.giocatore, r])
-      : ordinaClassifica(statGiocatoriDa(st.partite, st.giocatori));
+      : ordinaPerPunti(statGiocatoriDa(st.partite, st.giocatori));
     return { nome: st.nome || ('Stagione ' + st.numero), g: o.length ? o[0][0] : null, n: (st.partite || []).length };
   });
 
@@ -9545,7 +9314,7 @@ function renderAllTime() {
     </div>
 
     <h3 class="subsection-title at-titolo">Classifica di sempre</h3>
-    <div class="card card-box" style="overflow:hidden;margin-bottom:16px">${tabellaClassifica(ord)}</div>
+    ${tabellaClassifica(ord)}
 
     ${vincitori.length ? `<h3 class="subsection-title at-titolo">Albo d'oro</h3>
     <div class="card padded albo" style="margin-bottom:16px">
@@ -9558,23 +9327,8 @@ function renderAllTime() {
     <div class="card padded" style="margin-bottom:16px">${htmlRecord(tutte)}</div>
 
     <h3 class="subsection-title at-titolo">Migliori mazzi di sempre</h3>
-    <div class="card card-box" style="overflow:hidden">
-      ${mazziOrd.length === 0
-        ? `<div class="empty">Nessun mazzo ha ancora raggiunto ${SOGLIA_MAZZO} partite.</div>`
-        : `<table class="tab-box"><tr class="tab-intestazione"><th>#</th><th>Mazzo</th><th>V</th><th>P</th><th>V-P</th></tr>
-          ${mazziOrd.map(([nome, s], i) => {
-            const img = imgMazzo(nome);
-            const prop = (dati.mazzi || {})[nome];
-            const miniatura = `<span class="cl-avatar mazzo">${escapeHtml(nome.charAt(0).toUpperCase())}${img ? `<img src="${img}" alt="" onerror="this.remove()">` : ''}</span>`;
-            const classi = ['cl-riga', 'riga-mazzo', ['oro', 'argento', 'bronzo'][i] || '', i === 0 ? 'top-1' : ''].filter(Boolean).join(' ');
-            return `<tr class="${classi}" data-mazzo="${escapeHtml(nome)}">
-              <td class="rank m-col-no">${i + 1}</td>
-              <td><div class="cl-chi">${miniatura}<div class="cl-testo">${escapeHtml(nome)}</div></div></td>
-              <td class="num m-col-no">${s.v}</td><td class="num m-col-no">${s.p}</td>
-              <td class="vp-td"><span class="vp-cell">${s.v}-${s.p}</span></td>
-            </tr>`;
-          }).join('')}</table>`}
-    </div>`;
+    ${mazziOrd.length === 0 ? `<div class="empty">Nessun mazzo ha ancora raggiunto ${SOGLIA_MAZZO} partite.</div>`
+      : `<div class="mz">${mazziOrd.map(([nome, s], i) => htmlCartaMazzo(nome, s, i)).join('')}</div>`}`;
 }
 
 // Archivia la stagione in corso e riparte da zero.
@@ -9889,7 +9643,7 @@ function applicaTema(tema) {
   const barra = document.getElementById('meta-status-bar');
   if (barra) barra.setAttribute('content', tema === 'dark' ? 'black-translucent' : 'default');
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', tema === 'dark' ? '#000000' : '#f2f2f7');
+  if (meta) meta.setAttribute('content', tema === 'dark' ? '#0d2b35' : '#bfe0e4');
 }
 function toggleTema() {
   const attuale = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -10298,34 +10052,6 @@ new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.nodeType 
   .observe(document.body, { childList: true, subtree: true });
 // i font web cambiano la larghezza dei tasti: a caricamento finito si riallinea
 if (document.fonts) document.fonts.ready.then(() => document.querySelectorAll('.seg-ready').forEach(b => b._muovi && b._muovi(false)));
-
-// ============ BARRA IN ALTO (telefono) ============
-// Il titolo grande della sezione scorre via con la pagina: quando passa sotto
-// la barra, il suo nome compare piccolo al centro della barra, come su iOS.
-const _barraAlta = document.querySelector('.m-topbar');
-let _barraRaf = 0;
-function aggiornaBarraAlta() {
-  _barraRaf = 0;
-  if (!_barraAlta || getComputedStyle(_barraAlta).display === 'none') return;
-  const sec = document.querySelector('main > section.active');
-  const h2 = sec && sec.querySelector(':scope > h2');
-  document.getElementById('m-topbar-title').textContent = h2 ? h2.textContent.trim() : '';
-  const fondo = _barraAlta.getBoundingClientRect().bottom;
-  document.body.classList.toggle('m-scorrendo', window.scrollY > 2);
-  document.body.classList.toggle('m-titolo', !!h2 && h2.getBoundingClientRect().bottom < fondo);
-}
-// ogni volta si riprogramma il calcolo: se l'app viene messa in secondo piano il frame
-// pendente puo' andare perso e il vecchio controllo "gia' programmato" lasciava la barra sfumata
-const barraAltaPresto = () => { cancelAnimationFrame(_barraRaf); _barraRaf = requestAnimationFrame(aggiornaBarraAlta); };
-document.addEventListener('visibilitychange', barraAltaPresto);
-window.addEventListener('pageshow', barraAltaPresto);
-window.addEventListener('touchend', () => setTimeout(barraAltaPresto, 250), { passive: true });
-window.addEventListener('scrollend', barraAltaPresto);
-window.addEventListener('scroll', barraAltaPresto, { passive: true });
-window.addEventListener('resize', barraAltaPresto);
-const _osservaSezioni = new MutationObserver(barraAltaPresto);
-document.querySelectorAll('main > section').forEach(sec => _osservaSezioni.observe(sec, { attributes: true, attributeFilter: ['class'] }));
-aggiornaBarraAlta();
 
 // ============ AGGIORNAMENTI E BACKUP ============
 // Dopo ogni pubblicazione GitHub Pages impiega alcuni minuti: l'app confronta il proprio numero
