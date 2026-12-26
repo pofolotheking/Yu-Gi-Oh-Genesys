@@ -1,5 +1,5 @@
 // sw.js — Service Worker essenziale, network-first
-const CACHE_NAME = 'genesys-cache-v168';
+const CACHE_NAME = 'genesys-cache-v169';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './fonts/instrument-sans.woff2', './fonts/anybody.woff2'];
 
 // Installazione: pre-cache dei file base
