@@ -1350,6 +1350,7 @@
 
   /* ── NOTIFICHE ── */
   .notif-stato { margin: 0 0 12px; font-size: 0.9rem; line-height: 1.5; color: var(--text-dim); }
+  .avv-lega[hidden] { display: none; } .avv-lega { margin-top: 24px; } .avv-lega h3 { margin: 0 0 8px; } .avv-lega label { display: block; margin: 12px 0 5px; font-size: 15px; } .avv-lega input, .avv-lega textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border: none; border-radius: 12px; background: var(--seg-fondo); color: var(--text); font: 400 17px/1.4 var(--font); resize: vertical; } #avv-invia { width: 100%; min-height: 52px; margin: 14px 0 0; } #avv-esito { margin: 12px 0 0; }
   .notif-azioni { display: flex; gap: 8px; flex-wrap: wrap; }
   .notif-azioni button { flex: 1; min-width: 130px; }
 
@@ -3376,6 +3377,14 @@
       </button>
       <div class="accordion-body" id="acc-notifiche" style="display:none">
         <div class="card padded" id="notifiche-pannello"></div>
+          <div id="avviso-lega" class="card padded avv-lega" hidden>
+            <h3>Avvisa la lega</h3>
+            <p class="notif-stato">Scrivi una notifica: arriva a tutti i telefoni che le hanno attivate, compreso il tuo.</p>
+            <label for="avv-titolo">Titolo</label><input id="avv-titolo" type="text" maxlength="60" autocomplete="off">
+            <label for="avv-testo">Testo</label><textarea id="avv-testo" rows="3" maxlength="200"></textarea>
+            <button id="avv-invia" class="bt" onclick="inviaAvvisoLega()">Invia a tutti</button>
+            <p class="notif-stato" id="avv-esito" role="status"></p>
+          </div>
       </div>
     </div>
 
@@ -3512,7 +3521,7 @@
 </div>
 
 <footer>
-  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 171</div>
+  <div id="versione-app" style="margin-top:6px;font-size:0.7rem;opacity:0.7">versione 172</div>
   <div class="ft-scena"><div class="ft-auguri">Buone feste!</div><svg viewBox='0 0 390 270' preserveAspectRatio='xMidYMax meet' aria-hidden='true'><circle cx='322' cy='100' r='20' fill='#fff4cf'/><path d='M-600 205C-420 150-300 215-120 175-40 158 40 190 120 172 220 150 300 192 390 168 520 140 640 205 990 165V270H-600Z' fill='#7fb39c'/><g transform='translate(30 182) scale(0.8)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(62 178) scale(0.62)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(352 176) scale(0.75)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(376 178) scale(1)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(-60 180) scale(1)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(-130 186) scale(0.8)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(450 170) scale(0.9)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><g transform='translate(520 176) scale(0.75)'><path d='M-3 0h6v9h-6z' fill='#5b3a1c'/><path d='M0-62 15-38H8L20-18H11L25 2H-25L-11-18H-20L-8-38H-15Z' fill='#0f4a35'/><path d='M0-62 9-47.500 4-50 0-46-4-50-9-47.500ZM-16-24-8-38H8L16-24 9-28 4-23-2-28-8-23ZM-20-5-11-18H11L20-5 12-9 5-3-1-9-8-3-14-8Z' fill='#fff' opacity='.92'/></g><path d='M-600 236C-400 190-200 232-60 212 60 192 130 222 215 208 300 194 340 214 420 206 620 188 760 230 990 200V270H-600Z' fill='#dcebe3'/><g transform='translate(262 158)'><path d='M4 24H56V56H4Z' fill='#8f2a2f'/><path d='M44-8H53V14H44Z' fill='#6b1c21'/><g class='fu' fill='#fff'><circle cx='48' cy='-14' r='4'/><circle cx='48' cy='-14' r='4'/><circle cx='48' cy='-14' r='4'/></g><path d='M-4 27 30-2 64 27 58 30 30 8 2 30Z' fill='#fff'/><path d='M4 27 30 6 56 27Z' fill='#8f2a2f'/><path d='M12 32H24V44H12Z' fill='#ffd76a'/><path d='M18 32V44M12 38H24' stroke='#6b1c21' stroke-width='1.500'/><path d='M36 34H48V56H36Z' fill='#5b3a1c'/><circle cx='42' cy='41' r='3.500' fill='none' stroke='#37b577' stroke-width='2'/></g><g transform='translate(120 222)'><path d='M-5 0H5V12H-5Z' fill='#5b3a1c'/><path d='M0-92 20-60H11L28-34H16L36 4H-36L-16-34H-28L-11-60H-20Z' fill='#13694a'/><path d='M-36 4 0 4 36 4C28 9 20 3 12 7 4 11-4 4-12 7-20 11-28 5-36 4Z' fill='#fff'/><g class='lu'><circle cx='-6' cy='-60' r='3.200' fill='#ffcb3d'/><circle cx='7' cy='-52' r='3.200' fill='#ff5a4d'/><circle cx='-10' cy='-38' r='3.200' fill='#8ccbff'/><circle cx='3' cy='-34' r='3.200' fill='#ffcb3d'/><circle cx='14' cy='-30' r='3.200' fill='#ff5a4d'/><circle cx='-20' cy='-14' r='3.200' fill='#ff5a4d'/><circle cx='-6' cy='-12' r='3.200' fill='#ffcb3d'/><circle cx='9' cy='-10' r='3.200' fill='#8ccbff'/><circle cx='23' cy='-8' r='3.200' fill='#ffcb3d'/></g><path class='st' d='M0-106 3.500-97 13-96.500 5.500-90.500 8-81 0-86.500-8-81-5.500-90.500-13-96.500-3.500-97Z' fill='#ffcb3d'/></g><g transform='translate(196 232)'><g class='ps'><circle cy='-12' r='17' fill='#fff'/><circle cy='-37' r='12.500' fill='#fff'/><g class='br'><path d='M14-20 30-38M26-34 33-34M27-36 27-43' stroke='#5b3a1c' stroke-width='2.500' stroke-linecap='round'/></g><path d='M-14-18-29-10' stroke='#5b3a1c' stroke-width='2.500' stroke-linecap='round'/><circle cx='-4' cy='-40' r='1.600' fill='#0a2219'/><circle cx='5' cy='-40' r='1.600' fill='#0a2219'/><path d='M1-37 13-34 1-33.500Z' fill='#ff8a3d'/><path d='M-10-28C-3-23 5-23 11-28L11-23C4-18-4-18-10-23ZM5-23 11-9 5-8 1-21Z' fill='#c3202f'/><path d='M-14-47H14V-50H-14ZM-9-50V-63H9V-50Z' fill='#0a2219'/><path d='M-9-51H9V-54H-9Z' fill='#c3202f'/><circle cy='-14' r='1.700' fill='#0a2219'/><circle cy='-6' r='1.700' fill='#0a2219'/></g></g><path d='M-600 252C-380 226-160 250 0 240 120 230 240 250 390 236 600 220 760 250 990 236V270H-600Z' fill='#fff'/></svg></div>
 </footer>
 <canvas class="ft-neve dietro" aria-hidden="true"></canvas>
@@ -8314,6 +8323,7 @@ function stessaChiave(a, b) {
 async function renderPannelloNotifiche() {
   const box = document.getElementById('notifiche-pannello');
   if (!box) return;
+  preparaAvvisoLega();
   const mostra = (testo, azioni = '') => { box.innerHTML = `<p class="notif-stato">${testo}</p>${azioni}`; };
   const w = await workerNotifiche();
   if (!w) {
@@ -8445,15 +8455,47 @@ async function provaNotifica(silenziosa = false) {
   }
 }
 
+async function destinatariLega() {
+  const snap = await getDoc(RIF_NOTIFICHE());
+  return Object.entries(snap.exists() ? (snap.data().iscrizioni || {}) : {})
+    .filter(([, s]) => s && s.endpoint && s.keys)
+    .map(([id, s]) => ({ id, endpoint: s.endpoint, keys: s.keys }));
+}
+
+// messaggio scritto a mano, per tutta la lega. L'etichetta comincia con "trofeo-" perche' e' l'unica
+// a cui i telefoni, anche quelli non ancora aggiornati, lasciano le emoji (vedi sw.js)
+const AVVISO_PRONTO = ['\u{1F381} Il Wrapped 2026 \u00e8 uscito!', "Un anno di duelli in due minuti. Apri l'app e scopri com'\u00e8 andata \u{1F440}"];
+async function preparaAvvisoLega() {
+  const box = document.getElementById('avviso-lega'); if (!box || !(await workerNotifiche())) return;
+  if (!box.hidden) return; box.hidden = false;
+  let usato = false; try { usato = localStorage.getItem('genesys-avviso-wrapped') === '1'; } catch (e) {}
+  if (!usato) ['avv-titolo', 'avv-testo'].forEach((id, i) => { document.getElementById(id).value = AVVISO_PRONTO[i]; });
+}
+async function inviaAvvisoLega() {
+  const t = document.getElementById('avv-titolo'), x = document.getElementById('avv-testo'), b = document.getElementById('avv-invia'), out = document.getElementById('avv-esito');
+  const title = t.value.trim(), body = x.value.trim();
+  if (!title) { out.textContent = 'Scrivi almeno il titolo.'; t.focus(); return; }
+  b.disabled = true; out.textContent = '';
+  try {
+    const d = (await destinatariLega()).slice(0, 25);
+    if (!d.length) { out.textContent = 'Nessun telefono ha attivato le notifiche.'; return; }
+    if (!confirm(`Inviare "${title}" a ${d.length} dispositiv${d.length === 1 ? 'o' : 'i'}?`)) return;
+    b.textContent = 'Invio…';
+    const esito = await chiamaWorker(d, [{ title, body, url: './', tag: 'trofeo-avviso-' + Date.now() }]);
+    const n = (esito && esito.inviate) || 0;
+    if (!n) { out.textContent = 'Notifica non inviata. Controlla la connessione e riprova.'; return; }
+    out.textContent = n === d.length ? `Inviata a ${n} dispositiv${n === 1 ? 'o' : 'i'}.` : `Inviata a ${n} dispositivi su ${d.length}: gli altri non sono raggiungibili.`;
+    t.value = x.value = ''; try { localStorage.setItem('genesys-avviso-wrapped', '1'); } catch (e) {}
+  } catch (e) { console.warn('Avviso alla lega non inviato:', e); out.textContent = 'Notifica non inviata. Controlla la connessione e riprova.'; }
+  finally { b.disabled = false; b.textContent = 'Invia a tutti'; }
+}
+window.inviaAvvisoLega = inviaAvvisoLega;
+
 // avvisa tutti i dispositivi iscritti, compreso quello di chi registra
 async function notificaLega(notifiche) {
   if (!notifiche || !notifiche.length || !(await workerNotifiche())) return;
   try {
-    const snap = await getDoc(RIF_NOTIFICHE());
-    const tutte = snap.exists() ? (snap.data().iscrizioni || {}) : {};
-    const destinatari = Object.entries(tutte)
-      .filter(([, s]) => s && s.endpoint && s.keys)
-      .map(([id, s]) => ({ id, endpoint: s.endpoint, keys: s.keys }));
+    const destinatari = await destinatariLega();
     if (destinatari.length) await chiamaWorker(destinatari.slice(0, 25), notifiche.slice(0, 5));
   } catch (e) { console.warn('Notifiche della lega non inviate:', e); }
 }
